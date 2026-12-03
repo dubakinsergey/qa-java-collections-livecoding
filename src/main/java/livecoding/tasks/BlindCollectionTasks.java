@@ -12,6 +12,7 @@ public class BlindCollectionTasks {
         findMostFrequentEndpoint();
         groupUsersByRole();
         findCommonUserIds();
+        calculateDepartmentBudgets();
     }
 
     /**
@@ -134,5 +135,33 @@ public class BlindCollectionTasks {
                 System.out.println(activeUsers.get(i));
             }
         }
+    }
+
+    /**
+     * Подсчёт общего бюджета по каждому отделу.
+     * Дан список расходов по отделам в формате "Отдел-Сумма": expenses.
+     * Посчитай и выведи общую сумму расходов для каждого отдела
+     * (ожидаемый вывод: {QA=1800, DEV=4500, DEVOPS=2200}).
+     */
+    public static void calculateDepartmentBudgets() {
+        List<String> expenses = List.of(
+                "QA-1200",
+                "DEV-3000",
+                "DEVOPS-2200",
+                "QA-600",
+                "DEV-1500"
+        );
+
+        Map<String, Integer> result = new HashMap<>();
+
+        for (int i = 0; i < expenses.size(); i++) {
+            String[] part = expenses.get(i).split("-");
+            String nameDepartment = part[0];
+            int price = Integer.parseInt(part[1]);
+            int current = result.getOrDefault(nameDepartment, 0);
+            int update = current + price;
+            result.put(nameDepartment, update);
+        }
+        System.out.println(result);
     }
 }
