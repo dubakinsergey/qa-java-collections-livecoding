@@ -2,13 +2,18 @@ package livecoding.tasks;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class BlindCollectionTasks {
 
     public static void main(String[] args) {
-//        findLostTests();
+        findLostTests();
         findDuplicateErrorCodes();
+        findMostFrequentEndpoint();
+
     }
 
     /**
@@ -49,5 +54,38 @@ public class BlindCollectionTasks {
             }
         }
         System.out.println(result);
+    }
+
+    /**
+     * Поиск самого нагруженного эндпоинта API.
+     * Дан лог входящих HTTP-запросов за минуту: endpoints.
+     * Найди и выведи название эндпоинта, который вызывали ЧАЩЕ ВСЕХ,
+     * а также количество его вызовов (ожидаемый вывод: /api/orders -> 4).
+     */
+    public static void findMostFrequentEndpoint() {
+        List<String> endpoints = List.of(
+                "/api/users",
+                "/api/orders",
+                "/api/auth",
+                "/api/orders",
+                "/api/users",
+                "/api/orders",
+                "/api/cart",
+                "/api/orders"
+        );
+
+        long max = Long.MIN_VALUE;
+        String bestEndpoint = null;
+
+        Map<String, Long> freqEndpoints = endpoints.stream()
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+        for (Map.Entry<String, Long> entry : freqEndpoints.entrySet()) {
+            if (entry.getValue() > max) {
+                max = entry.getValue();
+                bestEndpoint = entry.getKey();
+            }
+        }
+        System.out.println(bestEndpoint + " -> " + max);
     }
 }
