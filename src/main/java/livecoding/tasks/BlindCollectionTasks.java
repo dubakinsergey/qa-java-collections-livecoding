@@ -1,9 +1,6 @@
 package livecoding.tasks;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -13,7 +10,7 @@ public class BlindCollectionTasks {
         findLostTests();
         findDuplicateErrorCodes();
         findMostFrequentEndpoint();
-
+        groupUsersByRole();
     }
 
     /**
@@ -87,5 +84,35 @@ public class BlindCollectionTasks {
             }
         }
         System.out.println(bestEndpoint + " -> " + max);
+    }
+
+    /**
+     * Распределение пользователей по ролям.
+     * Дан список записей формата "Имя:Роль": userRecords.
+     * Сгруппируй имена пользователей по их ролям и выведи результат
+     * (ожидаемый вывод: {ADMIN=[Hasl, Max], QA=[Ivan, Olga], DEV=[Alex]}).
+     */
+    public static void groupUsersByRole() {
+        List<String> userRecords = List.of(
+                "Hasl:ADMIN",
+                "Ivan:QA",
+                "Olga:QA",
+                "Max:ADMIN",
+                "Alex:DEV"
+        );
+
+        Map<String, List<String>> result = new HashMap<>();
+
+        for (int i = 0; i < userRecords.size(); i++) {
+            String[] part = userRecords.get(i).split(":");
+            String name = part[0];
+            String role = part[1];
+
+            if (!result.containsKey(role)) {
+                result.put(role, new ArrayList<>());
+            }
+            result.get(role).add(name);
+        }
+        System.out.println(result);
     }
 }
