@@ -11,6 +11,7 @@ public class BlindCollectionTasks {
         findDuplicateErrorCodes();
         findMostFrequentEndpoint();
         groupUsersByRole();
+        findCommonUserIds();
     }
 
     /**
@@ -114,5 +115,24 @@ public class BlindCollectionTasks {
             result.get(role).add(name);
         }
         System.out.println(result);
+    }
+
+    /**
+     * Поиск пересечения двух списков ID.
+     * Даны два списка ID пользователей: activeUsers (оплатили подписку) и betaUsers (участвуют в бета-тесте).
+     * Выведи ID всех пользователей, которые есть В ОБОИХ списках одновременно,
+     * так, чтобы код работал за линейное время O(n) без вложенных циклов
+     * (ожидаемый вывод: 102 и 105).
+     */
+    public static void findCommonUserIds() {
+        List<Integer> activeUsers = List.of(101, 102, 103, 104, 105);
+        List<Integer> betaUsers = List.of(102, 105, 108, 110);
+        Set<Integer> betaUsersSet = new HashSet<>(betaUsers);
+
+        for (int i = 0; i < activeUsers.size(); i++) {
+            if (betaUsersSet.contains(activeUsers.get(i))) {
+                System.out.println(activeUsers.get(i));
+            }
+        }
     }
 }
