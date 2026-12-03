@@ -7,11 +7,12 @@ import java.util.Set;
 public class BlindCollectionTasks {
 
     public static void main(String[] args) {
-        findLostTests();
+//        findLostTests();
+        findDuplicateErrorCodes();
     }
 
     /**
-     * Задача 12.1. Поиск потерянных автотестов.
+     * Поиск потерянных автотестов.
      * Вчера в регрессе прогнали полный набор тестов: yesterdayTests.
      * Сегодня в ночном прогоне запустились только тесты из todayTests.
      * Выведи названия всех тестов, которые были вчера, но потерялись сегодня (testPayment, testProfile),
@@ -28,5 +29,25 @@ public class BlindCollectionTasks {
                 System.out.println(yesterdayTests.get(i));
             }
         }
+    }
+
+    /**
+     * Поиск всех уникальных дубликатов в логе ошибок.
+     * Дан список кодов ошибок, пришедших с продакшена за час: errorCodes.
+     * Собери и выведи список ТОЛЬКО тех кодов ошибок, которые повторились 2 и более раз,
+     * причём каждый такой повторяющийся код должен попасть в итоговый список ровно ОДИН раз
+     * (ожидаемый вывод: [500, 502]).
+     */
+    public static void findDuplicateErrorCodes() {
+        List<Integer> errorCodes = List.of(500, 404, 502, 500, 503, 502, 500, 401);
+        Set<Integer> result = new HashSet<>();
+        Set<Integer> duplicates = new HashSet<>();
+
+        for (int i = 0; i < errorCodes.size(); i++) {
+            if (!duplicates.add(errorCodes.get(i))) {
+                result.add(errorCodes.get(i));
+            }
+        }
+        System.out.println(result);
     }
 }
