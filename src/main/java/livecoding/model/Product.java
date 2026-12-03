@@ -1,4 +1,4 @@
-package com.hasl;
+package livecoding.model;
 
 public class Product {
     private String name;

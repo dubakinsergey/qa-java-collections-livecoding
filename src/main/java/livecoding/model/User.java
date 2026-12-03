@@ -1,4 +1,4 @@
-package com.hasl;
+package livecoding.model;
 
 public class User {
     private String name;

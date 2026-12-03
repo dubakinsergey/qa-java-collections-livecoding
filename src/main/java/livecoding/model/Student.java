@@ -1,4 +1,4 @@
-package com.hasl;
+package livecoding.model;
 
 import java.util.List;
 import java.util.Objects;
