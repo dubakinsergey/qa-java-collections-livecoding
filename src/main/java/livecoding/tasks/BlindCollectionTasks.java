@@ -16,7 +16,8 @@ public class BlindCollectionTasks {
 //        findCommonUserIds();
 //        calculateDepartmentBudgets();
 //        findHighActivityHolders();
-        groupHoldersByCurrencyUnique();
+//        groupHoldersByCurrencyUnique();
+        findAccountsWithBannedPurchases();
     }
 
     /**
@@ -236,5 +237,36 @@ public class BlindCollectionTasks {
             holdersByCurrency.get(currency).add(holder);
         }
         System.out.println(holdersByCurrency);
+    }
+
+    /**
+     * Антифрод-проверка счетов на запрещённые категории.
+     * Дан список банковских счетов: accounts, а также чёрный список категорий покупок: bannedCategories.
+     * Выведи имена владельцев и валюту ТОЛЬКО тех счетов, на которых была совершена
+     * хотя бы одна покупка из чёрного списка, так, чтобы проверка покупки работала за O(1)
+     * (ожидаемый вывод: Hasl (USD), Hasl (EUR), Alex (RUB), Max (USD)).
+     */
+    public static void findAccountsWithBannedPurchases() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Hasl", "USD", List.of("Crypto", "Auto", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Food", "Taxi", "Coffee")),
+                new BankAccount("Olga", "USD", List.of("Travel", "Hotel", "Food")),
+                new BankAccount("Hasl", "EUR", List.of("Crypto", "Watches", "Taxi")),
+                new BankAccount("Alex", "RUB", List.of("Rent", "Gambling", "Coffee")),
+                new BankAccount("Max", "USD", List.of("Auto", "Travel", "Crypto"))
+        );
+        List<String> bannedCategories = List.of("Crypto", "Gambling", "Weapons");
+        Set<String> bannedCategoriesSet = new HashSet<>(bannedCategories);
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount acc = accounts.get(i);
+
+            for (int j = 0; j < acc.getTransactions().size(); j++) {
+                if (bannedCategoriesSet.contains(acc.getTransactions().get(j))) {
+                    System.out.println(acc.getHolder() + " (" + acc.getCurrency() + ")");
+                    break;
+                }
+            }
+        }
     }
 }
