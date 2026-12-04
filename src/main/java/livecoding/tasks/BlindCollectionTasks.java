@@ -1,5 +1,7 @@
 package livecoding.tasks;
 
+import livecoding.model.BankAccount;
+
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -7,12 +9,13 @@ import java.util.stream.Collectors;
 public class BlindCollectionTasks {
 
     public static void main(String[] args) {
-        findLostTests();
-        findDuplicateErrorCodes();
-        findMostFrequentEndpoint();
-        groupUsersByRole();
-        findCommonUserIds();
-        calculateDepartmentBudgets();
+//        findLostTests();
+//        findDuplicateErrorCodes();
+//        findMostFrequentEndpoint();
+//        groupUsersByRole();
+//        findCommonUserIds();
+//        calculateDepartmentBudgets();
+        findHighActivityHolders();
     }
 
     /**
@@ -163,5 +166,41 @@ public class BlindCollectionTasks {
             result.put(nameDepartment, update);
         }
         System.out.println(result);
+    }
+
+    /**
+     * Поиск активных клиентов с большим количеством покупок.
+     * Дан список банковских счетов: accounts.
+     * Посчитай общее количество совершённых транзакций (transactions) для КАЖДОГО клиента (holder)
+     * по всем его счетам, и выведи имена только тех клиентов, у которых суммарно
+     * 4 и более покупок (ожидаемый вывод: Hasl -> 6).
+     */
+    public static void findHighActivityHolders() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Hasl", "USD", List.of("Crypto", "Auto", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Food", "Taxi", "Coffee")),
+                new BankAccount("Olga", "USD", List.of("Travel", "Hotel", "Food")),
+                new BankAccount("Hasl", "EUR", List.of("Crypto", "Watches", "Taxi")),
+                new BankAccount("Alex", "RUB", List.of("Rent", "Food", "Coffee")),
+                new BankAccount("Max", "USD", List.of("Auto", "Travel", "Crypto"))
+        );
+
+        Map<String, Integer> freq = new HashMap<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount account = accounts.get(i);
+            String nameHolder = account.getHolder();
+            int currentCount = freq.getOrDefault(nameHolder, 0);
+            int updateCount = currentCount + account.getTransactions().size();
+            freq.put(nameHolder, updateCount);
+        }
+
+        for (Map.Entry<String, Integer> entry : freq.entrySet()) {
+            if (entry.getValue() >= 4) {
+                int countValue = entry.getValue();
+                String name = entry.getKey();
+                System.out.println(name + " -> " + countValue);
+            }
+        }
     }
 }
