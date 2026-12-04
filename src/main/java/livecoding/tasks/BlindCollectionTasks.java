@@ -9,15 +9,16 @@ import java.util.stream.Collectors;
 public class BlindCollectionTasks {
 
     public static void main(String[] args) {
-//        findLostTests();
-//        findDuplicateErrorCodes();
-//        findMostFrequentEndpoint();
-//        groupUsersByRole();
-//        findCommonUserIds();
-//        calculateDepartmentBudgets();
-//        findHighActivityHolders();
-//        groupHoldersByCurrencyUnique();
+        findLostTests();
+        findDuplicateErrorCodes();
+        findMostFrequentEndpoint();
+        groupUsersByRole();
+        findCommonUserIds();
+        calculateDepartmentBudgets();
+        findHighActivityHolders();
+        groupHoldersByCurrencyUnique();
         findAccountsWithBannedPurchases();
+        groupBuyersByCategory();
     }
 
     /**
@@ -268,5 +269,42 @@ public class BlindCollectionTasks {
                 }
             }
         }
+    }
+
+    /**
+     * Построение индекса покупателей по категориям.
+     * Дан список банковских счетов: accounts.
+     * Собери и выведи словарь, где ключом выступает КАТЕГОРИЯ ПОКУПКИ (например, "Coffee", "Crypto"),
+     * а значением — коллекция УНИКАЛЬНЫХ имён клиентов, которые покупали эту категорию хотя бы раз
+     * (например, для "Coffee" выведет [Hasl, Ivan, Alex]).
+     */
+    public static void groupBuyersByCategory() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Hasl", "USD", List.of("Crypto", "Auto", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Food", "Taxi", "Coffee")),
+                new BankAccount("Olga", "USD", List.of("Travel", "Hotel", "Food")),
+                new BankAccount("Hasl", "EUR", List.of("Crypto", "Watches", "Taxi")),
+                new BankAccount("Alex", "RUB", List.of("Rent", "Food", "Coffee")),
+                new BankAccount("Max", "USD", List.of("Auto", "Travel", "Crypto"))
+        );
+
+        Map<String, Set<String>> result = new HashMap<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount acc = accounts.get(i);
+            String nameHolder = acc.getHolder();
+            List<String> transaction = accounts.get(i).getTransactions();
+
+            for (int j = 0; j < transaction.size(); j++) {
+                String nameCategory = transaction.get(j);
+
+                if (!result.containsKey(nameCategory)) {
+                    result.put(nameCategory, new LinkedHashSet<>());
+                }
+
+                result.get(nameCategory).add(nameHolder);
+            }
+        }
+        System.out.println(result);
     }
 }
