@@ -1,5 +1,7 @@
 package livecoding.tasks;
 
+import livecoding.model.BankAccount;
+
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -13,6 +15,10 @@ public class BlindCollectionTasks {
         groupUsersByRole();
         findCommonUserIds();
         calculateDepartmentBudgets();
+        findHighActivityHolders();
+        groupHoldersByCurrencyUnique();
+        findAccountsWithBannedPurchases();
+        groupBuyersByCategory();
     }
 
     /**
@@ -161,6 +167,143 @@ public class BlindCollectionTasks {
             int current = result.getOrDefault(nameDepartment, 0);
             int update = current + price;
             result.put(nameDepartment, update);
+        }
+        System.out.println(result);
+    }
+
+    /**
+     * Поиск активных клиентов с большим количеством покупок.
+     * Дан список банковских счетов: accounts.
+     * Посчитай общее количество совершённых транзакций (transactions) для КАЖДОГО клиента (holder)
+     * по всем его счетам, и выведи имена только тех клиентов, у которых суммарно
+     * 4 и более покупок (ожидаемый вывод: Hasl -> 6).
+     */
+    public static void findHighActivityHolders() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Hasl", "USD", List.of("Crypto", "Auto", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Food", "Taxi", "Coffee")),
+                new BankAccount("Olga", "USD", List.of("Travel", "Hotel", "Food")),
+                new BankAccount("Hasl", "EUR", List.of("Crypto", "Watches", "Taxi")),
+                new BankAccount("Alex", "RUB", List.of("Rent", "Food", "Coffee")),
+                new BankAccount("Max", "USD", List.of("Auto", "Travel", "Crypto"))
+        );
+
+        Map<String, Integer> freq = new HashMap<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount account = accounts.get(i);
+            String nameHolder = account.getHolder();
+            int currentCount = freq.getOrDefault(nameHolder, 0);
+            int updateCount = currentCount + account.getTransactions().size();
+            freq.put(nameHolder, updateCount);
+        }
+
+        for (Map.Entry<String, Integer> entry : freq.entrySet()) {
+            if (entry.getValue() >= 4) {
+                int countValue = entry.getValue();
+                String name = entry.getKey();
+                System.out.println(name + " -> " + countValue);
+            }
+        }
+    }
+
+    /**
+     * Уникальные владельцы счетов по каждой валюте.
+     * Дан список банковских счетов: accounts (у Ivan — два счёта в EUR!).
+     * Собери и выведи по каждой валюте коллекцию УНИКАЛЬНЫХ имён клиентов, у которых есть счёт в этой валюте
+     * (ожидаемый вывод: {USD=[Hasl, Olga, Max], EUR=[Ivan, Hasl], RUB=[Alex]} — без дубликатов Ivan в EUR!).
+     */
+    public static void groupHoldersByCurrencyUnique() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Hasl", "USD", List.of("Crypto", "Auto", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Food", "Taxi", "Coffee")),
+                new BankAccount("Olga", "USD", List.of("Travel", "Hotel", "Food")),
+                new BankAccount("Hasl", "EUR", List.of("Crypto", "Watches", "Taxi")),
+                new BankAccount("Alex", "RUB", List.of("Rent", "Food", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Flight", "Hotel")),
+                new BankAccount("Max", "USD", List.of("Auto", "Travel", "Crypto"))
+        );
+
+        Map<String, Set<String>> holdersByCurrency = new HashMap<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount acc = accounts.get(i);
+            String holder = acc.getHolder();
+            String currency = acc.getCurrency();
+
+            if (!holdersByCurrency.containsKey(currency)) {
+                holdersByCurrency.put(currency, new LinkedHashSet<>());
+            }
+
+            holdersByCurrency.get(currency).add(holder);
+        }
+        System.out.println(holdersByCurrency);
+    }
+
+    /**
+     * Антифрод-проверка счетов на запрещённые категории.
+     * Дан список банковских счетов: accounts, а также чёрный список категорий покупок: bannedCategories.
+     * Выведи имена владельцев и валюту ТОЛЬКО тех счетов, на которых была совершена
+     * хотя бы одна покупка из чёрного списка, так, чтобы проверка покупки работала за O(1)
+     * (ожидаемый вывод: Hasl (USD), Hasl (EUR), Alex (RUB), Max (USD)).
+     */
+    public static void findAccountsWithBannedPurchases() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Hasl", "USD", List.of("Crypto", "Auto", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Food", "Taxi", "Coffee")),
+                new BankAccount("Olga", "USD", List.of("Travel", "Hotel", "Food")),
+                new BankAccount("Hasl", "EUR", List.of("Crypto", "Watches", "Taxi")),
+                new BankAccount("Alex", "RUB", List.of("Rent", "Gambling", "Coffee")),
+                new BankAccount("Max", "USD", List.of("Auto", "Travel", "Crypto"))
+        );
+        List<String> bannedCategories = List.of("Crypto", "Gambling", "Weapons");
+        Set<String> bannedCategoriesSet = new HashSet<>(bannedCategories);
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount acc = accounts.get(i);
+
+            for (int j = 0; j < acc.getTransactions().size(); j++) {
+                if (bannedCategoriesSet.contains(acc.getTransactions().get(j))) {
+                    System.out.println(acc.getHolder() + " (" + acc.getCurrency() + ")");
+                    break;
+                }
+            }
+        }
+    }
+
+    /**
+     * Построение индекса покупателей по категориям.
+     * Дан список банковских счетов: accounts.
+     * Собери и выведи словарь, где ключом выступает КАТЕГОРИЯ ПОКУПКИ (например, "Coffee", "Crypto"),
+     * а значением — коллекция УНИКАЛЬНЫХ имён клиентов, которые покупали эту категорию хотя бы раз
+     * (например, для "Coffee" выведет [Hasl, Ivan, Alex]).
+     */
+    public static void groupBuyersByCategory() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Hasl", "USD", List.of("Crypto", "Auto", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Food", "Taxi", "Coffee")),
+                new BankAccount("Olga", "USD", List.of("Travel", "Hotel", "Food")),
+                new BankAccount("Hasl", "EUR", List.of("Crypto", "Watches", "Taxi")),
+                new BankAccount("Alex", "RUB", List.of("Rent", "Food", "Coffee")),
+                new BankAccount("Max", "USD", List.of("Auto", "Travel", "Crypto"))
+        );
+
+        Map<String, Set<String>> result = new HashMap<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount acc = accounts.get(i);
+            String nameHolder = acc.getHolder();
+            List<String> transaction = accounts.get(i).getTransactions();
+
+            for (int j = 0; j < transaction.size(); j++) {
+                String nameCategory = transaction.get(j);
+
+                if (!result.containsKey(nameCategory)) {
+                    result.put(nameCategory, new LinkedHashSet<>());
+                }
+
+                result.get(nameCategory).add(nameHolder);
+            }
         }
         System.out.println(result);
     }
