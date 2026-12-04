@@ -8,6 +8,7 @@ public class HashMapTasks {
 
     public static void main(String[] args) {
         printDuplicateStatusCodes();
+        findFirstUniqueChar();
     }
 
     /**
@@ -30,6 +31,34 @@ public class HashMapTasks {
         for (Map.Entry<Integer, Integer> entry : countCodes.entrySet()) {
             if (entry.getValue() > 1) {
                 System.out.println(entry.getKey());
+            }
+        }
+    }
+
+    /**
+     * (HashMap + 2 прохода).
+     * Дана строка: text = "automation".
+     * Найди и выведи ПЕРВЫЙ неповторяющийся символ в строке за O(n)
+     * (ожидаемый вывод: u).
+     */
+    public static void findFirstUniqueChar() {
+        String text = "automation";
+        Map<Character, Integer> freq = new HashMap<>();
+
+        for (int i = 0; i < text.length(); i++) {
+            char simbol = text.charAt(i);
+            int currentCoutn = freq.getOrDefault(simbol, 0);
+            int updateCount = currentCoutn + 1;
+
+            freq.put(simbol, updateCount);
+        }
+        System.out.println(freq);
+
+        for (int i = 0; i < text.length(); i++) {
+            char simbol = text.charAt(i);
+            if (freq.get(simbol) == 1) {
+                System.out.println(simbol);
+                break;
             }
         }
     }
