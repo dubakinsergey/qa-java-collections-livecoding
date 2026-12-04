@@ -15,7 +15,8 @@ public class BlindCollectionTasks {
 //        groupUsersByRole();
 //        findCommonUserIds();
 //        calculateDepartmentBudgets();
-        findHighActivityHolders();
+//        findHighActivityHolders();
+        groupHoldersByCurrencyUnique();
     }
 
     /**
@@ -202,5 +203,38 @@ public class BlindCollectionTasks {
                 System.out.println(name + " -> " + countValue);
             }
         }
+    }
+
+    /**
+     * Уникальные владельцы счетов по каждой валюте.
+     * Дан список банковских счетов: accounts (у Ivan — два счёта в EUR!).
+     * Собери и выведи по каждой валюте коллекцию УНИКАЛЬНЫХ имён клиентов, у которых есть счёт в этой валюте
+     * (ожидаемый вывод: {USD=[Hasl, Olga, Max], EUR=[Ivan, Hasl], RUB=[Alex]} — без дубликатов Ivan в EUR!).
+     */
+    public static void groupHoldersByCurrencyUnique() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Hasl", "USD", List.of("Crypto", "Auto", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Food", "Taxi", "Coffee")),
+                new BankAccount("Olga", "USD", List.of("Travel", "Hotel", "Food")),
+                new BankAccount("Hasl", "EUR", List.of("Crypto", "Watches", "Taxi")),
+                new BankAccount("Alex", "RUB", List.of("Rent", "Food", "Coffee")),
+                new BankAccount("Ivan", "EUR", List.of("Flight", "Hotel")),
+                new BankAccount("Max", "USD", List.of("Auto", "Travel", "Crypto"))
+        );
+
+        Map<String, Set<String>> holdersByCurrency = new HashMap<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount acc = accounts.get(i);
+            String holder = acc.getHolder();
+            String currency = acc.getCurrency();
+
+            if (!holdersByCurrency.containsKey(currency)) {
+                holdersByCurrency.put(currency, new LinkedHashSet<>());
+            }
+
+            holdersByCurrency.get(currency).add(holder);
+        }
+        System.out.println(holdersByCurrency);
     }
 }
