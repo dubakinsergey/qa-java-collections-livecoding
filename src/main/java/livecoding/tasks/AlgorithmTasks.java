@@ -5,9 +5,10 @@ import java.util.Arrays;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+        findSecondMax();
     }
 
     /**
@@ -85,5 +86,30 @@ public class AlgorithmTasks {
             right--;
         }
         System.out.println(isFlag);
+    }
+
+    /**
+     * Поиск второго по величине числа за один проход (O(n)).
+     * Дан массив чисел: nums = {12, 35, 1, 10, 34, 1, 35}.
+     * Найди и выведи ВТОРОЕ по величине уникальное число БЕЗ сортировки за один проход O(n)
+     * (ожидаемый вывод: 34).
+     */
+    public static void findSecondMax() {
+        int[] nums = {12, 35, 1, 10, 34, 1, 35};
+
+        int firstMax = Integer.MIN_VALUE;
+        int secondMax = Integer.MIN_VALUE;
+
+        for (int i = 0; i < nums.length; i++) {
+            int num = nums[i];
+
+            if (num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num < firstMax && num > secondMax) {
+                secondMax = num;
+            }
+        }
+        System.out.println(secondMax);
     }
 }
