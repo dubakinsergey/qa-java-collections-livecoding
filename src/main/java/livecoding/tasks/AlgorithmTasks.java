@@ -1,0 +1,34 @@
+package livecoding.tasks;
+
+import java.util.Arrays;
+
+public class AlgorithmTasks {
+
+    public static void main(String[] args) {
+        reverseCharArray();
+    }
+
+    /**
+     * Разворот массива символов на месте (Two Pointers).
+     * Дан массив символов: chars = {'s', 'e', 'l', 'e', 'n', 'i', 'u', 'm'}.
+     * Разверни его НА МЕСТЕ (не создавая новый массив, за O(1))
+     * с помощью двух указателей left и right
+     * (ожидаемый вывод: [m, u, i, n, e, l, e, s]).
+     */
+    public static void reverseCharArray() {
+        char[] chars = {'s', 'e', 'l', 'e', 'n', 'i', 'u', 'm'};
+
+        int left = 0;
+        int right = chars.length - 1;
+
+        while (left < right) {
+            char temp = chars[left];
+            chars[left] = chars[right];
+            chars[right] = temp;
+
+            left++;
+            right--;
+        }
+        System.out.println(Arrays.toString(chars));
+    }
+}
