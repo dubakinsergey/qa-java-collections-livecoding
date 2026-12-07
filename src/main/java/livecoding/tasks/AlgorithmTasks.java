@@ -1,14 +1,16 @@
 package livecoding.tasks;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
         findSecondMax();
+        findSecondBestScore();
     }
 
     /**
@@ -102,6 +104,31 @@ public class AlgorithmTasks {
 
         for (int i = 0; i < nums.length; i++) {
             int num = nums[i];
+
+            if (num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num < firstMax && num > secondMax) {
+                secondMax = num;
+            }
+        }
+        System.out.println(secondMax);
+    }
+
+    /**
+     * Поиск второго по величине уникального балла (по памяти, O(n)).
+     * Дан список баллов за прохождение тестов: scores = {85, 92, 100, 76, 100, 95, 88}.
+     * Найди и выведи ВТОРОЙ по величине уникальный балл БЕЗ сортировки за один проход O(n)
+     * (ожидаемый вывод: 95).
+     */
+    public static void findSecondBestScore() {
+        List<Integer> scores = List.of(85, 92, 100, 76, 100, 95, 88);
+
+        int firstMax = Integer.MIN_VALUE;
+        int secondMax = Integer.MIN_VALUE;
+
+        for (int i = 0; i < scores.size(); i++) {
+            int num = scores.get(i);
 
             if (num > firstMax) {
                 secondMax = firstMax;
