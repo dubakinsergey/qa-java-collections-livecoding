@@ -8,12 +8,12 @@ import java.util.Map;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
         checkAnagramsByMemory();
     }
 
