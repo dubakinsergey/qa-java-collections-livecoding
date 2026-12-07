@@ -5,7 +5,8 @@ import java.util.Arrays;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
+//        reverseCharArray();
+        checkPalindrome();
     }
 
     /**
@@ -31,4 +32,32 @@ public class AlgorithmTasks {
         }
         System.out.println(Arrays.toString(chars));
     }
+
+    /**
+     * Проверка строки на палиндром (Two Pointers).
+     * Дана строка: word = "racecar".
+     * Проверь с помощью двух указателей left и right (через word.charAt(...)),
+     * читается ли слово одинаково слева направо и справа налево,
+     * не создавая новых строк за O(1) (ожидаемый вывод: true).
+     */
+    public static void checkPalindrome() {
+        String word = "racecar";
+
+        int left = 0;
+        int right = word.length() - 1;
+        boolean isPalindrome = true;
+
+        while (left < right) {
+
+            if (word.charAt(left) != word.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println(isPalindrome);
+    }
+
 }
