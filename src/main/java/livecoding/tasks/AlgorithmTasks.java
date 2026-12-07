@@ -5,8 +5,9 @@ import java.util.Arrays;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
+        reverseCharArray();
         checkPalindrome();
+        checkSymmetricArray();
     }
 
     /**
@@ -60,4 +61,29 @@ public class AlgorithmTasks {
         System.out.println(isPalindrome);
     }
 
+    /**
+     * Контрольная проверка массива чисел на симметричность (Two Pointers).
+     * Дан массив чисел: numbers = {10, 20, 30, 20, 10}.
+     * Проверь с помощью двух указателей left и right, читается ли массив одинаково
+     * слева направо и справа налево, за O(n) по времени
+     * (ожидаемый вывод: true).
+     */
+    public static void checkSymmetricArray() {
+        int[] numbers = {10, 20, 30, 20, 10};
+
+        int left = 0;
+        int right = numbers.length - 1;
+        boolean isFlag = true;
+
+        while (left < right) {
+            if (numbers[left] != numbers[right]) {
+                isFlag = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println(isFlag);
+    }
 }
