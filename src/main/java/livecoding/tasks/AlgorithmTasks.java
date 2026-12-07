@@ -1,7 +1,9 @@
 package livecoding.tasks;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class AlgorithmTasks {
 
@@ -11,6 +13,8 @@ public class AlgorithmTasks {
         checkSymmetricArray();
         findSecondMax();
         findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
     }
 
     /**
@@ -138,5 +142,86 @@ public class AlgorithmTasks {
             }
         }
         System.out.println(secondMax);
+    }
+
+    /**
+     * Проверка двух строк на анаграммы через HashMap (O(n)).
+     * Даны две строки: s1 = "listen", s2 = "silent".
+     * Проверь с помощью одного HashMap<Character, Integer>, являются ли строки анаграммами
+     * (ожидаемый вывод: true).
+     */
+    public static void checkAnagrams() {
+        String s1 = "listen";
+        String s2 = "silent";
+        boolean isAnagrams = true;
+
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (s1.length() != s2.length()) {
+            isAnagrams = false;
+            System.out.println(isAnagrams);
+            return;
+        }
+
+        for (int i = 0; i < s1.length(); i++) {
+            char simbol = s1.charAt(i);
+            freq.put(simbol, freq.getOrDefault(simbol, 0) + 1);
+        }
+
+        for (int i = 0; i < s2.length(); i++) {
+            char simbol = s2.charAt(i);
+            int current = freq.getOrDefault(simbol, 0);
+
+            if (current == 0) {
+                isAnagrams = false;
+                break;
+            }
+
+            freq.put(simbol, current - 1);
+        }
+        System.out.println(isAnagrams);
+    }
+
+    /**
+     * Контрольная проверка анаграмм (по памяти, O(n)).
+     * Даны две строки: first = "triangle", second = "integral".
+     * Проверь через один HashMap<Character, Integer>, являются ли они анаграммами
+     * (ожидаемый вывод: true).
+     */
+    public static void checkAnagramsByMemory() {
+        String first = "triangle";
+        String second = "integral";
+        boolean isAnagrams = true;
+
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (first.length() != second.length()) {
+            isAnagrams = false;
+            System.out.println(isAnagrams);
+            return;
+        }
+
+        for (int i = 0; i < first.length(); i++) {
+            char simbol = first.charAt(i);
+            int current = freq.getOrDefault(simbol, 0);
+            int update = current + 1;
+
+            freq.put(simbol, update);
+        }
+
+        for (int i = 0; i < second.length(); i++) {
+            char simbol = second.charAt(i);
+            int current = freq.getOrDefault(simbol, 0);
+
+            if (current == 0) {
+                isAnagrams = false;
+                break;
+            }
+
+            int update = current - 1;
+
+            freq.put(simbol, update);
+        }
+        System.out.println(isAnagrams);
     }
 }
