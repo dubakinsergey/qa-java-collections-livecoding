@@ -8,12 +8,13 @@ import java.util.Map;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+        checkAnagramsByMemory();
     }
 
     /**
@@ -177,6 +178,49 @@ public class AlgorithmTasks {
             }
 
             freq.put(simbol, current - 1);
+        }
+        System.out.println(isAnagrams);
+    }
+
+    /**
+     * Контрольная проверка анаграмм (по памяти, O(n)).
+     * Даны две строки: first = "triangle", second = "integral".
+     * Проверь через один HashMap<Character, Integer>, являются ли они анаграммами
+     * (ожидаемый вывод: true).
+     */
+    public static void checkAnagramsByMemory() {
+        String first = "triangle";
+        String second = "integral";
+        boolean isAnagrams = true;
+
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (first.length() != second.length()) {
+            isAnagrams = false;
+            System.out.println(isAnagrams);
+            return;
+        }
+
+        for (int i = 0; i < first.length(); i++) {
+            char simbol = first.charAt(i);
+            int current = freq.getOrDefault(simbol, 0);
+            int update = current + 1;
+
+            freq.put(simbol, update);
+        }
+
+        for (int i = 0; i < second.length(); i++) {
+            char simbol = second.charAt(i);
+            int current = freq.getOrDefault(simbol, 0);
+
+            if (current == 0) {
+                isAnagrams = false;
+                break;
+            }
+
+            int update = current - 1;
+
+            freq.put(simbol, update);
         }
         System.out.println(isAnagrams);
     }
