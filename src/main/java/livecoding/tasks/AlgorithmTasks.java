@@ -1,0 +1,142 @@
+package livecoding.tasks;
+
+import java.util.Arrays;
+import java.util.List;
+
+public class AlgorithmTasks {
+
+    public static void main(String[] args) {
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+    }
+
+    /**
+     * Разворот массива символов на месте (Two Pointers).
+     * Дан массив символов: chars = {'s', 'e', 'l', 'e', 'n', 'i', 'u', 'm'}.
+     * Разверни его НА МЕСТЕ (не создавая новый массив, за O(1))
+     * с помощью двух указателей left и right
+     * (ожидаемый вывод: [m, u, i, n, e, l, e, s]).
+     */
+    public static void reverseCharArray() {
+        char[] chars = {'s', 'e', 'l', 'e', 'n', 'i', 'u', 'm'};
+
+        int left = 0;
+        int right = chars.length - 1;
+
+        while (left < right) {
+            char temp = chars[left];
+            chars[left] = chars[right];
+            chars[right] = temp;
+
+            left++;
+            right--;
+        }
+        System.out.println(Arrays.toString(chars));
+    }
+
+    /**
+     * Проверка строки на палиндром (Two Pointers).
+     * Дана строка: word = "racecar".
+     * Проверь с помощью двух указателей left и right (через word.charAt(...)),
+     * читается ли слово одинаково слева направо и справа налево,
+     * не создавая новых строк за O(1) (ожидаемый вывод: true).
+     */
+    public static void checkPalindrome() {
+        String word = "racecar";
+
+        int left = 0;
+        int right = word.length() - 1;
+        boolean isPalindrome = true;
+
+        while (left < right) {
+
+            if (word.charAt(left) != word.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println(isPalindrome);
+    }
+
+    /**
+     * Контрольная проверка массива чисел на симметричность (Two Pointers).
+     * Дан массив чисел: numbers = {10, 20, 30, 20, 10}.
+     * Проверь с помощью двух указателей left и right, читается ли массив одинаково
+     * слева направо и справа налево, за O(n) по времени
+     * (ожидаемый вывод: true).
+     */
+    public static void checkSymmetricArray() {
+        int[] numbers = {10, 20, 30, 20, 10};
+
+        int left = 0;
+        int right = numbers.length - 1;
+        boolean isFlag = true;
+
+        while (left < right) {
+            if (numbers[left] != numbers[right]) {
+                isFlag = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println(isFlag);
+    }
+
+    /**
+     * Поиск второго по величине числа за один проход (O(n)).
+     * Дан массив чисел: nums = {12, 35, 1, 10, 34, 1, 35}.
+     * Найди и выведи ВТОРОЕ по величине уникальное число БЕЗ сортировки за один проход O(n)
+     * (ожидаемый вывод: 34).
+     */
+    public static void findSecondMax() {
+        int[] nums = {12, 35, 1, 10, 34, 1, 35};
+
+        int firstMax = Integer.MIN_VALUE;
+        int secondMax = Integer.MIN_VALUE;
+
+        for (int i = 0; i < nums.length; i++) {
+            int num = nums[i];
+
+            if (num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num < firstMax && num > secondMax) {
+                secondMax = num;
+            }
+        }
+        System.out.println(secondMax);
+    }
+
+    /**
+     * Поиск второго по величине уникального балла (по памяти, O(n)).
+     * Дан список баллов за прохождение тестов: scores = {85, 92, 100, 76, 100, 95, 88}.
+     * Найди и выведи ВТОРОЙ по величине уникальный балл БЕЗ сортировки за один проход O(n)
+     * (ожидаемый вывод: 95).
+     */
+    public static void findSecondBestScore() {
+        List<Integer> scores = List.of(85, 92, 100, 76, 100, 95, 88);
+
+        int firstMax = Integer.MIN_VALUE;
+        int secondMax = Integer.MIN_VALUE;
+
+        for (int i = 0; i < scores.size(); i++) {
+            int num = scores.get(i);
+
+            if (num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num < firstMax && num > secondMax) {
+                secondMax = num;
+            }
+        }
+        System.out.println(secondMax);
+    }
+}

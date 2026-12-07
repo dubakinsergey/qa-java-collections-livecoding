@@ -9,6 +9,7 @@ public class HashMapTasks {
     public static void main(String[] args) {
         printDuplicateStatusCodes();
         findFirstUniqueChar();
+        sumTestDurations();
     }
 
     /**
@@ -61,5 +62,33 @@ public class HashMapTasks {
                 break;
             }
         }
+    }
+
+    /**
+     * (HashMap + .split()).
+     * Дан лог времени выполнения тестов в формате "Тест:Миллисекунды": durations.
+     * Посчитай и выведи суммарное время выполнения по каждому тесту
+     * (ожидаемый вывод: {testLogin=450, testCart=300, testPay=800}).
+     */
+    public static void sumTestDurations() {
+        List<String> durations = List.of(
+                "testLogin:200",
+                "testCart:300",
+                "testLogin:250",
+                "testPay:800"
+        );
+
+        Map<String, Integer> result = new HashMap<>();
+
+        for (int i = 0; i < durations.size(); i++) {
+            String[] part = durations.get(i).split(":");
+            String nameTest = part[0];
+            int time = Integer.parseInt(part[1]);
+            int currentTime = result.getOrDefault(nameTest, 0);
+            int sumTime = currentTime + time;
+
+            result.put(nameTest, sumTime);
+        }
+        System.out.println(result);
     }
 }
