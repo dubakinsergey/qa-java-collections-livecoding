@@ -5,19 +5,20 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
         checkSimpleParentheses();
+        checkJsonBracketsByMemory();
     }
 
     /**
@@ -392,6 +393,48 @@ public class AlgorithmTasks {
                 }
 
                 stack.pop();
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
+    }
+
+    /**
+     * Контрольная проверка валидности скобок (по памяти, O(n)).
+     * Дана строка из JSON-парсера: payload = "{[()]}(".
+     * Проверь с помощью стека ArrayDeque, все ли скобки закрыты корректно
+     * (ожидаемый вывод: false).
+     */
+    public static void checkJsonBracketsByMemory() {
+        String payload = "{[()]}(";
+        Deque<Character> stack = new ArrayDeque<>();
+        boolean isValid = true;
+
+        for (int i = 0; i < payload.length(); i++) {
+
+            char ch = payload.charAt(i);
+
+            if (ch == '{' || ch == '[' || ch == '(') {
+                stack.push(ch);
+            } else if (ch == '}' || ch == ']' || ch == ')') {
+
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if ((ch == ')' && top != '(') ||
+                        (ch == ']' && top != '[') ||
+                        (ch == '}' && top != '{')) {
+                    isValid = false;
+                    break;
+                }
             }
         }
 
