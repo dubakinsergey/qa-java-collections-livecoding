@@ -17,7 +17,8 @@ public class AlgorithmTasks {
 //        checkAnagramsByMemory();
 //        findTwoSum();
 //        findTwoSumPair();
-        findMatchingPayments();
+//        findMatchingPayments();
+        findSprintTasksPair();
     }
 
     /**
@@ -300,6 +301,32 @@ public class AlgorithmTasks {
             }
 
             seen.put(pay, i);
+        }
+    }
+
+    /**
+     * Two Sum на List<Integer> — баланс спринта (O(n)).
+     * Дан список оценок задач в story points: points = {2, 5, 8, 13, 1},
+     * оставшаяся ёмкость спринта: target = 10.
+     * Найди и выведи ИНДЕКСЫ двух задач, которые ровно закрывают 10 story points, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 0 и 2, так как 2 + 8 = 10).
+     */
+    public static void findSprintTasksPair() {
+        List<Integer> points = List.of(2, 5, 8, 13, 1);
+        int target = 10;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < points.size(); i++) {
+            int point = points.get(i);
+            int need = target - point;
+
+            if (seen.containsKey(need)) {
+                System.out.println("Индексы " + seen.get(need) + " " + i);
+                break;
+            }
+
+            seen.put(point, i);
         }
     }
 }
