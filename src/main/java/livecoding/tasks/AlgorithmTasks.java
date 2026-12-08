@@ -8,13 +8,14 @@ import java.util.Map;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+        findTwoSum();
     }
 
     /**
@@ -223,5 +224,29 @@ public class AlgorithmTasks {
             freq.put(simbol, update);
         }
         System.out.println(isAnagrams);
+    }
+
+    /**
+     * Two Sum — поиск индексов двух чисел, дающих в сумме target (O(n)).
+     * Дан массив чисел: nums = {3, 8, 12, 5, 9}, целевая сумма: target = 17.
+     * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 17, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 1 и 4, так как 8 + 9 = 17).
+     */
+    public static void findTwoSum() {
+        int[] nums = {3, 8, 12, 5, 9};
+        int target = 17;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int currentNum = nums[i];
+            int need = target - currentNum;
+
+            if (seen.containsKey(need)) {
+                System.out.println("Индексы: " + seen.get(need) + " и " + i);
+                break;
+            }
+            seen.put(currentNum, i);
+        }
     }
 }

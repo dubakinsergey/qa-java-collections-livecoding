@@ -7,9 +7,9 @@ import java.util.Map;
 public class HashMapTasks {
 
     public static void main(String[] args) {
-//        printDuplicateStatusCodes();
-//        findFirstUniqueChar();
-//        sumTestDurations();
+        printDuplicateStatusCodes();
+        findFirstUniqueChar();
+        sumTestDurations();
         countFailedBrowsers();
     }
 
