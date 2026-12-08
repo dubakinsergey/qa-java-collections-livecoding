@@ -1,9 +1,6 @@
 package livecoding.tasks;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class AlgorithmTasks {
 
@@ -18,7 +15,8 @@ public class AlgorithmTasks {
 //        findTwoSum();
 //        findTwoSumPair();
 //        findMatchingPayments();
-        findSprintTasksPair();
+//        findSprintTasksPair();
+        checkValidBrackets();
     }
 
     /**
@@ -328,5 +326,43 @@ public class AlgorithmTasks {
 
             seen.put(point, i);
         }
+    }
+
+    /**
+     * Валидные скобки через стек ArrayDeque (O(n)).
+     * Дана строка со скобками: brackets = "({[]})".
+     * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
+     * правильно ли расставлены скобки (ожидаемый вывод: true).
+     */
+    public static void checkValidBrackets() {
+        String brackets = "({[]})";
+        Deque<Character> stack = new ArrayDeque<>();
+        boolean isValid = true;
+
+        for (int i = 0; i < brackets.length(); i++) {
+            char ch = brackets.charAt(i);
+
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            } else {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+                char top = stack.pop();
+
+                if ((ch == ')' && top != '(') ||
+                        (ch == '}' && top != '{') ||
+                        (ch == ']' && top != '[')) {
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+        System.out.println(isValid);
     }
 }
