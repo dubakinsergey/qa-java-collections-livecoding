@@ -10,6 +10,7 @@ public class HashMapTasks {
         printDuplicateStatusCodes();
         findFirstUniqueChar();
         sumTestDurations();
+        countFailedBrowsers();
     }
 
     /**
@@ -90,5 +91,24 @@ public class HashMapTasks {
             result.put(nameTest, sumTime);
         }
         System.out.println(result);
+    }
+
+    /**
+     * (HashMap — частотный словарь).
+     * Дан список браузеров, на которых упали тесты: browsers.
+     * Посчитай и выведи, сколько раз упал каждый браузер
+     * (ожидаемый вывод: {Chrome=3, Firefox=1, Safari=2}).
+     */
+    public static void countFailedBrowsers() {
+        List<String> browsers = List.of("Chrome", "Safari", "Chrome", "Firefox", "Safari", "Chrome");
+
+        Map<String, Integer> freq = new HashMap<>();
+
+        for (int i = 0; i < browsers.size(); i++) {
+            String name = browsers.get(i);
+
+            freq.put(name, freq.getOrDefault(name, 0) + 1);
+        }
+        System.out.println(freq);
     }
 }

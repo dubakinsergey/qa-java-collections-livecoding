@@ -1,9 +1,6 @@
 package livecoding.tasks;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class AlgorithmTasks {
 
@@ -15,6 +12,13 @@ public class AlgorithmTasks {
         findSecondBestScore();
         checkAnagrams();
         checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
     }
 
     /**
@@ -223,5 +227,221 @@ public class AlgorithmTasks {
             freq.put(simbol, update);
         }
         System.out.println(isAnagrams);
+    }
+
+    /**
+     * Two Sum — поиск индексов двух чисел, дающих в сумме target (O(n)).
+     * Дан массив чисел: nums = {3, 8, 12, 5, 9}, целевая сумма: target = 17.
+     * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 17, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 1 и 4, так как 8 + 9 = 17).
+     */
+    public static void findTwoSum() {
+        int[] nums = {3, 8, 12, 5, 9};
+        int target = 17;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int currentNum = nums[i];
+            int need = target - currentNum;
+
+            if (seen.containsKey(need)) {
+                System.out.println("Индексы: " + seen.get(need) + " и " + i);
+                break;
+            }
+            seen.put(currentNum, i);
+        }
+    }
+
+    /**
+     * Two Sum — закрепление алгоритма на новых данных (O(n)).
+     * Дан массив времени ответа запросов (в мс): latencies = {150, 420, 80, 310, 190},
+     * целевое общее время двух последовательных запросов: target = 500.
+     * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 500, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 1 и 2, так как 420 + 80 = 500).
+     */
+    public static void findTwoSumPair() {
+        int[] latencies = {150, 420, 80, 310, 190};
+        int target = 500;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < latencies.length; i++) {
+            int elCurrent = latencies[i];
+            int need = target - elCurrent;
+
+            if (seen.containsKey(need)) {
+                System.out.println("Индексы: " + seen.get(need) + " и " + i);
+                break;
+            }
+            seen.put(elCurrent, i);
+        }
+    }
+
+    /**
+     * Two Sum — поиск двух транзакций на заданную сумму (O(n)).
+     * Дан массив сумм платежей (в рублях): payments = {1200, 450, 3800, 750, 2100},
+     * контрольная сумма сверки: target = 4550.
+     * Найди и выведи ИНДЕКСЫ двух платежей, которые в сумме дают 4550, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 2 и 3, так как 3800 + 750 = 4550).
+     */
+    public static void findMatchingPayments() {
+        int[] payments = {1200, 450, 3800, 750, 2100};
+        int target = 4550;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < payments.length; i++) {
+            int pay = payments[i];
+            int need = target - pay;
+
+            if (seen.containsKey(need)) {
+                System.out.println("Индексы " + seen.get(need) + " " + i);
+                break;
+            }
+
+            seen.put(pay, i);
+        }
+    }
+
+    /**
+     * Two Sum на List<Integer> — баланс спринта (O(n)).
+     * Дан список оценок задач в story points: points = {2, 5, 8, 13, 1},
+     * оставшаяся ёмкость спринта: target = 10.
+     * Найди и выведи ИНДЕКСЫ двух задач, которые ровно закрывают 10 story points, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 0 и 2, так как 2 + 8 = 10).
+     */
+    public static void findSprintTasksPair() {
+        List<Integer> points = List.of(2, 5, 8, 13, 1);
+        int target = 10;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < points.size(); i++) {
+            int point = points.get(i);
+            int need = target - point;
+
+            if (seen.containsKey(need)) {
+                System.out.println("Индексы " + seen.get(need) + " " + i);
+                break;
+            }
+
+            seen.put(point, i);
+        }
+    }
+
+    /**
+     * Валидные скобки через стек ArrayDeque (O(n)).
+     * Дана строка со скобками: brackets = "({[]})".
+     * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
+     * правильно ли расставлены скобки (ожидаемый вывод: true).
+     */
+    public static void checkValidBrackets() {
+        String brackets = "({[]})";
+        Deque<Character> stack = new ArrayDeque<>();
+        boolean isValid = true;
+
+        for (int i = 0; i < brackets.length(); i++) {
+            char ch = brackets.charAt(i);
+
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            } else {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+                char top = stack.pop();
+
+                if ((ch == ')' && top != '(') ||
+                        (ch == '}' && top != '{') ||
+                        (ch == ']' && top != '[')) {
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+        System.out.println(isValid);
+    }
+
+    /**
+     * Базовый стек ArrayDeque — только круглые скобки (O(n)).
+     * Дана строка из математической формулы: formula = "((a + b) * (c - d))".
+     * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
+     * правильно ли расставлены круглые скобки '(' и ')' (ожидаемый вывод: true).
+     * Подсказка: любые другие символы ('a', '+', ' ') просто игнорируем!
+     */
+    public static void checkSimpleParentheses() {
+        String formula = "((a + b) * (c - d))";
+        Deque<Character> stack = new ArrayDeque<>();
+        boolean isValid = true;
+
+        for (int i = 0; i < formula.length(); i++) {
+
+            char ch = formula.charAt(i);
+
+            if (ch == '(') {
+                stack.push(ch);
+            } else if (ch == ')') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                stack.pop();
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
+    }
+
+    /**
+     * Контрольная проверка валидности скобок (по памяти, O(n)).
+     * Дана строка из JSON-парсера: payload = "{[()]}(".
+     * Проверь с помощью стека ArrayDeque, все ли скобки закрыты корректно
+     * (ожидаемый вывод: false).
+     */
+    public static void checkJsonBracketsByMemory() {
+        String payload = "{[()]}(";
+        Deque<Character> stack = new ArrayDeque<>();
+        boolean isValid = true;
+
+        for (int i = 0; i < payload.length(); i++) {
+
+            char ch = payload.charAt(i);
+
+            if (ch == '{' || ch == '[' || ch == '(') {
+                stack.push(ch);
+            } else if (ch == '}' || ch == ']' || ch == ')') {
+
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if ((ch == ')' && top != '(') ||
+                        (ch == ']' && top != '[') ||
+                        (ch == '}' && top != '{')) {
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
     }
 }
