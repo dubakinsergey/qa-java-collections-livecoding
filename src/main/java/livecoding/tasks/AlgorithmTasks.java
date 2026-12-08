@@ -15,7 +15,8 @@ public class AlgorithmTasks {
 //        findSecondBestScore();
 //        checkAnagrams();
 //        checkAnagramsByMemory();
-        findTwoSum();
+//        findTwoSum();
+        findTwoSumPair();
     }
 
     /**
@@ -249,4 +250,30 @@ public class AlgorithmTasks {
             seen.put(currentNum, i);
         }
     }
+
+    /**
+     * Two Sum — закрепление алгоритма на новых данных (O(n)).
+     * Дан массив времени ответа запросов (в мс): latencies = {150, 420, 80, 310, 190},
+     * целевое общее время двух последовательных запросов: target = 500.
+     * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 500, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 1 и 2, так как 420 + 80 = 500).
+     */
+    public static void findTwoSumPair() {
+        int[] latencies = {150, 420, 80, 310, 190};
+        int target = 500;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < latencies.length; i++) {
+            int elCurrent = latencies[i];
+            int need = target - elCurrent;
+
+            if (seen.containsKey(need)) {
+                System.out.println("Индексы: " + seen.get(need) + " и " + i);
+                break;
+            }
+            seen.put(elCurrent, i);
+        }
+    }
+
 }
