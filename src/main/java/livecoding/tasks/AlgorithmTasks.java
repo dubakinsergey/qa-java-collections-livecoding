@@ -16,7 +16,8 @@ public class AlgorithmTasks {
 //        checkAnagrams();
 //        checkAnagramsByMemory();
 //        findTwoSum();
-        findTwoSumPair();
+//        findTwoSumPair();
+        findMatchingPayments();
     }
 
     /**
@@ -276,4 +277,29 @@ public class AlgorithmTasks {
         }
     }
 
+    /**
+     * Two Sum — поиск двух транзакций на заданную сумму (O(n)).
+     * Дан массив сумм платежей (в рублях): payments = {1200, 450, 3800, 750, 2100},
+     * контрольная сумма сверки: target = 4550.
+     * Найди и выведи ИНДЕКСЫ двух платежей, которые в сумме дают 4550, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 2 и 3, так как 3800 + 750 = 4550).
+     */
+    public static void findMatchingPayments() {
+        int[] payments = {1200, 450, 3800, 750, 2100};
+        int target = 4550;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < payments.length; i++) {
+            int pay = payments[i];
+            int need = target - pay;
+
+            if (seen.containsKey(need)) {
+                System.out.println("Индексы " + seen.get(need) + " " + i);
+                break;
+            }
+
+            seen.put(pay, i);
+        }
+    }
 }
