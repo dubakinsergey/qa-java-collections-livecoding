@@ -16,7 +16,8 @@ public class AlgorithmTasks {
 //        findTwoSumPair();
 //        findMatchingPayments();
 //        findSprintTasksPair();
-        checkValidBrackets();
+//        checkValidBrackets();
+        checkSimpleParentheses();
     }
 
     /**
@@ -363,6 +364,41 @@ public class AlgorithmTasks {
         if (!stack.isEmpty()) {
             isValid = false;
         }
+        System.out.println(isValid);
+    }
+
+    /**
+     * Базовый стек ArrayDeque — только круглые скобки (O(n)).
+     * Дана строка из математической формулы: formula = "((a + b) * (c - d))".
+     * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
+     * правильно ли расставлены круглые скобки '(' и ')' (ожидаемый вывод: true).
+     * Подсказка: любые другие символы ('a', '+', ' ') просто игнорируем!
+     */
+    public static void checkSimpleParentheses() {
+        String formula = "((a + b) * (c - d))";
+        Deque<Character> stack = new ArrayDeque<>();
+        boolean isValid = true;
+
+        for (int i = 0; i < formula.length(); i++) {
+
+            char ch = formula.charAt(i);
+
+            if (ch == '(') {
+                stack.push(ch);
+            } else if (ch == ')') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                stack.pop();
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
         System.out.println(isValid);
     }
 }
