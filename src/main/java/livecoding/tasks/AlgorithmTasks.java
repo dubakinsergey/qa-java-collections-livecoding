@@ -5,20 +5,21 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+        drillBubbleSort();
     }
 
     /**
@@ -443,5 +444,33 @@ public class AlgorithmTasks {
         }
 
         System.out.println(isValid);
+    }
+
+    /**
+     * Разминка (Группа 1 — Bubble Sort с оптимизацией swapped).
+     * Дан массив кодов ответа: codes = {502, 200, 404, 201, 500}.
+     * Отсортируй его по возрастанию пузырьком с ранним выходом swapped
+     * (ожидаемый вывод: [200, 201, 404, 500, 502]).
+     */
+    public static void drillBubbleSort() {
+        int[] codes = {502, 200, 404, 201, 500};
+
+        for (int i = 0; i < codes.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < codes.length - 1 - i; j++) {
+                if (codes[j] > codes[j + 1]) {
+                    int temp = codes[j];
+                    codes[j] = codes[j + 1];
+                    codes[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+        System.out.println(Arrays.toString(codes));
     }
 }
