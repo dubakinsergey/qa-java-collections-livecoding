@@ -24,7 +24,8 @@ public class AlgorithmTasks {
 //        drillReverseString();
 //        drillPalindrome();
 //        drillSecondMax();
-        warmupPalindrome();
+//        warmupPalindrome();
+        drillAnagrams();
     }
 
     /**
@@ -603,5 +604,47 @@ public class AlgorithmTasks {
             right--;
         }
         System.out.println(isPalindrome);
+    }
+
+    /**
+     * (Группа 3 — Проверка анаграмм через HashMap, O(n)).
+     * Даны две строки: w1 = "restful", w2 = "fluster".
+     * Проверь с помощью одного HashMap<Character, Integer>, являются ли они анаграммами
+     * (не забудь защиту по длине в самом начале! Ожидаемый вывод: true).
+     */
+    public static void drillAnagrams() {
+        String w1 = "restful";
+        String w2 = "fluster";
+        boolean isAnagrams = true;
+
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (w1.length() != w2.length()) {
+            isAnagrams = false;
+            System.out.println(isAnagrams);
+            return;
+        }
+
+        for (int i = 0; i < w1.length(); i++) {
+            char simbol = w1.charAt(i);
+            int current = freq.getOrDefault(simbol, 0);
+            int update = current + 1;
+            freq.put(simbol, update);
+        }
+
+        for (int i = 0; i < w2.length(); i++) {
+            char simbol = w2.charAt(i);
+            int current = freq.getOrDefault(simbol, 0);
+
+            if (current == 0) {
+                isAnagrams = false;
+                break;
+            }
+
+            int update = current - 1;
+
+            freq.put(simbol, update);
+        }
+        System.out.println(isAnagrams);
     }
 }
