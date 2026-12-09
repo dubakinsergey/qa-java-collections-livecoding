@@ -5,21 +5,22 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
         drillBubbleSort();
+        drillReverseArray();
     }
 
     /**
@@ -472,5 +473,26 @@ public class AlgorithmTasks {
             }
         }
         System.out.println(Arrays.toString(codes));
+    }
+
+    /**
+     * Задача 1 (Группа 1 — Two Pointers).
+     * Дан массив символов: chars = {'d', 'o', 'c', 'k', 'e', 'r'}.
+     * Разверни его НА МЕСТЕ за O(1) по памяти (ожидаемый вывод: [r, e, k, c, o, d]).
+     */
+    public static void drillReverseArray() {
+        char[] chars = {'d', 'o', 'c', 'k', 'e', 'r'};
+        int left = 0;
+        int right = chars.length - 1;
+
+        while (left < right) {
+            char temp = chars[left];
+            chars[left] = chars[right];
+            chars[right] = temp;
+
+            left++;
+            right--;
+        }
+        System.out.println(Arrays.toString(chars));
     }
 }
