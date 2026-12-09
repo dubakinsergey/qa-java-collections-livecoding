@@ -23,7 +23,8 @@ public class AlgorithmTasks {
 //        drillReverseArray();
 //        drillReverseString();
 //        drillPalindrome();
-        drillSecondMax();
+//        drillSecondMax();
+        warmupPalindrome();
     }
 
     /**
@@ -578,5 +579,29 @@ public class AlgorithmTasks {
             }
         }
         System.out.println(secondMax);
+    }
+
+    /**
+     * (Two Pointers — проверка палиндрома, O(1) памяти).
+     * Дана строка: text = "level".
+     * Проверь с помощью двух указателей left и right, является ли она палиндромом
+     * (ожидаемый вывод: true).
+     */
+    public static void warmupPalindrome() {
+        String text = "level";
+        boolean isPalindrome = true;
+        int left = 0;
+        int right = text.length() - 1;
+
+        while (left < right) {
+            if (text.charAt(left) != text.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println(isPalindrome);
     }
 }
