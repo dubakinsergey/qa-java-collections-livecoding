@@ -5,22 +5,23 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+        drillReverseString();
     }
 
     /**
@@ -494,5 +495,35 @@ public class AlgorithmTasks {
             right--;
         }
         System.out.println(Arrays.toString(chars));
+    }
+
+    /**
+     * Задача 2 (Группа 1 — Переворот строки).
+     * Дана строка: text = "automation".
+     * Разверни её двумя способами и выведи оба результата:
+     * 1) Ручным способом через char[] и Two Pointers (chars = text.toCharArray() -> разворот -> new String(chars));
+     * 2) В одну строчку через StringBuilder (new StringBuilder(text).reverse().toString())
+     * (ожидаемый вывод: noitamotua).
+     */
+    public static void drillReverseString() {
+        String text = "automation";
+        char[] simbols = text.toCharArray();
+        int left = 0;
+        int right = simbols.length - 1;
+
+        while (left < right) {
+            char temp = simbols[left];
+            simbols[left] = simbols[right];
+            simbols[right] = temp;
+
+            left++;
+            right--;
+        }
+
+        String result = new String(simbols);
+        System.out.println(result);
+
+        String quickResult = new StringBuilder(text).reverse().toString();
+        System.out.println(quickResult);
     }
 }
