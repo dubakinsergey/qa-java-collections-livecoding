@@ -25,7 +25,8 @@ public class AlgorithmTasks {
 //        drillPalindrome();
 //        drillSecondMax();
 //        warmupPalindrome();
-        drillAnagrams();
+//        drillAnagrams();
+        drillTwoSum();
     }
 
     /**
@@ -646,5 +647,29 @@ public class AlgorithmTasks {
             freq.put(simbol, update);
         }
         System.out.println(isAnagrams);
+    }
+
+    /**
+     * (Группа 3 — Two Sum через HashMap, O(n)).
+     * Дан массив чисел: nums = {7, 2, 13, 11, 8}, целевая сумма: target = 20.
+     * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 20, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 0 и 2, так как 7 + 13 = 20).
+     */
+    public static void drillTwoSum() {
+        int[] nums = {7, 2, 13, 11, 8};
+        int target = 20;
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int num = nums[i];
+            int needed = target - num;
+
+            if (seen.containsKey(needed)) {
+                System.out.println("Индексы " + seen.get(needed) + " " + i);
+                break;
+            }
+
+            seen.put(num, i);
+        }
     }
 }
