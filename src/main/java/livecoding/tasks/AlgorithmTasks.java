@@ -21,7 +21,8 @@ public class AlgorithmTasks {
 //        checkJsonBracketsByMemory();
 //        drillBubbleSort();
 //        drillReverseArray();
-        drillReverseString();
+//        drillReverseString();
+        drillPalindrome();
     }
 
     /**
@@ -525,5 +526,32 @@ public class AlgorithmTasks {
 
         String quickResult = new StringBuilder(text).reverse().toString();
         System.out.println(quickResult);
+    }
+
+    /**
+     * Задача 3 (Группа 1 — Проверка палиндрома через Two Pointers, O(n) по времени и O(1) по памяти).
+     * Дана строка: word = "radar".
+     * Проверь с помощью двух указателей left и right (через word.charAt(...)),
+     * читается ли слово одинаково слева направо и справа налево
+     * (ожидаемый вывод: true).
+     */
+    public static void drillPalindrome() {
+        String word = "radar";
+        boolean isPalindrome = true;
+
+        int left = 0;
+        int right = word.length() - 1;
+
+        while (left < right) {
+
+            if (word.charAt(left) != word.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println(isPalindrome);
     }
 }
