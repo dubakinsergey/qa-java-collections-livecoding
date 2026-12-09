@@ -5,28 +5,29 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
-//        drillBubbleSort();
-//        drillReverseArray();
-//        drillReverseString();
-//        drillPalindrome();
-//        drillSecondMax();
-//        warmupPalindrome();
-//        drillAnagrams();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
+        drillBubbleSort();
+        drillReverseArray();
+        drillReverseString();
+        drillPalindrome();
+        drillSecondMax();
+        warmupPalindrome();
+        drillAnagrams();
         drillTwoSum();
+        drillValidBrackets();
     }
 
     /**
@@ -671,5 +672,44 @@ public class AlgorithmTasks {
 
             seen.put(num, i);
         }
+    }
+
+    /**
+     * (Группа 4 — Валидные скобки через стек ArrayDeque, O(n)).
+     * Дана строка из конфига: config = "{[()]}".
+     * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
+     * правильно ли расставлены все три вида скобок (), {}, []
+     * (ожидаемый вывод: true).
+     */
+    public static void drillValidBrackets() {
+        String config = "{[()]}";
+        Deque<Character> stack = new ArrayDeque<>();
+        boolean isValid = true;
+
+        for (int i = 0; i < config.length(); i++) {
+            char br = config.charAt(i);
+
+            if (br == '{' || br == '[' || br == '(') {
+                stack.push(br);
+            } else if (br == '}' || br == ']' || br == ')') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if (br == '}' && top != '{' || br == ']' && top != '[' || br == ')' && top != '(') {
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
     }
 }
