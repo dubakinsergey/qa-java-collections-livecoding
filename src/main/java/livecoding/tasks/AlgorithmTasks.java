@@ -22,7 +22,8 @@ public class AlgorithmTasks {
 //        drillBubbleSort();
 //        drillReverseArray();
 //        drillReverseString();
-        drillPalindrome();
+//        drillPalindrome();
+        drillSecondMax();
     }
 
     /**
@@ -553,5 +554,29 @@ public class AlgorithmTasks {
             right--;
         }
         System.out.println(isPalindrome);
+    }
+
+    /**
+     * Задача 4 (Группа 1 — Второй максимум за один проход O(n)).
+     * Дан массив времени ответа (мс): times = {45, 120, 89, 310, 310, 205}.
+     * Найди и выведи ВТОРОЕ по величине уникальное время БЕЗ сортировки за один проход O(n)
+     * (ожидаемый вывод: 205).
+     */
+    public static void drillSecondMax() {
+        int[] times = {45, 120, 89, 310, 310, 205};
+        int firstMax = Integer.MIN_VALUE;
+        int secondMax = Integer.MIN_VALUE;
+
+        for (int i = 0; i < times.length; i++) {
+            int num = times[i];
+
+            if (num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num > secondMax && num < firstMax) {
+                secondMax = num;
+            }
+        }
+        System.out.println(secondMax);
     }
 }
