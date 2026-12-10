@@ -5,33 +5,34 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
-//        drillBubbleSort();
-//        drillReverseArray();
-//        drillReverseString();
-//        drillPalindrome();
-//        drillSecondMax();
-//        warmupPalindrome();
-//        drillAnagrams();
-//        drillTwoSum();
-//        drillValidBrackets();
-//        warmupBubbleSortDay2();
-//        warmupReverseStringDay2();
-//        drillAnagramsTrapCase();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
+        drillBubbleSort();
+        drillReverseArray();
+        drillReverseString();
+        drillPalindrome();
+        drillSecondMax();
+        warmupPalindrome();
+        drillAnagrams();
+        drillTwoSum();
+        drillValidBrackets();
+        warmupBubbleSortDay2();
+        warmupReverseStringDay2();
+        drillAnagramsTrapCase();
         drillTwoSumRound2();
+        drillValidBracketsRound2();
     }
 
     /**
@@ -459,7 +460,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Разминка (Группа 1 — Bubble Sort с оптимизацией swapped).
+     * (Bubble Sort с оптимизацией swapped).
      * Дан массив кодов ответа: codes = {502, 200, 404, 201, 500}.
      * Отсортируй его по возрастанию пузырьком с ранним выходом swapped
      * (ожидаемый вывод: [200, 201, 404, 500, 502]).
@@ -487,7 +488,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Задача 1 (Группа 1 — Two Pointers).
+     * (Two Pointers).
      * Дан массив символов: chars = {'d', 'o', 'c', 'k', 'e', 'r'}.
      * Разверни его НА МЕСТЕ за O(1) по памяти (ожидаемый вывод: [r, e, k, c, o, d]).
      */
@@ -508,7 +509,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Задача 2 (Группа 1 — Переворот строки).
+     * Переворот строки).
      * Дана строка: text = "automation".
      * Разверни её двумя способами и выведи оба результата:
      * 1) Ручным способом через char[] и Two Pointers (chars = text.toCharArray() -> разворот -> new String(chars));
@@ -538,7 +539,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Задача 3 (Группа 1 — Проверка палиндрома через Two Pointers, O(n) по времени и O(1) по памяти).
+     * (Проверка палиндрома через Two Pointers, O(n) по времени и O(1) по памяти).
      * Дана строка: word = "radar".
      * Проверь с помощью двух указателей left и right (через word.charAt(...)),
      * читается ли слово одинаково слева направо и справа налево
@@ -565,7 +566,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Задача 4 (Группа 1 — Второй максимум за один проход O(n)).
+     * (Второй максимум за один проход O(n)).
      * Дан массив времени ответа (мс): times = {45, 120, 89, 310, 310, 205}.
      * Найди и выведи ВТОРОЕ по величине уникальное время БЕЗ сортировки за один проход O(n)
      * (ожидаемый вывод: 205).
@@ -613,7 +614,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * (Группа 3 — Проверка анаграмм через HashMap, O(n)).
+     * (Проверка анаграмм через HashMap, O(n)).
      * Даны две строки: w1 = "restful", w2 = "fluster".
      * Проверь с помощью одного HashMap<Character, Integer>, являются ли они анаграммами
      * (не забудь защиту по длине в самом начале! Ожидаемый вывод: true).
@@ -655,7 +656,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * (Группа 3 — Two Sum через HashMap, O(n)).
+     * (Two Sum через HashMap, O(n)).
      * Дан массив чисел: nums = {7, 2, 13, 11, 8}, целевая сумма: target = 20.
      * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 20, за один проход O(n)
      * (ожидаемый вывод: Индексы: 0 и 2, так как 7 + 13 = 20).
@@ -679,7 +680,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * (Группа 4 — Валидные скобки через стек ArrayDeque, O(n)).
+     * (Валидные скобки через стек ArrayDeque, O(n)).
      * Дана строка из конфига: config = "{[()]}".
      * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
      * правильно ли расставлены все три вида скобок (), {}, []
@@ -718,7 +719,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Разминка 1 (Bubble Sort с оптимизацией swapped, O(n^2) / O(n)).
+     * (Bubble Sort с оптимизацией swapped, O(n^2) / O(n)).
      * Дан массив приоритетов багов: priorities = {4, 1, 5, 2, 3}.
      * Отсортируй его по возрастанию пузырьком с ранним выходом swapped
      * (ожидаемый вывод: [1, 2, 3, 4, 5]).
@@ -748,7 +749,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Разминка 2 (Ручной разворот строки через Two Pointers, O(n)).
+     * (Ручной разворот строки через Two Pointers, O(n)).
      * Дана строка: framework = "restassured".
      * Разверни её вручную через toCharArray() + Two Pointers + new String(...)
      * (ожидаемый вывод: derussatser).
@@ -773,7 +774,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Задача 1 (Проверка анаграмм через HashMap на коварном кейсе, O(n)).
+     * (Проверка анаграмм через HashMap на коварном кейсе, O(n)).
      * Даны две строки одинаковой длины: s1 = "aabb", s2 = "abbb".
      * Проверь с помощью одного HashMap<Character, Integer>, являются ли они анаграммами
      * (ожидаемый вывод: false).
@@ -816,7 +817,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Задача 2 (Two Sum через HashMap, O(n) — круг суперавтоматизма).
+     * (Two Sum через HashMap, O(n) — круг суперавтоматизма).
      * Дан массив кодов/идентификаторов: ids = {14, 27, 9, 41, 18}, целевая сумма: target = 45.
      * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 45, за один проход O(n)
      * (ожидаемый вывод: Индексы: 1 и 4, так как 27 + 18 = 45).
@@ -838,5 +839,46 @@ public class AlgorithmTasks {
 
             freq.put(id, i);
         }
+    }
+
+    /**
+     * (Валидные скобки через стек ArrayDeque, O(n) — круг суперавтоматизма).
+     * Дана строка из ответа API: response = "[{()}](".
+     * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
+     * правильно ли расставлены все три вида скобок (), {}, []
+     * (ожидаемый вывод: false).
+     */
+    public static void drillValidBracketsRound2() {
+        String response = "[{()}](";
+        Deque<Character> stack = new ArrayDeque<>();
+        boolean isValid = true;
+
+        for (int i = 0; i < response.length(); i++) {
+            char br = response.charAt(i);
+
+            if (br == '[' || br == '{' || br == '(') {
+                stack.push(br);
+            } else if (br == ']' || br == '}' || br == ')') {
+
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if (br == ']' && top != '[' || br == '}' && top != '{' || br == ')' && top != '(') {
+                    isValid = false;
+                    break;
+                }
+
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
     }
 }
