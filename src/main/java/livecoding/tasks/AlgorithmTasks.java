@@ -30,7 +30,8 @@ public class AlgorithmTasks {
 //        drillValidBrackets();
 //        warmupBubbleSortDay2();
 //        warmupReverseStringDay2();
-        drillAnagramsTrapCase();
+//        drillAnagramsTrapCase();
+        drillTwoSumRound2();
     }
 
     /**
@@ -812,5 +813,30 @@ public class AlgorithmTasks {
             freq.put(s2Char, update);
         }
         System.out.println(isAnagram);
+    }
+
+    /**
+     * Задача 2 (Two Sum через HashMap, O(n) — круг суперавтоматизма).
+     * Дан массив кодов/идентификаторов: ids = {14, 27, 9, 41, 18}, целевая сумма: target = 45.
+     * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 45, за один проход O(n)
+     * (ожидаемый вывод: Индексы: 1 и 4, так как 27 + 18 = 45).
+     */
+    public static void drillTwoSumRound2() {
+        int[] ids = {14, 27, 9, 41, 18};
+        int target = 45;
+
+        Map<Integer, Integer> freq = new HashMap<>();
+
+        for (int i = 0; i < ids.length; i++) {
+            int id = ids[i];
+            int need = target - id;
+
+            if (freq.containsKey(need)) {
+                System.out.println("Индексы " + freq.get(need) + " " + i);
+                break;
+            }
+
+            freq.put(id, i);
+        }
     }
 }
