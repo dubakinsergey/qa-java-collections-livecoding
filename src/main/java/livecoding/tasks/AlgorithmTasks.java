@@ -29,7 +29,8 @@ public class AlgorithmTasks {
 //        drillTwoSum();
 //        drillValidBrackets();
 //        warmupBubbleSortDay2();
-        warmupReverseStringDay2();
+//        warmupReverseStringDay2();
+        drillAnagramsTrapCase();
     }
 
     /**
@@ -768,5 +769,48 @@ public class AlgorithmTasks {
 
         String result = new String(simbols);
         System.out.println(result);
+    }
+
+    /**
+     * Задача 1 (Проверка анаграмм через HashMap на коварном кейсе, O(n)).
+     * Даны две строки одинаковой длины: s1 = "aabb", s2 = "abbb".
+     * Проверь с помощью одного HashMap<Character, Integer>, являются ли они анаграммами
+     * (ожидаемый вывод: false).
+     */
+    public static void drillAnagramsTrapCase() {
+        String s1 = "aabb";
+        String s2 = "abbb";
+        boolean isAnagram = true;
+
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (s1.length() != s2.length()) {
+            isAnagram = false;
+            System.out.println(isAnagram);
+            return;
+        }
+
+        for (int i = 0; i < s1.length(); i++) {
+            char s1Char = s1.charAt(i);
+            int current = freq.getOrDefault(s1Char, 0);
+            int update = current + 1;
+
+            freq.put(s1Char, update);
+        }
+
+        for (int i = 0; i < s2.length(); i++) {
+            char s2Char = s2.charAt(i);
+            int current = freq.getOrDefault(s2Char, 0);
+
+            if (current == 0) {
+                isAnagram = false;
+                break;
+            }
+
+            int update = current - 1;
+
+            freq.put(s2Char, update);
+        }
+        System.out.println(isAnagram);
     }
 }
