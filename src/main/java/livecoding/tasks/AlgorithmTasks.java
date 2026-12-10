@@ -28,7 +28,8 @@ public class AlgorithmTasks {
 //        drillAnagrams();
 //        drillTwoSum();
 //        drillValidBrackets();
-        warmupBubbleSortDay2();
+//        warmupBubbleSortDay2();
+        warmupReverseStringDay2();
     }
 
     /**
@@ -752,7 +753,20 @@ public class AlgorithmTasks {
      */
     public static void warmupReverseStringDay2() {
         String framework = "restassured";
+        char[] simbols = framework.toCharArray();
+        int left = 0;
+        int right = simbols.length - 1;
 
+        while (left < right) {
+            char temp = simbols[left];
+            simbols[left] = simbols[right];
+            simbols[right] = temp;
 
+            left++;
+            right--;
+        }
+
+        String result = new String(simbols);
+        System.out.println(result);
     }
 }
