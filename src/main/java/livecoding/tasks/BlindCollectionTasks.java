@@ -20,7 +20,8 @@ public class BlindCollectionTasks {
 //        findAccountsWithBannedPurchases();
 //        groupBuyersByCategory();
 //        topMostFrequentEndpoint();
-        topFindUniqueDuplicates();
+//        topFindUniqueDuplicates();
+        topFilterCleanUsers();
     }
 
     /**
@@ -367,5 +368,30 @@ public class BlindCollectionTasks {
         double finish = (end - start) / 1_000_000.0;
 
         System.out.println("Время выполнения " + finish);
+    }
+
+    /**
+     * Топ-7 / Задача 3 (Сверка двух списков за O(n) без вложенных циклов).
+     * Дан список всех активных пользователей: activeUsers = {"ivan", "anna", "oleg", "maria", "petr"}
+     * и список заблокированных: bannedUsers = {"oleg", "petr", "ghost"}.
+     * Выведи только тех пользователей из activeUsers, которые НЕ находятся в чёрном списке
+     * (ожидаемый вывод: [ivan, anna, maria]).
+     */
+    public static void topFilterCleanUsers() {
+        List<String> activeUsers = List.of("ivan", "anna", "oleg", "maria", "petr");
+        List<String> bannedUsers = List.of("oleg", "petr", "ghost");
+
+        Set<String> bannedUsersSet = new HashSet<>(bannedUsers);
+        List<String> result = new ArrayList<>();
+
+        for (int i = 0; i < activeUsers.size(); i++) {
+            String active = activeUsers.get(i);
+
+            if (!bannedUsersSet.contains(active)) {
+                System.out.println(active);
+                result.add(active);
+            }
+        }
+        System.out.println(result);
     }
 }
