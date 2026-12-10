@@ -9,17 +9,18 @@ import java.util.stream.Collectors;
 public class BlindCollectionTasks {
 
     public static void main(String[] args) {
-        findLostTests();
-        findDuplicateErrorCodes();
-        findMostFrequentEndpoint();
-        groupUsersByRole();
-        findCommonUserIds();
-        calculateDepartmentBudgets();
-        findHighActivityHolders();
-        groupHoldersByCurrencyUnique();
-        findAccountsWithBannedPurchases();
-        groupBuyersByCategory();
-        topMostFrequentEndpoint();
+//        findLostTests();
+//        findDuplicateErrorCodes();
+//        findMostFrequentEndpoint();
+//        groupUsersByRole();
+//        findCommonUserIds();
+//        calculateDepartmentBudgets();
+//        findHighActivityHolders();
+//        groupHoldersByCurrencyUnique();
+//        findAccountsWithBannedPurchases();
+//        groupBuyersByCategory();
+//        topMostFrequentEndpoint();
+        topFindUniqueDuplicates();
     }
 
     /**
@@ -337,5 +338,34 @@ public class BlindCollectionTasks {
             }
         }
         System.out.println(nameEndpointMost + "-> " + countMost);
+    }
+
+    /**
+     * Топ-7 / Задача 2 (Сбор уникальных дубликатов за O(n)).
+     * Дан список ID транзакций: txIds = {"TX1", "TX2", "TX1", "TX3", "TX2", "TX1", "TX4"}.
+     * Собери и выведи ТОЛЬКО те ID, которые встретились 2 и более раз (без повторов в ответе!)
+     * (ожидаемый вывод: [TX1, TX2]).
+     */
+    public static void topFindUniqueDuplicates() {
+        long start = System.nanoTime();
+
+        List<String> txIds = List.of("TX1", "TX2", "TX1", "TX3", "TX2", "TX1", "TX4");
+        Set<String> seen = new HashSet<>();
+        Set<String> result = new HashSet<>();
+
+        for (int i = 0; i < txIds.size(); i++) {
+            String tx = txIds.get(i);
+
+            if (!seen.add(tx)) {
+                result.add(tx);
+            }
+        }
+
+        System.out.println(result);
+
+        long end = System.nanoTime();
+        double finish = (end - start) / 1_000_000.0;
+
+        System.out.println("Время выполнения " + finish);
     }
 }
