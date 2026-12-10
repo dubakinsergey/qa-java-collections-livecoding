@@ -19,6 +19,7 @@ public class BlindCollectionTasks {
         groupHoldersByCurrencyUnique();
         findAccountsWithBannedPurchases();
         groupBuyersByCategory();
+        topMostFrequentEndpoint();
     }
 
     /**
@@ -306,5 +307,35 @@ public class BlindCollectionTasks {
             }
         }
         System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 1 (Частотный словарь + самый частый элемент, O(n)).
+     * Дан список упавших эндпоинтов: endpoints = {"/login", "/cart", "/login", "/pay", "/cart", "/login"}.
+     * Посчитай, сколько раз упал каждый эндпоинт, и выведи самый проблемный эндпоинт и число падений
+     * (ожидаемый вывод: /login -> 3).
+     */
+    public static void topMostFrequentEndpoint() {
+        List<String> endpoints = List.of("/login", "/cart", "/login", "/pay", "/cart", "/login");
+
+        Map<String, Integer> freq = new HashMap<>();
+        int countMost = Integer.MIN_VALUE;
+        String nameEndpointMost = null;
+
+        for (int i = 0; i < endpoints.size(); i++) {
+            String endpoint = endpoints.get(i);
+            int current = freq.getOrDefault(endpoint, 0);
+            int update = current + 1;
+
+            freq.put(endpoint, update);
+        }
+
+        for (Map.Entry<String, Integer> entry : freq.entrySet()) {
+            if (entry.getValue() > countMost) {
+                countMost = entry.getValue();
+                nameEndpointMost = entry.getKey();
+            }
+        }
+        System.out.println(nameEndpointMost + "-> " + countMost);
     }
 }
