@@ -9,16 +9,21 @@ import java.util.stream.Collectors;
 public class BlindCollectionTasks {
 
     public static void main(String[] args) {
-        findLostTests();
-        findDuplicateErrorCodes();
-        findMostFrequentEndpoint();
-        groupUsersByRole();
-        findCommonUserIds();
-        calculateDepartmentBudgets();
-        findHighActivityHolders();
-        groupHoldersByCurrencyUnique();
-        findAccountsWithBannedPurchases();
-        groupBuyersByCategory();
+//        findLostTests();
+//        findDuplicateErrorCodes();
+//        findMostFrequentEndpoint();
+//        groupUsersByRole();
+//        findCommonUserIds();
+//        calculateDepartmentBudgets();
+//        findHighActivityHolders();
+//        groupHoldersByCurrencyUnique();
+//        findAccountsWithBannedPurchases();
+//        groupBuyersByCategory();
+//        topMostFrequentEndpoint();
+//        topFindUniqueDuplicates();
+//        topFilterCleanUsers();
+//        topFindMissingRoles();
+        topFindCommonFailedTests();
     }
 
     /**
@@ -303,6 +308,137 @@ public class BlindCollectionTasks {
                 }
 
                 result.get(nameCategory).add(nameHolder);
+            }
+        }
+        System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 1 (Частотный словарь + самый частый элемент, O(n)).
+     * Дан список упавших эндпоинтов: endpoints = {"/login", "/cart", "/login", "/pay", "/cart", "/login"}.
+     * Посчитай, сколько раз упал каждый эндпоинт, и выведи самый проблемный эндпоинт и число падений
+     * (ожидаемый вывод: /login -> 3).
+     */
+    public static void topMostFrequentEndpoint() {
+        List<String> endpoints = List.of("/login", "/cart", "/login", "/pay", "/cart", "/login");
+
+        Map<String, Integer> freq = new HashMap<>();
+        int countMost = Integer.MIN_VALUE;
+        String nameEndpointMost = null;
+
+        for (int i = 0; i < endpoints.size(); i++) {
+            String endpoint = endpoints.get(i);
+            int current = freq.getOrDefault(endpoint, 0);
+            int update = current + 1;
+
+            freq.put(endpoint, update);
+        }
+
+        for (Map.Entry<String, Integer> entry : freq.entrySet()) {
+            if (entry.getValue() > countMost) {
+                countMost = entry.getValue();
+                nameEndpointMost = entry.getKey();
+            }
+        }
+        System.out.println(nameEndpointMost + "-> " + countMost);
+    }
+
+    /**
+     * Топ-7 / Задача 2 (Сбор уникальных дубликатов за O(n)).
+     * Дан список ID транзакций: txIds = {"TX1", "TX2", "TX1", "TX3", "TX2", "TX1", "TX4"}.
+     * Собери и выведи ТОЛЬКО те ID, которые встретились 2 и более раз (без повторов в ответе!)
+     * (ожидаемый вывод: [TX1, TX2]).
+     */
+    public static void topFindUniqueDuplicates() {
+        long start = System.nanoTime();
+
+        List<String> txIds = List.of("TX1", "TX2", "TX1", "TX3", "TX2", "TX1", "TX4");
+        Set<String> seen = new HashSet<>();
+        Set<String> result = new HashSet<>();
+
+        for (int i = 0; i < txIds.size(); i++) {
+            String tx = txIds.get(i);
+
+            if (!seen.add(tx)) {
+                result.add(tx);
+            }
+        }
+
+        System.out.println(result);
+
+        long end = System.nanoTime();
+        double finish = (end - start) / 1_000_000.0;
+
+        System.out.println("Время выполнения " + finish);
+    }
+
+    /**
+     * Топ-7 / Задача 3 (Сверка двух списков за O(n) без вложенных циклов).
+     * Дан список всех активных пользователей: activeUsers = {"ivan", "anna", "oleg", "maria", "petr"}
+     * и список заблокированных: bannedUsers = {"oleg", "petr", "ghost"}.
+     * Выведи только тех пользователей из activeUsers, которые НЕ находятся в чёрном списке
+     * (ожидаемый вывод: [ivan, anna, maria]).
+     */
+    public static void topFilterCleanUsers() {
+        List<String> activeUsers = List.of("ivan", "anna", "oleg", "maria", "petr");
+        List<String> bannedUsers = List.of("oleg", "petr", "ghost");
+
+        Set<String> bannedUsersSet = new HashSet<>(bannedUsers);
+        List<String> result = new ArrayList<>();
+
+        for (int i = 0; i < activeUsers.size(); i++) {
+            String active = activeUsers.get(i);
+
+            if (!bannedUsersSet.contains(active)) {
+                System.out.println(active);
+                result.add(active);
+            }
+        }
+        System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 3-bis (Поиск недостающих прав доступа за O(n)).
+     * Дан список обязательных ролей: requiredRoles = {"ADMIN", "READ", "WRITE", "AUDIT", "EXPORT"}
+     * и список ролей, которые реально выданы пользователю: actualRoles = {"READ", "EXPORT", "GUEST"}.
+     * Найди и выведи, каких обязательных ролей НЕ ХВАТАЕТ пользователю
+     * (ожидаемый вывод: [ADMIN, WRITE, AUDIT]).
+     */
+    public static void topFindMissingRoles() {
+        List<String> requiredRoles = List.of("ADMIN", "READ", "WRITE", "AUDIT", "EXPORT");
+        List<String> actualRoles = List.of("READ", "EXPORT", "GUEST");
+        Set<String> actualRolesSet = new HashSet<>(actualRoles);
+        List<String> result = new ArrayList<>();
+
+        for (int i = 0; i < requiredRoles.size(); i++) {
+            String required = requiredRoles.get(i);
+
+            if (!actualRolesSet.contains(required)) {
+                System.out.println(required);
+                result.add(required);
+            }
+        }
+        System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 3-ter (Поиск общих упавших тестов в двух прогонах за O(n)).
+     * Дан список упавших тестов на стенде QA: qaFailed = {"testLogin", "testPay", "testCart", "testProfile"}
+     * и список упавших тестов на стенде Stage: stageFailed = {"testSearch", "testPay", "testProfile", "testLogout"}.
+     * Найди и выведи тесты, которые упали на ОБОИХ стендах (общие элементы)
+     * (ожидаемый вывод: [testPay, testProfile]).
+     */
+    public static void topFindCommonFailedTests() {
+        List<String> qaFailed = List.of("testLogin", "testPay", "testCart", "testProfile");
+        List<String> stageFailed = List.of("testSearch", "testPay", "testProfile", "testLogout");
+        Set<String> qaFailedSet = new HashSet<>(qaFailed);
+        List<String> result = new ArrayList<>();
+
+        for (int i = 0; i < stageFailed.size(); i++) {
+            String stage = stageFailed.get(i);
+            if (qaFailedSet.contains(stage)) {
+                System.out.println(stage);
+                result.add(stage);
             }
         }
         System.out.println(result);
