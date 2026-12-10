@@ -21,7 +21,9 @@ public class BlindCollectionTasks {
 //        groupBuyersByCategory();
 //        topMostFrequentEndpoint();
 //        topFindUniqueDuplicates();
-        topFilterCleanUsers();
+//        topFilterCleanUsers();
+//        topFindMissingRoles();
+        topFindCommonFailedTests();
     }
 
     /**
@@ -390,6 +392,53 @@ public class BlindCollectionTasks {
             if (!bannedUsersSet.contains(active)) {
                 System.out.println(active);
                 result.add(active);
+            }
+        }
+        System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 3-bis (Поиск недостающих прав доступа за O(n)).
+     * Дан список обязательных ролей: requiredRoles = {"ADMIN", "READ", "WRITE", "AUDIT", "EXPORT"}
+     * и список ролей, которые реально выданы пользователю: actualRoles = {"READ", "EXPORT", "GUEST"}.
+     * Найди и выведи, каких обязательных ролей НЕ ХВАТАЕТ пользователю
+     * (ожидаемый вывод: [ADMIN, WRITE, AUDIT]).
+     */
+    public static void topFindMissingRoles() {
+        List<String> requiredRoles = List.of("ADMIN", "READ", "WRITE", "AUDIT", "EXPORT");
+        List<String> actualRoles = List.of("READ", "EXPORT", "GUEST");
+        Set<String> actualRolesSet = new HashSet<>(actualRoles);
+        List<String> result = new ArrayList<>();
+
+        for (int i = 0; i < requiredRoles.size(); i++) {
+            String required = requiredRoles.get(i);
+
+            if (!actualRolesSet.contains(required)) {
+                System.out.println(required);
+                result.add(required);
+            }
+        }
+        System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 3-ter (Поиск общих упавших тестов в двух прогонах за O(n)).
+     * Дан список упавших тестов на стенде QA: qaFailed = {"testLogin", "testPay", "testCart", "testProfile"}
+     * и список упавших тестов на стенде Stage: stageFailed = {"testSearch", "testPay", "testProfile", "testLogout"}.
+     * Найди и выведи тесты, которые упали на ОБОИХ стендах (общие элементы)
+     * (ожидаемый вывод: [testPay, testProfile]).
+     */
+    public static void topFindCommonFailedTests() {
+        List<String> qaFailed = List.of("testLogin", "testPay", "testCart", "testProfile");
+        List<String> stageFailed = List.of("testSearch", "testPay", "testProfile", "testLogout");
+        Set<String> qaFailedSet = new HashSet<>(qaFailed);
+        List<String> result = new ArrayList<>();
+
+        for (int i = 0; i < stageFailed.size(); i++) {
+            String stage = stageFailed.get(i);
+            if (qaFailedSet.contains(stage)) {
+                System.out.println(stage);
+                result.add(stage);
             }
         }
         System.out.println(result);
