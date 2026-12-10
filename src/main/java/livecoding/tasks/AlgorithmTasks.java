@@ -5,29 +5,30 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
-        drillReverseString();
-        drillPalindrome();
-        drillSecondMax();
-        warmupPalindrome();
-        drillAnagrams();
-        drillTwoSum();
-        drillValidBrackets();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+//        drillReverseString();
+//        drillPalindrome();
+//        drillSecondMax();
+//        warmupPalindrome();
+//        drillAnagrams();
+//        drillTwoSum();
+//        drillValidBrackets();
+        warmupBubbleSortDay2();
     }
 
     /**
@@ -711,5 +712,47 @@ public class AlgorithmTasks {
         }
 
         System.out.println(isValid);
+    }
+
+    /**
+     * Разминка 1 (Bubble Sort с оптимизацией swapped, O(n^2) / O(n)).
+     * Дан массив приоритетов багов: priorities = {4, 1, 5, 2, 3}.
+     * Отсортируй его по возрастанию пузырьком с ранним выходом swapped
+     * (ожидаемый вывод: [1, 2, 3, 4, 5]).
+     */
+    public static void warmupBubbleSortDay2() {
+        int[] priorities = {4, 1, 5, 2, 3};
+
+
+        for (int i = 0; i < priorities.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < priorities.length - 1 - i; j++) {
+
+                if (priorities[j] > priorities[j + 1]) {
+                    int temp = priorities[j];
+                    priorities[j] = priorities[j + 1];
+                    priorities[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+        System.out.println(Arrays.toString(priorities));
+    }
+
+    /**
+     * Разминка 2 (Ручной разворот строки через Two Pointers, O(n)).
+     * Дана строка: framework = "restassured".
+     * Разверни её вручную через toCharArray() + Two Pointers + new String(...)
+     * (ожидаемый вывод: derussatser).
+     */
+    public static void warmupReverseStringDay2() {
+        String framework = "restassured";
+
+
     }
 }
