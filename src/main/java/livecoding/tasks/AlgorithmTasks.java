@@ -5,35 +5,35 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
-//        drillBubbleSort();
-//        drillReverseArray();
-//        drillReverseString();
-//        drillPalindrome();
-//        drillSecondMax();
-//        warmupPalindrome();
-//        drillAnagrams();
-//        drillTwoSum();
-//        drillValidBrackets();
-//        warmupBubbleSortDay2();
-//        warmupReverseStringDay2();
-//        drillAnagramsTrapCase();
-//        drillTwoSumRound2();
-//        drillValidBracketsRound2();
-//        warmupBubbleSortFriday();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
+        drillBubbleSort();
+        drillReverseArray();
+        drillReverseString();
+        drillPalindrome();
+        drillSecondMax();
+        warmupPalindrome();
+        drillAnagrams();
+        drillTwoSum();
+        drillValidBrackets();
+        warmupBubbleSortDay2();
+        warmupReverseStringDay2();
+        drillAnagramsTrapCase();
+        drillTwoSumRound2();
+        drillValidBracketsRound2();
+        warmupBubbleSortFriday();
         warmupPalindromeFriday();
     }
 
@@ -885,7 +885,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Разминка 1 (Bubble Sort с оптимизацией swapped, O(n^2) / O(n)).
+     * (Bubble Sort с оптимизацией swapped, O(n^2) / O(n)).
      * Дан массив времени загрузки страниц (мс): loadTimes = {850, 320, 610, 190, 440}.
      * Отсортируй его по возрастанию пузырьком с ранним выходом swapped
      * (ожидаемый вывод: [190, 320, 440, 610, 850]).
@@ -916,7 +916,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Разминка 2 (Two Pointers — проверка палиндрома, O(n) по времени и O(1) по памяти).
+     * (Two Pointers — проверка палиндрома, O(n) по времени и O(1) по памяти).
      * Дана строка: word = "refer".
      * Проверь с помощью двух указателей left и right, является ли она палиндромом
      * (ожидаемый вывод: true).

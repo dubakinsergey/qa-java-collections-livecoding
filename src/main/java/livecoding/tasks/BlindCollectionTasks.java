@@ -23,7 +23,8 @@ public class BlindCollectionTasks {
 //        topFindUniqueDuplicates();
 //        topFilterCleanUsers();
 //        topFindMissingRoles();
-        topFindCommonFailedTests();
+//        topFindCommonFailedTests();
+        topRemoveDuplicatesKeepOrder();
     }
 
     /**
@@ -442,5 +443,27 @@ public class BlindCollectionTasks {
             }
         }
         System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 4 (Удаление дубликатов с сохранением исходного порядка за O(n)).
+     * Дан список пройденных шагов теста: steps = {"open", "login", "open", "search", "login", "pay", "search"}.
+     * Очисти список от дубликатов, сохранив порядок первого появления шагов
+     * (ожидаемый вывод: [open, login, search, pay]).
+     */
+    public static void topRemoveDuplicatesKeepOrder() {
+        List<String> steps = List.of("open", "login", "open", "search", "login", "pay", "search");
+
+        List<String> cleanShort = new ArrayList<>(new LinkedHashSet<>(steps)); // в одну строку
+
+        Set<String> result = new LinkedHashSet<>();
+
+        for (int i = 0; i < steps.size(); i++) {
+            String step = steps.get(i);
+            result.add(step);
+        }
+
+        System.out.println(result);
+        System.out.println("В одну строку " + cleanShort);
     }
 }
