@@ -9,21 +9,24 @@ import java.util.stream.Collectors;
 public class BlindCollectionTasks {
 
     public static void main(String[] args) {
-//        findLostTests();
-//        findDuplicateErrorCodes();
-//        findMostFrequentEndpoint();
-//        groupUsersByRole();
-//        findCommonUserIds();
-//        calculateDepartmentBudgets();
-//        findHighActivityHolders();
-//        groupHoldersByCurrencyUnique();
-//        findAccountsWithBannedPurchases();
-//        groupBuyersByCategory();
-//        topMostFrequentEndpoint();
-//        topFindUniqueDuplicates();
-//        topFilterCleanUsers();
-//        topFindMissingRoles();
+        findLostTests();
+        findDuplicateErrorCodes();
+        findMostFrequentEndpoint();
+        groupUsersByRole();
+        findCommonUserIds();
+        calculateDepartmentBudgets();
+        findHighActivityHolders();
+        groupHoldersByCurrencyUnique();
+        findAccountsWithBannedPurchases();
+        groupBuyersByCategory();
+        topMostFrequentEndpoint();
+        topFindUniqueDuplicates();
+        topFilterCleanUsers();
+        topFindMissingRoles();
         topFindCommonFailedTests();
+        topRemoveDuplicatesKeepOrder();
+        topGroupTestsByService();
+        topFindSuspiciousAccounts();
     }
 
     /**
@@ -442,5 +445,94 @@ public class BlindCollectionTasks {
             }
         }
         System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 4 (Удаление дубликатов с сохранением исходного порядка за O(n)).
+     * Дан список пройденных шагов теста: steps = {"open", "login", "open", "search", "login", "pay", "search"}.
+     * Очисти список от дубликатов, сохранив порядок первого появления шагов
+     * (ожидаемый вывод: [open, login, search, pay]).
+     */
+    public static void topRemoveDuplicatesKeepOrder() {
+        List<String> steps = List.of("open", "login", "open", "search", "login", "pay", "search");
+
+        List<String> cleanShort = new ArrayList<>(new LinkedHashSet<>(steps)); // в одну строку
+
+        Set<String> result = new LinkedHashSet<>();
+
+        for (int i = 0; i < steps.size(); i++) {
+            String step = steps.get(i);
+            result.add(step);
+        }
+
+        System.out.println(result);
+        System.out.println("В одну строку " + cleanShort);
+    }
+
+    /**
+     * Топ-7 / Задача 5 (Группировка в списки Map<K, List<V>>, O(n)).
+     * Дан список упавших тестов в формате "Сервис:НазваниеТеста":
+     * failedTests = {"Auth:loginTest", "Pay:cardPayTest", "Auth:logoutTest", "Cart:addItemTest", "Pay:refundTest"}.
+     * Сгруппируй названия тестов по имени сервиса в Map<String, List<String>> и выведи результат
+     * (ожидаемый вывод: {Auth=[loginTest, logoutTest], Pay=[cardPayTest, refundTest], Cart=[addItemTest]}).
+     */
+    public static void topGroupTestsByService() {
+        List<String> failedTests = List.of(
+                "Auth:loginTest", "Pay:cardPayTest", "Auth:logoutTest", "Cart:addItemTest", "Pay:refundTest"
+        );
+
+        Map<String, List<String>> result = new HashMap<>();
+
+        for (int i = 0; i < failedTests.size(); i++) {
+            String[] part = failedTests.get(i).split(":");
+            String name = part[0];
+            String test = part[1];
+
+            if (!result.containsKey(name)) {
+                result.put(name, new ArrayList<>());
+            }
+
+            result.get(name).add(test);
+        }
+
+        System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 6 (Объекты BankAccount + вложенные списки + чёрный список за O(n)).
+     * Даны счета клиентов (у каждого есть holder и список транзакций getTransactions())
+     * и чёрный список подозрительных транзакций: suspiciousTx = {"TX_DARK", "TX_OFFSHORE", "TX_FRAUD"}.
+     * Найди и выведи имена всех владельцев счетов (holder), у которых в истории есть ХОТЯ БЫ ОДНА
+     * транзакция из чёрного списка (без повторов имён в ответе, ожидаемый вывод: [Ivan, Oleg]).
+     */
+    public static void topFindSuspiciousAccounts() {
+        long start = System.nanoTime();
+
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Ivan", "RUB", List.of("TX_101", "TX_OFFSHORE", "TX_FRAUD")),
+                new BankAccount("Anna", "USD", List.of("TX_202", "TX_303")),
+                new BankAccount("Oleg", "EUR", List.of("TX_404", "TX_DARK"))
+        );
+        List<String> suspiciousTx = List.of("TX_DARK", "TX_OFFSHORE", "TX_FRAUD");
+        Set<String> suspiciousSet = new HashSet<>(suspiciousTx);
+        Set<String> result = new LinkedHashSet<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount acc = accounts.get(i);
+            List<String> transactionsList = acc.getTransactions();
+
+            for (int j = 0; j < transactionsList.size(); j++) {
+
+                if (suspiciousSet.contains(transactionsList.get(j))) {
+                    result.add(acc.getHolder());
+                    break;
+                }
+            }
+        }
+
+        System.out.println(result);
+        long end = System.nanoTime();
+        double finishTime = (end - start) / 1_000_000.0;
+        System.out.println("Время в мс " + finishTime);
     }
 }
