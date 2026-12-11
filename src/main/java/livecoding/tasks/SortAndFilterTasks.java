@@ -7,7 +7,8 @@ public class SortAndFilterTasks {
     public static void main(String[] args) {
 //        sortStringAlphabetically();
 //        sortStringManuallyBubble();
-        checkDirtyPalindrome();
+//        checkDirtyPalindrome();
+        sortIntArrayDescending();
     }
 
     /**
@@ -91,5 +92,32 @@ public class SortAndFilterTasks {
             right--;
         }
         System.out.println(isPalindrome);
+    }
+
+    /**
+     * Задача 4 (Сортировка массива примитивов int[] по УБЫВАНИЮ, O(n log n)).
+     * Дан массив времени ответа (мс): responseTimes = {120, 45, 890, 310, 50}.
+     * Отсортируй его по убыванию (подсказка: Arrays.sort(responseTimes) по возрастанию +
+     * твой родной Two Pointers для разворота на месте!)
+     * (ожидаемый вывод: [890, 310, 120, 50, 45]).
+     */
+    public static void sortIntArrayDescending() {
+        int[] responseTimes = {120, 45, 890, 310, 50};
+
+        Arrays.sort(responseTimes);
+        System.out.println(Arrays.toString(responseTimes));
+
+        int left = 0;
+        int right = responseTimes.length - 1;
+
+        while (left < right) {
+            int temp = responseTimes[left];
+            responseTimes[left] = responseTimes[right];
+            responseTimes[right] = temp;
+
+            left++;
+            right--;
+        }
+        System.out.println(Arrays.toString(responseTimes));
     }
 }
