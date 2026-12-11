@@ -5,34 +5,35 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
-        drillReverseString();
-        drillPalindrome();
-        drillSecondMax();
-        warmupPalindrome();
-        drillAnagrams();
-        drillTwoSum();
-        drillValidBrackets();
-        warmupBubbleSortDay2();
-        warmupReverseStringDay2();
-        drillAnagramsTrapCase();
-        drillTwoSumRound2();
-        drillValidBracketsRound2();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+//        drillReverseString();
+//        drillPalindrome();
+//        drillSecondMax();
+//        warmupPalindrome();
+//        drillAnagrams();
+//        drillTwoSum();
+//        drillValidBrackets();
+//        warmupBubbleSortDay2();
+//        warmupReverseStringDay2();
+//        drillAnagramsTrapCase();
+//        drillTwoSumRound2();
+//        drillValidBracketsRound2();
+        warmupBubbleSortFriday();
     }
 
     /**
@@ -881,4 +882,47 @@ public class AlgorithmTasks {
 
         System.out.println(isValid);
     }
+
+    /**
+     * Разминка 1 (Bubble Sort с оптимизацией swapped, O(n^2) / O(n)).
+     * Дан массив времени загрузки страниц (мс): loadTimes = {850, 320, 610, 190, 440}.
+     * Отсортируй его по возрастанию пузырьком с ранним выходом swapped
+     * (ожидаемый вывод: [190, 320, 440, 610, 850]).
+     */
+    public static void warmupBubbleSortFriday() {
+        int[] loadTimes = {850, 320, 610, 190, 440};
+
+        for (int i = 0; i < loadTimes.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < loadTimes.length - 1 - i; j++) {
+
+                if (loadTimes[j] > loadTimes[j + 1]) {
+                    int temp = loadTimes[j];
+                    loadTimes[j] = loadTimes[j + 1];
+                    loadTimes[j + 1] = temp;
+                    swapped = true;
+                }
+
+            }
+
+            if (!swapped) {
+                break;
+            }
+
+        }
+        System.out.println(Arrays.toString(loadTimes));
+    }
+
+    /**
+     * Разминка 2 (Two Pointers — проверка палиндрома, O(n) по времени и O(1) по памяти).
+     * Дана строка: word = "refer".
+     * Проверь с помощью двух указателей left и right, является ли она палиндромом
+     * (ожидаемый вывод: true).
+     */
+    public static void warmupPalindromeFriday() {
+        String word = "refer";
+
+    }
+
 }
