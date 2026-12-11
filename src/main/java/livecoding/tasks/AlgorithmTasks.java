@@ -33,7 +33,8 @@ public class AlgorithmTasks {
 //        drillAnagramsTrapCase();
 //        drillTwoSumRound2();
 //        drillValidBracketsRound2();
-        warmupBubbleSortFriday();
+//        warmupBubbleSortFriday();
+        warmupPalindromeFriday();
     }
 
     /**
@@ -922,7 +923,21 @@ public class AlgorithmTasks {
      */
     public static void warmupPalindromeFriday() {
         String word = "refer";
+        boolean isPalindrome = true;
+        int left = 0;
+        int right = word.length() - 1;
 
+        while (left < right) {
+
+            if (word.charAt(left) != word.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+
+        System.out.println(isPalindrome);
     }
-
 }
