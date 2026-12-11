@@ -6,7 +6,8 @@ public class SortAndFilterTasks {
 
     public static void main(String[] args) {
 //        sortStringAlphabetically();
-        sortStringManuallyBubble();
+//        sortStringManuallyBubble();
+        checkDirtyPalindrome();
     }
 
     /**
@@ -66,8 +67,29 @@ public class SortAndFilterTasks {
      */
     public static void checkDirtyPalindrome() {
         String phrase = "A man, a plan, a canal: Panama";
+        StringBuilder sbClean = new StringBuilder();
 
-        // Твоё решение
+        for (int i = 0; i < phrase.length(); i++) {
+            char simbol = phrase.charAt(i);
+            if (Character.isLetterOrDigit(simbol)) {
+                sbClean.append(Character.toLowerCase(simbol));
+            }
+        }
+
+        String str = sbClean.toString();
+        boolean isPalindrome = true;
+        int left = 0;
+        int right = str.length() - 1;
+
+        while (left < right) {
+            if (str.charAt(left) != str.charAt(right)) {
+                isPalindrome = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println(isPalindrome);
     }
-
 }
