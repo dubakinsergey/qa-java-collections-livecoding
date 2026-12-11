@@ -5,7 +5,8 @@ import java.util.Arrays;
 public class SortAndFilterTasks {
 
     public static void main(String[] args) {
-        sortStringAlphabetically();
+//        sortStringAlphabetically();
+        sortStringManuallyBubble();
     }
 
     /**
@@ -18,8 +19,8 @@ public class SortAndFilterTasks {
         String raw = "selenium";
         char[] chars = raw.toCharArray();
         Arrays.sort(chars); // сортировка массива
-
         String result = new String(chars);
+
         System.out.println(Arrays.toString(chars));
         System.out.println(result);
     }
@@ -32,8 +33,27 @@ public class SortAndFilterTasks {
      */
     public static void sortStringManuallyBubble() {
         String raw = "docker";
+        char[] simbols = raw.toCharArray();
 
-        // Твоё решение (в Java символы сравниваются как числа: chars[j] > chars[j + 1])
+        for (int i = 0; i < simbols.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < simbols.length - 1 - i; j++) {
+                if (simbols[j] > simbols[j + 1]) {
+                    char temp = simbols[j];
+                    simbols[j] = simbols[j + 1];
+                    simbols[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+
+        String result = new String(simbols);
+        System.out.println(result);
     }
 
     /**
