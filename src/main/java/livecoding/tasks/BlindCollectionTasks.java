@@ -24,7 +24,8 @@ public class BlindCollectionTasks {
 //        topFilterCleanUsers();
 //        topFindMissingRoles();
 //        topFindCommonFailedTests();
-        topRemoveDuplicatesKeepOrder();
+//        topRemoveDuplicatesKeepOrder();
+        topGroupTestsByService();
     }
 
     /**
@@ -465,5 +466,34 @@ public class BlindCollectionTasks {
 
         System.out.println(result);
         System.out.println("В одну строку " + cleanShort);
+    }
+
+    /**
+     * Топ-7 / Задача 5 (Группировка в списки Map<K, List<V>>, O(n)).
+     * Дан список упавших тестов в формате "Сервис:НазваниеТеста":
+     * failedTests = {"Auth:loginTest", "Pay:cardPayTest", "Auth:logoutTest", "Cart:addItemTest", "Pay:refundTest"}.
+     * Сгруппируй названия тестов по имени сервиса в Map<String, List<String>> и выведи результат
+     * (ожидаемый вывод: {Auth=[loginTest, logoutTest], Pay=[cardPayTest, refundTest], Cart=[addItemTest]}).
+     */
+    public static void topGroupTestsByService() {
+        List<String> failedTests = List.of(
+                "Auth:loginTest", "Pay:cardPayTest", "Auth:logoutTest", "Cart:addItemTest", "Pay:refundTest"
+        );
+
+        Map<String, List<String>> result = new HashMap<>();
+
+        for (int i = 0; i < failedTests.size(); i++) {
+            String[] part = failedTests.get(i).split(":");
+            String name = part[0];
+            String test = part[1];
+
+            if (!result.containsKey(name)) {
+                result.put(name, new ArrayList<>());
+            }
+
+            result.get(name).add(test);
+        }
+
+        System.out.println(result);
     }
 }
