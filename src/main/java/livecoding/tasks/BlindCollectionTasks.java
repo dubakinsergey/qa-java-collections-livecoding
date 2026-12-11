@@ -9,23 +9,24 @@ import java.util.stream.Collectors;
 public class BlindCollectionTasks {
 
     public static void main(String[] args) {
-//        findLostTests();
-//        findDuplicateErrorCodes();
-//        findMostFrequentEndpoint();
-//        groupUsersByRole();
-//        findCommonUserIds();
-//        calculateDepartmentBudgets();
-//        findHighActivityHolders();
-//        groupHoldersByCurrencyUnique();
-//        findAccountsWithBannedPurchases();
-//        groupBuyersByCategory();
-//        topMostFrequentEndpoint();
-//        topFindUniqueDuplicates();
-//        topFilterCleanUsers();
-//        topFindMissingRoles();
-//        topFindCommonFailedTests();
-//        topRemoveDuplicatesKeepOrder();
+        findLostTests();
+        findDuplicateErrorCodes();
+        findMostFrequentEndpoint();
+        groupUsersByRole();
+        findCommonUserIds();
+        calculateDepartmentBudgets();
+        findHighActivityHolders();
+        groupHoldersByCurrencyUnique();
+        findAccountsWithBannedPurchases();
+        groupBuyersByCategory();
+        topMostFrequentEndpoint();
+        topFindUniqueDuplicates();
+        topFilterCleanUsers();
+        topFindMissingRoles();
+        topFindCommonFailedTests();
+        topRemoveDuplicatesKeepOrder();
         topGroupTestsByService();
+        topFindSuspiciousAccounts();
     }
 
     /**
@@ -495,5 +496,43 @@ public class BlindCollectionTasks {
         }
 
         System.out.println(result);
+    }
+
+    /**
+     * Топ-7 / Задача 6 (Объекты BankAccount + вложенные списки + чёрный список за O(n)).
+     * Даны счета клиентов (у каждого есть holder и список транзакций getTransactions())
+     * и чёрный список подозрительных транзакций: suspiciousTx = {"TX_DARK", "TX_OFFSHORE", "TX_FRAUD"}.
+     * Найди и выведи имена всех владельцев счетов (holder), у которых в истории есть ХОТЯ БЫ ОДНА
+     * транзакция из чёрного списка (без повторов имён в ответе, ожидаемый вывод: [Ivan, Oleg]).
+     */
+    public static void topFindSuspiciousAccounts() {
+        long start = System.nanoTime();
+
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Ivan", "RUB", List.of("TX_101", "TX_OFFSHORE", "TX_FRAUD")),
+                new BankAccount("Anna", "USD", List.of("TX_202", "TX_303")),
+                new BankAccount("Oleg", "EUR", List.of("TX_404", "TX_DARK"))
+        );
+        List<String> suspiciousTx = List.of("TX_DARK", "TX_OFFSHORE", "TX_FRAUD");
+        Set<String> suspiciousSet = new HashSet<>(suspiciousTx);
+        Set<String> result = new LinkedHashSet<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            BankAccount acc = accounts.get(i);
+            List<String> transactionsList = acc.getTransactions();
+
+            for (int j = 0; j < transactionsList.size(); j++) {
+
+                if (suspiciousSet.contains(transactionsList.get(j))) {
+                    result.add(acc.getHolder());
+                    break;
+                }
+            }
+        }
+
+        System.out.println(result);
+        long end = System.nanoTime();
+        double finishTime = (end - start) / 1_000_000.0;
+        System.out.println("Время в мс " + finishTime);
     }
 }
