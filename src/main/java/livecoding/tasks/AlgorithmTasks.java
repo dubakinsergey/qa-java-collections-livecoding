@@ -5,36 +5,37 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
-        drillReverseString();
-        drillPalindrome();
-        drillSecondMax();
-        warmupPalindrome();
-        drillAnagrams();
-        drillTwoSum();
-        drillValidBrackets();
-        warmupBubbleSortDay2();
-        warmupReverseStringDay2();
-        drillAnagramsTrapCase();
-        drillTwoSumRound2();
-        drillValidBracketsRound2();
-        warmupBubbleSortFriday();
-        warmupPalindromeFriday();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+//        drillReverseString();
+//        drillPalindrome();
+//        drillSecondMax();
+//        warmupPalindrome();
+//        drillAnagrams();
+//        drillTwoSum();
+//        drillValidBrackets();
+//        warmupBubbleSortDay2();
+//        warmupReverseStringDay2();
+//        drillAnagramsTrapCase();
+//        drillTwoSumRound2();
+//        drillValidBracketsRound2();
+//        warmupBubbleSortFriday();
+//        warmupPalindromeFriday();
+        mondayConcreteTwoSum();
     }
 
     /**
@@ -939,5 +940,30 @@ public class AlgorithmTasks {
         }
 
         System.out.println(isPalindrome);
+    }
+
+    /**
+     * Утренний Бетон 1 (Two Sum через HashMap, O(n)).
+     * Дан массив кодов/сумм: amounts = {350, 120, 890, 430, 210}, целевая сумма: target = 550.
+     * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 550, за один проход O(n)
+     * (ожидаемый вывод: Индексы 1 3, так как 120 + 430 = 550).
+     */
+    public static void mondayConcreteTwoSum() {
+        int[] amounts = {350, 120, 890, 430, 210};
+        int target = 550;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < amounts.length; i++) {
+            int amount = amounts[i];
+            int needed = target - amount;
+
+            if (seen.containsKey(needed)) {
+                System.out.println("Индексы " + seen.get(needed) + " " + i);
+                break;
+            }
+
+            seen.put(amount, i);
+        }
     }
 }
