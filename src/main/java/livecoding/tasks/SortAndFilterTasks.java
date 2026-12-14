@@ -14,7 +14,8 @@ public class SortAndFilterTasks {
 //        sortIntArrayDescending();
 //        filterErrorCodesArray();
 //        safeSortAndFilterImmutableList();
-        sortBankAccountsByHolder();
+//        sortBankAccountsByHolder();
+        filterValidHeadersArray();
     }
 
     /**
@@ -194,5 +195,35 @@ public class SortAndFilterTasks {
                 .collect(Collectors.toList());
 
         System.out.println(result);
+    }
+
+    /**
+     * Задача 4 (Фильтрация массива String[] от null и пустых строк в новый массив точной длины, O(n)).
+     * Дан массив заголовков из ответа API: rawHeaders = {"Bearer token", null, "  ", "application/json", "", "gzip"}.
+     * Оставь только непустые строки (header != null && !header.isBlank()) и выведи новый String[] без null в хвосте
+     * (ожидаемый вывод: [Bearer token, application/json, gzip]).
+     */
+    public static void filterValidHeadersArray() {
+        String[] rawHeaders = {"Bearer token", null, "  ", "application/json", "", "gzip"};
+        int count = 0;
+
+        for (int i = 0; i < rawHeaders.length; i++) {
+            String header = rawHeaders[i];
+            if (header != null && !header.isBlank()) {
+                count++;
+            }
+        }
+
+        String[] result = new String[count];
+        int ind = 0;
+
+        for (int i = 0; i < rawHeaders.length; i++) {
+            String header = rawHeaders[i];
+            if (header != null && !header.isBlank()) {
+                result[ind] = header;
+                ind++;
+            }
+        }
+        System.out.println(Arrays.toString(result));
     }
 }
