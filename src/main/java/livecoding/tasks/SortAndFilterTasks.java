@@ -1,15 +1,19 @@
 package livecoding.tasks;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class SortAndFilterTasks {
 
     public static void main(String[] args) {
-//        sortStringAlphabetically();
-//        sortStringManuallyBubble();
-//        checkDirtyPalindrome();
-//        sortIntArrayDescending();
+        sortStringAlphabetically();
+        sortStringManuallyBubble();
+        checkDirtyPalindrome();
+        sortIntArrayDescending();
         filterErrorCodesArray();
+        safeSortAndFilterImmutableList();
     }
 
     /**
@@ -150,5 +154,22 @@ public class SortAndFilterTasks {
             }
         }
         System.out.println(Arrays.toString(errors));
+    }
+
+    /**
+     * Задача 2 (Безопасная сортировка и фильтрация неизменяемого List.of, O(n log n)).
+     * Дан неизменяемый список тегов: rawTags = List.of("smoke", "flaky", "regression", "broken", "api").
+     * 1) Скопируй в изменяемый ArrayList (иначе словишь UnsupportedOperationException!);
+     * 2) Удали теги "flaky" и "broken" безопасным методом removeIf(...);
+     * 3) Отсортируй оставшиеся теги по алфавиту (Collections.sort или list.sort) и выведи
+     * (ожидаемый вывод: [api, regression, smoke]).
+     */
+    public static void safeSortAndFilterImmutableList() {
+        List<String> rawTags = List.of("smoke", "flaky", "regression", "broken", "api");
+
+        List<String> copyRawTags = new ArrayList<>(rawTags);
+        copyRawTags.removeIf(tag -> tag.equals("flaky") || tag.equals("broken"));
+        Collections.sort(copyRawTags);
+        System.out.println(copyRawTags);
     }
 }
