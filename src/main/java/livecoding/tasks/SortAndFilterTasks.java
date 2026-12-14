@@ -15,7 +15,8 @@ public class SortAndFilterTasks {
 //        filterErrorCodesArray();
 //        safeSortAndFilterImmutableList();
 //        sortBankAccountsByHolder();
-        filterValidHeadersArray();
+//        filterValidHeadersArray();
+        sortServicesByLength();
     }
 
     /**
@@ -225,5 +226,24 @@ public class SortAndFilterTasks {
             }
         }
         System.out.println(Arrays.toString(result));
+    }
+
+    /**
+     * Задача 5 (Сортировка массива String[] по длине строки, O(n log n)).
+     * Дан массив сервисов: services = {"notification", "api", "gateway", "db", "billing"}.
+     * Отсортируй его от самой короткой строки к самой длинной (Comparator.comparingInt(String::length))
+     * (ожидаемый вывод: [db, api, gateway, billing, notification]).
+     */
+    public static void sortServicesByLength() {
+        String[] services = {"notification", "api", "gateway", "db", "billing"};
+
+        List<String> result = Arrays.stream(services)
+                .sorted(Comparator.comparingInt(String::length))
+                .collect(Collectors.toList());
+
+        System.out.println("Через стримы: " + result);
+
+        Arrays.sort(services, Comparator.comparingInt(String::length));
+        System.out.println("Быстрый вариант решения: " + Arrays.toString(services));
     }
 }
