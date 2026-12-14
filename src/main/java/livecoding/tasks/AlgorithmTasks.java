@@ -35,7 +35,8 @@ public class AlgorithmTasks {
 //        drillValidBracketsRound2();
 //        warmupBubbleSortFriday();
 //        warmupPalindromeFriday();
-        mondayConcreteTwoSum();
+//        mondayConcreteTwoSum();
+        mondayConcreteValidBrackets();
     }
 
     /**
@@ -965,5 +966,43 @@ public class AlgorithmTasks {
 
             seen.put(amount, i);
         }
+    }
+
+    /**
+     * Утренний Бетон 2 (Валидные скобки через стек ArrayDeque, O(n)).
+     * Дана строка из ответа парсера: payload = "{[()]}[]".
+     * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
+     * правильно ли расставлены все три вида скобок (), {}, []
+     * (ожидаемый вывод: true).
+     */
+    public static void mondayConcreteValidBrackets() {
+        String payload = "{[()]}[]";
+        boolean isValid = true;
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < payload.length(); i++) {
+            char bracket = payload.charAt(i);
+
+            if (bracket == '{' || bracket == '[' || bracket == '(') {
+                stack.push(bracket);
+            } else if (bracket == '}' || bracket == ']' || bracket == ')') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if (bracket == '}' && top != '{' || bracket == ']' && top != '[' || bracket == ')' && top != '(') {
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
     }
 }
