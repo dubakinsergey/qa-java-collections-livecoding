@@ -18,6 +18,7 @@ public class SortAndFilterTasks {
         filterValidHeadersArray();
         sortServicesByLength();
         filterAndSortLatenciesDesc();
+        filterAndSortLatenciesDescByFor();
     }
 
     /**
@@ -262,6 +263,22 @@ public class SortAndFilterTasks {
                 .sorted(Comparator.reverseOrder())
                 .collect(Collectors.toList());
 
+        System.out.println(result);
+    }
+
+    public static void filterAndSortLatenciesDescByFor() {
+        List<Integer> latencies = List.of(45, 320, 12, 890, 150, 500, 95);
+        List<Integer> result = new ArrayList<>();
+
+        for (int i = 0; i < latencies.size(); i++) {
+            int time = latencies.get(i);
+
+            if (time >= 100) {
+                result.add(time);
+            }
+        }
+
+        result.sort(Comparator.reverseOrder());
         System.out.println(result);
     }
 }
