@@ -35,6 +35,8 @@ public class AlgorithmTasks {
         drillValidBracketsRound2();
         warmupBubbleSortFriday();
         warmupPalindromeFriday();
+        mondayConcreteTwoSum();
+        mondayConcreteValidBrackets();
     }
 
     /**
@@ -939,5 +941,68 @@ public class AlgorithmTasks {
         }
 
         System.out.println(isPalindrome);
+    }
+
+    /**
+     * Утренний Бетон 1 (Two Sum через HashMap, O(n)).
+     * Дан массив кодов/сумм: amounts = {350, 120, 890, 430, 210}, целевая сумма: target = 550.
+     * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 550, за один проход O(n)
+     * (ожидаемый вывод: Индексы 1 3, так как 120 + 430 = 550).
+     */
+    public static void mondayConcreteTwoSum() {
+        int[] amounts = {350, 120, 890, 430, 210};
+        int target = 550;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < amounts.length; i++) {
+            int amount = amounts[i];
+            int needed = target - amount;
+
+            if (seen.containsKey(needed)) {
+                System.out.println("Индексы " + seen.get(needed) + " " + i);
+                break;
+            }
+
+            seen.put(amount, i);
+        }
+    }
+
+    /**
+     * Утренний Бетон 2 (Валидные скобки через стек ArrayDeque, O(n)).
+     * Дана строка из ответа парсера: payload = "{[()]}[]".
+     * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
+     * правильно ли расставлены все три вида скобок (), {}, []
+     * (ожидаемый вывод: true).
+     */
+    public static void mondayConcreteValidBrackets() {
+        String payload = "{[()]}[]";
+        boolean isValid = true;
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < payload.length(); i++) {
+            char bracket = payload.charAt(i);
+
+            if (bracket == '{' || bracket == '[' || bracket == '(') {
+                stack.push(bracket);
+            } else if (bracket == '}' || bracket == ']' || bracket == ')') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if (bracket == '}' && top != '{' || bracket == ']' && top != '[' || bracket == ')' && top != '(') {
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
     }
 }

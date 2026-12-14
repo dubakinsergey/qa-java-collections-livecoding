@@ -1,14 +1,24 @@
 package livecoding.tasks;
 
-import java.util.Arrays;
+import livecoding.model.BankAccount;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class SortAndFilterTasks {
 
     public static void main(String[] args) {
-//        sortStringAlphabetically();
-//        sortStringManuallyBubble();
-//        checkDirtyPalindrome();
+        sortStringAlphabetically();
+        sortStringManuallyBubble();
+        checkDirtyPalindrome();
         sortIntArrayDescending();
+        filterErrorCodesArray();
+        safeSortAndFilterImmutableList();
+        sortBankAccountsByHolder();
+        filterValidHeadersArray();
+        sortServicesByLength();
+        filterAndSortLatenciesDesc();
+        filterAndSortLatenciesDescByFor();
     }
 
     /**
@@ -119,5 +129,156 @@ public class SortAndFilterTasks {
             right--;
         }
         System.out.println(Arrays.toString(responseTimes));
+    }
+
+    /**
+     * Задача 1 (Фильтрация массива int[] в новый массив точной длины, O(n)).
+     * Дан массив HTTP-статусов: statusCodes = {200, 404, 201, 500, 302, 502, 204}.
+     * Отфильтруй только коды ошибок (>= 400) и выведи новый массив int[] без лишних нулей в конце
+     * (ожидаемый вывод: [404, 500, 502]).
+     */
+    public static void filterErrorCodesArray() {
+        int[] statusCodes = {200, 404, 201, 500, 302, 502, 204};
+        int count = 0;
+
+        for (int i = 0; i < statusCodes.length; i++) {
+            int code = statusCodes[i];
+
+            if (code >= 400) {
+                count++;
+            }
+        }
+
+        int[] errors = new int[count];
+        int idx = 0;
+
+        for (int i = 0; i < statusCodes.length; i++) {
+            if (statusCodes[i] >= 400) {
+                errors[idx] = statusCodes[i];
+                idx = idx + 1;
+            }
+        }
+        System.out.println(Arrays.toString(errors));
+    }
+
+    /**
+     * Задача 2 (Безопасная сортировка и фильтрация неизменяемого List.of, O(n log n)).
+     * Дан неизменяемый список тегов: rawTags = List.of("smoke", "flaky", "regression", "broken", "api").
+     * 1) Скопируй в изменяемый ArrayList (иначе словишь UnsupportedOperationException!);
+     * 2) Удали теги "flaky" и "broken" безопасным методом removeIf(...);
+     * 3) Отсортируй оставшиеся теги по алфавиту (Collections.sort или list.sort) и выведи
+     * (ожидаемый вывод: [api, regression, smoke]).
+     */
+    public static void safeSortAndFilterImmutableList() {
+        List<String> rawTags = List.of("smoke", "flaky", "regression", "broken", "api");
+
+        List<String> copyRawTags = new ArrayList<>(rawTags);
+        copyRawTags.removeIf(tag -> tag.equals("flaky") || tag.equals("broken"));
+        Collections.sort(copyRawTags);
+        System.out.println(copyRawTags);
+    }
+
+    /**
+     * Задача 3 (Сортировка объектов List<BankAccount> по полю holder, O(n log n)).
+     * Дан неизменяемый список счетов с владельцами "Oleg", "Anna", "Ivan".
+     * Отсортируй счета по алфавиту имени владельца (Comparator.comparing(BankAccount::getHolder))
+     * и выведи имена владельцев в отсортированном порядке
+     * (ожидаемый вывод: [Anna, Ivan, Oleg]).
+     */
+    public static void sortBankAccountsByHolder() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Oleg", "EUR", List.of("TX_404")),
+                new BankAccount("Anna", "USD", List.of("TX_202")),
+                new BankAccount("Ivan", "RUB", List.of("TX_101"))
+        );
+
+        List<String> result = accounts.stream()
+                .sorted(Comparator.comparing(BankAccount::getHolder))
+                .map(BankAccount::getHolder)
+                .collect(Collectors.toList());
+
+        System.out.println(result);
+    }
+
+    /**
+     * Задача 4 (Фильтрация массива String[] от null и пустых строк в новый массив точной длины, O(n)).
+     * Дан массив заголовков из ответа API: rawHeaders = {"Bearer token", null, "  ", "application/json", "", "gzip"}.
+     * Оставь только непустые строки (header != null && !header.isBlank()) и выведи новый String[] без null в хвосте
+     * (ожидаемый вывод: [Bearer token, application/json, gzip]).
+     */
+    public static void filterValidHeadersArray() {
+        String[] rawHeaders = {"Bearer token", null, "  ", "application/json", "", "gzip"};
+        int count = 0;
+
+        for (int i = 0; i < rawHeaders.length; i++) {
+            String header = rawHeaders[i];
+            if (header != null && !header.isBlank()) {
+                count++;
+            }
+        }
+
+        String[] result = new String[count];
+        int ind = 0;
+
+        for (int i = 0; i < rawHeaders.length; i++) {
+            String header = rawHeaders[i];
+            if (header != null && !header.isBlank()) {
+                result[ind] = header;
+                ind++;
+            }
+        }
+        System.out.println(Arrays.toString(result));
+    }
+
+    /**
+     * Задача 5 (Сортировка массива String[] по длине строки, O(n log n)).
+     * Дан массив сервисов: services = {"notification", "api", "gateway", "db", "billing"}.
+     * Отсортируй его от самой короткой строки к самой длинной (Comparator.comparingInt(String::length))
+     * (ожидаемый вывод: [db, api, gateway, billing, notification]).
+     */
+    public static void sortServicesByLength() {
+        String[] services = {"notification", "api", "gateway", "db", "billing"};
+
+        List<String> result = Arrays.stream(services)
+                .sorted(Comparator.comparingInt(String::length))
+                .collect(Collectors.toList());
+
+        System.out.println("Через стримы: " + result);
+
+        Arrays.sort(services, Comparator.comparingInt(String::length));
+        System.out.println("Быстрый вариант решения: " + Arrays.toString(services));
+    }
+
+    /**
+     * Задача 6 (Фильтрация и сортировка List<Integer> по убыванию, O(n log n)).
+     * Дан неизменяемый список задержек (мс): latencies = List.of(45, 320, 12, 890, 150, 500, 95).
+     * Оставь только задержки >= 100 и отсортируй их от большей к меньшей
+     * (ожидаемый вывод: [890, 500, 320, 150]).
+     */
+    public static void filterAndSortLatenciesDesc() {
+        List<Integer> latencies = List.of(45, 320, 12, 890, 150, 500, 95);
+
+        List<Integer> result = latencies.stream()
+                .filter(el -> el >= 100)
+                .sorted(Comparator.reverseOrder())
+                .collect(Collectors.toList());
+
+        System.out.println(result);
+    }
+
+    public static void filterAndSortLatenciesDescByFor() {
+        List<Integer> latencies = List.of(45, 320, 12, 890, 150, 500, 95);
+        List<Integer> result = new ArrayList<>();
+
+        for (int i = 0; i < latencies.size(); i++) {
+            int time = latencies.get(i);
+
+            if (time >= 100) {
+                result.add(time);
+            }
+        }
+
+        result.sort(Comparator.reverseOrder());
+        System.out.println(result);
     }
 }
