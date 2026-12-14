@@ -8,15 +8,16 @@ import java.util.stream.Collectors;
 public class SortAndFilterTasks {
 
     public static void main(String[] args) {
-//        sortStringAlphabetically();
-//        sortStringManuallyBubble();
-//        checkDirtyPalindrome();
-//        sortIntArrayDescending();
-//        filterErrorCodesArray();
-//        safeSortAndFilterImmutableList();
-//        sortBankAccountsByHolder();
-//        filterValidHeadersArray();
+        sortStringAlphabetically();
+        sortStringManuallyBubble();
+        checkDirtyPalindrome();
+        sortIntArrayDescending();
+        filterErrorCodesArray();
+        safeSortAndFilterImmutableList();
+        sortBankAccountsByHolder();
+        filterValidHeadersArray();
         sortServicesByLength();
+        filterAndSortLatenciesDesc();
     }
 
     /**
@@ -245,5 +246,22 @@ public class SortAndFilterTasks {
 
         Arrays.sort(services, Comparator.comparingInt(String::length));
         System.out.println("Быстрый вариант решения: " + Arrays.toString(services));
+    }
+
+    /**
+     * Задача 6 (Фильтрация и сортировка List<Integer> по убыванию, O(n log n)).
+     * Дан неизменяемый список задержек (мс): latencies = List.of(45, 320, 12, 890, 150, 500, 95).
+     * Оставь только задержки >= 100 и отсортируй их от большей к меньшей
+     * (ожидаемый вывод: [890, 500, 320, 150]).
+     */
+    public static void filterAndSortLatenciesDesc() {
+        List<Integer> latencies = List.of(45, 320, 12, 890, 150, 500, 95);
+
+        List<Integer> result = latencies.stream()
+                .filter(el -> el >= 100)
+                .sorted(Comparator.reverseOrder())
+                .collect(Collectors.toList());
+
+        System.out.println(result);
     }
 }
