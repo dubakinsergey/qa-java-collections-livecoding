@@ -1,19 +1,20 @@
 package livecoding.tasks;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import livecoding.model.BankAccount;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class SortAndFilterTasks {
 
     public static void main(String[] args) {
-        sortStringAlphabetically();
-        sortStringManuallyBubble();
-        checkDirtyPalindrome();
-        sortIntArrayDescending();
-        filterErrorCodesArray();
-        safeSortAndFilterImmutableList();
+//        sortStringAlphabetically();
+//        sortStringManuallyBubble();
+//        checkDirtyPalindrome();
+//        sortIntArrayDescending();
+//        filterErrorCodesArray();
+//        safeSortAndFilterImmutableList();
+        sortBankAccountsByHolder();
     }
 
     /**
@@ -171,5 +172,27 @@ public class SortAndFilterTasks {
         copyRawTags.removeIf(tag -> tag.equals("flaky") || tag.equals("broken"));
         Collections.sort(copyRawTags);
         System.out.println(copyRawTags);
+    }
+
+    /**
+     * Задача 3 (Сортировка объектов List<BankAccount> по полю holder, O(n log n)).
+     * Дан неизменяемый список счетов с владельцами "Oleg", "Anna", "Ivan".
+     * Отсортируй счета по алфавиту имени владельца (Comparator.comparing(BankAccount::getHolder))
+     * и выведи имена владельцев в отсортированном порядке
+     * (ожидаемый вывод: [Anna, Ivan, Oleg]).
+     */
+    public static void sortBankAccountsByHolder() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Oleg", "EUR", List.of("TX_404")),
+                new BankAccount("Anna", "USD", List.of("TX_202")),
+                new BankAccount("Ivan", "RUB", List.of("TX_101"))
+        );
+
+        List<String> result = accounts.stream()
+                .sorted(Comparator.comparing(BankAccount::getHolder))
+                .map(BankAccount::getHolder)
+                .collect(Collectors.toList());
+
+        System.out.println(result);
     }
 }
