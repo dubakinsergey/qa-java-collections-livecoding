@@ -8,7 +8,8 @@ public class SortAndFilterTasks {
 //        sortStringAlphabetically();
 //        sortStringManuallyBubble();
 //        checkDirtyPalindrome();
-        sortIntArrayDescending();
+//        sortIntArrayDescending();
+        filterErrorCodesArray();
     }
 
     /**
@@ -119,5 +120,35 @@ public class SortAndFilterTasks {
             right--;
         }
         System.out.println(Arrays.toString(responseTimes));
+    }
+
+    /**
+     * Задача 1 (Фильтрация массива int[] в новый массив точной длины, O(n)).
+     * Дан массив HTTP-статусов: statusCodes = {200, 404, 201, 500, 302, 502, 204}.
+     * Отфильтруй только коды ошибок (>= 400) и выведи новый массив int[] без лишних нулей в конце
+     * (ожидаемый вывод: [404, 500, 502]).
+     */
+    public static void filterErrorCodesArray() {
+        int[] statusCodes = {200, 404, 201, 500, 302, 502, 204};
+        int count = 0;
+
+        for (int i = 0; i < statusCodes.length; i++) {
+            int code = statusCodes[i];
+
+            if (code >= 400) {
+                count++;
+            }
+        }
+
+        int[] errors = new int[count];
+        int idx = 0;
+
+        for (int i = 0; i < statusCodes.length; i++) {
+            if (statusCodes[i] >= 400) {
+                errors[idx] = statusCodes[i];
+                idx = idx + 1;
+            }
+        }
+        System.out.println(Arrays.toString(errors));
     }
 }
