@@ -8,17 +8,18 @@ import java.util.stream.Collectors;
 public class SortAndFilterTasks {
 
     public static void main(String[] args) {
-        sortStringAlphabetically();
-        sortStringManuallyBubble();
-        checkDirtyPalindrome();
-        sortIntArrayDescending();
-        filterErrorCodesArray();
-        safeSortAndFilterImmutableList();
-        sortBankAccountsByHolder();
-        filterValidHeadersArray();
-        sortServicesByLength();
-        filterAndSortLatenciesDesc();
-        filterAndSortLatenciesDescByFor();
+//        sortStringAlphabetically();
+//        sortStringManuallyBubble();
+//        checkDirtyPalindrome();
+//        sortIntArrayDescending();
+//        filterErrorCodesArray();
+//        safeSortAndFilterImmutableList();
+//        sortBankAccountsByHolder();
+//        filterValidHeadersArray();
+//        sortServicesByLength();
+//        filterAndSortLatenciesDesc();
+//        filterAndSortLatenciesDescByFor();
+        filterAndSortRubAccounts();
     }
 
     /**
@@ -279,6 +280,29 @@ public class SortAndFilterTasks {
         }
 
         result.sort(Comparator.reverseOrder());
+        System.out.println(result);
+    }
+
+    /**
+     * Задача 1 (Фильтрация List<BankAccount> по валюте + сортировка по числу транзакций, O(n log n)).
+     * Оставь только счета в валюте "RUB", отсортируй их по возрастанию количества транзакций
+     * (account.getTransactions().size()) и выведи имена владельцев
+     * (ожидаемый вывод: [Petr, Ivan]).
+     */
+    public static void filterAndSortRubAccounts() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Ivan", "RUB", List.of("TX_1", "TX_2", "TX_3")),
+                new BankAccount("Anna", "USD", List.of("TX_4")),
+                new BankAccount("Petr", "RUB", List.of("TX_5")),
+                new BankAccount("Oleg", "EUR", List.of("TX_6", "TX_7"))
+        );
+
+        List<String> result = accounts.stream()
+                .filter(account -> "RUB".equals(account.getCurrency()))
+                .sorted(Comparator.comparingInt(account -> account.getTransactions().size()))
+                .map(BankAccount::getHolder)
+                .collect(Collectors.toList());
+
         System.out.println(result);
     }
 }
