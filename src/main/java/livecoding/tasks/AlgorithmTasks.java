@@ -37,6 +37,8 @@ public class AlgorithmTasks {
         warmupPalindromeFriday();
         mondayConcreteTwoSum();
         mondayConcreteValidBrackets();
+        tuesdayConcreteValidBrackets();
+        tuesdayConcreteAnagrams();
     }
 
     /**
@@ -944,7 +946,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Утренний Бетон 1 (Two Sum через HashMap, O(n)).
+     * (Two Sum через HashMap, O(n)).
      * Дан массив кодов/сумм: amounts = {350, 120, 890, 430, 210}, целевая сумма: target = 550.
      * Найди и выведи ИНДЕКСЫ двух чисел, которые в сумме дают 550, за один проход O(n)
      * (ожидаемый вывод: Индексы 1 3, так как 120 + 430 = 550).
@@ -969,7 +971,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Утренний Бетон 2 (Валидные скобки через стек ArrayDeque, O(n)).
+     * (Валидные скобки через стек ArrayDeque, O(n)).
      * Дана строка из ответа парсера: payload = "{[()]}[]".
      * Проверь с помощью стека Deque<Character> stack = new ArrayDeque<>(),
      * правильно ли расставлены все три вида скобок (), {}, []
@@ -1004,5 +1006,87 @@ public class AlgorithmTasks {
         }
 
         System.out.println(isValid);
+    }
+
+    /**
+     * (Валидные скобки через стек ArrayDeque, O(n)).
+     * Дана строка из конфига: config = "({[]})[".
+     * Проверь с помощью Deque<Character> stack = new ArrayDeque<>(),
+     * корректно ли расставлены все три вида скобок (), {}, []
+     * (ожидаемый вывод: false).
+     */
+    public static void tuesdayConcreteValidBrackets() {
+        String config = "({[]})[";
+        boolean isValid = true;
+
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < config.length(); i++) {
+            char br = config.charAt(i);
+
+            if (br == '(' || br == '{' || br == '[') {
+                stack.push(br);
+            } else if (br == ')' || br == '}' || br == ']') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if (br == ')' && top != '(' || br == '}' && top != '{' || br == ']' && top != '[') {
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
+    }
+
+    /**
+     * (Проверка анаграмм через один HashMap, O(n)).
+     * Даны две строки: first = "listen", second = "silents".
+     * Проверь с помощью HashMap<Character, Integer>, являются ли они анаграммами
+     * (ожидаемый вывод: false).
+     */
+    public static void tuesdayConcreteAnagrams() {
+        String first = "listen";
+        String second = "silents";
+        boolean isAnagram = true;
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (first.length() != second.length()) {
+            isAnagram = false;
+            System.out.println(isAnagram);
+            return;
+        }
+
+        for (int i = 0; i < first.length(); i++) {
+            char simbol = first.charAt(i);
+            int count = freq.getOrDefault(simbol, 0);
+            int update = count + 1;
+
+            freq.put(simbol, update);
+        }
+
+        for (int i = 0; i < second.length(); i++) {
+            char simbol = second.charAt(i);
+            int count = freq.getOrDefault(simbol, 0);
+
+            if (count == 0) {
+                isAnagram = false;
+                break;
+            }
+
+            int update = count - 1;
+
+            freq.put(simbol, update);
+        }
+        System.out.println(isAnagram);
     }
 }

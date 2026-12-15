@@ -19,6 +19,12 @@ public class SortAndFilterTasks {
         sortServicesByLength();
         filterAndSortLatenciesDesc();
         filterAndSortLatenciesDescByFor();
+        filterAndSortRubAccounts();
+        uniqueSortedTags();
+        uniqueSortedTagsWithNull();
+        filterErrorCodesToSortedList();
+        drillBubbleSortStrings();
+        groupAnagrams();
     }
 
     /**
@@ -280,5 +286,136 @@ public class SortAndFilterTasks {
 
         result.sort(Comparator.reverseOrder());
         System.out.println(result);
+    }
+
+    /**
+     * Задача 1 (Фильтрация List<BankAccount> по валюте + сортировка по числу транзакций, O(n log n)).
+     * Оставь только счета в валюте "RUB", отсортируй их по возрастанию количества транзакций
+     * (account.getTransactions().size()) и выведи имена владельцев
+     * (ожидаемый вывод: [Petr, Ivan]).
+     */
+    public static void filterAndSortRubAccounts() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Ivan", "RUB", List.of("TX_1", "TX_2", "TX_3")),
+                new BankAccount("Anna", "USD", List.of("TX_4")),
+                new BankAccount("Petr", "RUB", List.of("TX_5")),
+                new BankAccount("Oleg", "EUR", List.of("TX_6", "TX_7"))
+        );
+
+        List<String> result = accounts.stream()
+                .filter(account -> "RUB".equals(account.getCurrency()))
+                .sorted(Comparator.comparingInt(account -> account.getTransactions().size()))
+                .map(BankAccount::getHolder)
+                .collect(Collectors.toList());
+
+        System.out.println(result);
+    }
+
+    /**
+     * Задача 2 (Удаление дубликатов из List<String> + сортировка по алфавиту, O(n log n)).
+     * Дан неизменяемый список тегов: rawTags = List.of("zebra", "api", "smoke", "api", "zebra", "auth").
+     * Убери дубликаты и выведи уникальные теги строго по алфавиту
+     * (ожидаемый вывод: [api, auth, smoke, zebra]).
+     */
+    public static void uniqueSortedTags() {
+        List<String> rawTags = List.of("zebra", "api", "smoke", "api", "zebra", "auth");
+        Set<String> unique = new TreeSet<>(rawTags);
+
+        System.out.println(unique);
+    }
+
+    public static void uniqueSortedTagsWithNull() {
+        List<String> rawTags = Arrays.asList("zebra", "api", "smoke", "api", null, "zebra", "auth");
+
+        List<String> unique = rawTags.stream()
+                .filter(Objects::nonNull)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+
+        System.out.println(unique);
+    }
+
+    /**
+     * Задача 3 (Смена типа: int[] -> отфильтрованный и отсортированный List<Integer>, O(n log n)).
+     * Дан массив примитивов: codes = {502, 200, 404, 500, 201, 400, 302}.
+     * Оставь только коды >= 400 и выведи их в виде List<Integer>, отсортированного по возрастанию
+     * (ожидаемый вывод: [400, 404, 500, 502]).
+     */
+    public static void filterErrorCodesToSortedList() {
+        int[] codes = {502, 200, 404, 500, 201, 400, 302};
+
+        List<Integer> result = new ArrayList<>();
+
+        for (int i = 0; i < codes.length; i++) {
+            int code = codes[i];
+
+            if (code >= 400) {
+                result.add(code);
+            }
+        }
+
+        result.sort(Comparator.naturalOrder());
+        System.out.println(result);
+    }
+
+    /**
+     * Доп. разогрев (Bubble Sort с оптимизацией swapped на массиве String[], O(n^2) / O(n)).
+     * Дан массив модулей: modules = {"payments", "auth", "search", "cart", "billing"}.
+     * Отсортируй его по алфавиту вручную пузырьком с ранним выходом swapped
+     * (ожидаемый вывод: [auth, billing, cart, payments, search]).
+     */
+    public static void drillBubbleSortStrings() {
+        String[] modules = {"payments", "auth", "search", "cart", "billing"};
+
+        // Якорь: строки сравниваются не через >, а через modules[j].compareTo(modules[j + 1]) > 0
+
+        for (int i = 0; i < modules.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < modules.length - 1 - i; j++) {
+
+                if (modules[j].compareTo(modules[j + 1]) > 0) {
+                    String temp = modules[j];
+                    modules[j] = modules[j + 1];
+                    modules[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        System.out.println(Arrays.toString(modules));
+    }
+
+    /**
+     * Задача Middle+ (Группировка анаграмм в списки, O(n * k log k), где k — длина слова).
+     * Дан массив слов: words = {"eat", "tea", "tan", "ate", "nat", "bat"}.
+     * Сгруппируй слова-анаграммы в Map<String, List<String>> так, чтобы ключом выступала
+     * отсортированная по алфавиту строка, и выведи результат
+     * (ожидаемый вывод: {aet=[eat, tea, ate], abt=[bat], ant=[tan, nat]}).
+     */
+    public static void groupAnagrams() {
+        String[] words = {"eat", "tea", "tan", "ate", "nat", "bat"};
+
+        // Якорь: для каждого слова делаешь toCharArray() -> Arrays.sort() -> new String() (это ключ),
+        // затем в Map<String, List<String>> grouped кладёшь исходное слово (не отсортированный ключ!)
+
+        Map<String, List<String>> grouped = new HashMap<>();
+
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i];
+            char[] simbol = word.toCharArray();
+            Arrays.sort(simbol);
+            String key = new String(simbol);
+
+            if (!grouped.containsKey(key)) {
+                grouped.put(key, new ArrayList<>());
+            }
+
+            grouped.get(key).add(word);
+        }
+        System.out.println(grouped);
     }
 }
