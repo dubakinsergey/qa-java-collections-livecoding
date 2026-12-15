@@ -21,7 +21,8 @@ public class SortAndFilterTasks {
 //        filterAndSortLatenciesDescByFor();
 //        filterAndSortRubAccounts();
 //        uniqueSortedTags();
-        uniqueSortedTagsWithNull();
+//        uniqueSortedTagsWithNull();
+        filterErrorCodesToSortedList();
     }
 
     /**
@@ -331,5 +332,28 @@ public class SortAndFilterTasks {
                 .collect(Collectors.toList());
 
         System.out.println(unique);
+    }
+
+    /**
+     * Задача 3 (Смена типа: int[] -> отфильтрованный и отсортированный List<Integer>, O(n log n)).
+     * Дан массив примитивов: codes = {502, 200, 404, 500, 201, 400, 302}.
+     * Оставь только коды >= 400 и выведи их в виде List<Integer>, отсортированного по возрастанию
+     * (ожидаемый вывод: [400, 404, 500, 502]).
+     */
+    public static void filterErrorCodesToSortedList() {
+        int[] codes = {502, 200, 404, 500, 201, 400, 302};
+
+        List<Integer> result = new ArrayList<>();
+
+        for (int i = 0; i < codes.length; i++) {
+            int code = codes[i];
+
+            if (code >= 400) {
+                result.add(code);
+            }
+        }
+
+        result.sort(Comparator.naturalOrder());
+        System.out.println(result);
     }
 }
