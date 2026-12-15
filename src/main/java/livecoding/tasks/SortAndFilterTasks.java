@@ -8,22 +8,23 @@ import java.util.stream.Collectors;
 public class SortAndFilterTasks {
 
     public static void main(String[] args) {
-//        sortStringAlphabetically();
-//        sortStringManuallyBubble();
-//        checkDirtyPalindrome();
-//        sortIntArrayDescending();
-//        filterErrorCodesArray();
-//        safeSortAndFilterImmutableList();
-//        sortBankAccountsByHolder();
-//        filterValidHeadersArray();
-//        sortServicesByLength();
-//        filterAndSortLatenciesDesc();
-//        filterAndSortLatenciesDescByFor();
-//        filterAndSortRubAccounts();
-//        uniqueSortedTags();
-//        uniqueSortedTagsWithNull();
-//        filterErrorCodesToSortedList();
+        sortStringAlphabetically();
+        sortStringManuallyBubble();
+        checkDirtyPalindrome();
+        sortIntArrayDescending();
+        filterErrorCodesArray();
+        safeSortAndFilterImmutableList();
+        sortBankAccountsByHolder();
+        filterValidHeadersArray();
+        sortServicesByLength();
+        filterAndSortLatenciesDesc();
+        filterAndSortLatenciesDescByFor();
+        filterAndSortRubAccounts();
+        uniqueSortedTags();
+        uniqueSortedTagsWithNull();
+        filterErrorCodesToSortedList();
         drillBubbleSortStrings();
+        groupAnagrams();
     }
 
     /**
@@ -386,5 +387,35 @@ public class SortAndFilterTasks {
             }
         }
         System.out.println(Arrays.toString(modules));
+    }
+
+    /**
+     * Задача Middle+ (Группировка анаграмм в списки, O(n * k log k), где k — длина слова).
+     * Дан массив слов: words = {"eat", "tea", "tan", "ate", "nat", "bat"}.
+     * Сгруппируй слова-анаграммы в Map<String, List<String>> так, чтобы ключом выступала
+     * отсортированная по алфавиту строка, и выведи результат
+     * (ожидаемый вывод: {aet=[eat, tea, ate], abt=[bat], ant=[tan, nat]}).
+     */
+    public static void groupAnagrams() {
+        String[] words = {"eat", "tea", "tan", "ate", "nat", "bat"};
+
+        // Якорь: для каждого слова делаешь toCharArray() -> Arrays.sort() -> new String() (это ключ),
+        // затем в Map<String, List<String>> grouped кладёшь исходное слово (не отсортированный ключ!)
+
+        Map<String, List<String>> grouped = new HashMap<>();
+
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i];
+            char[] simbol = word.toCharArray();
+            Arrays.sort(simbol);
+            String key = new String(simbol);
+
+            if (!grouped.containsKey(key)) {
+                grouped.put(key, new ArrayList<>());
+            }
+
+            grouped.get(key).add(word);
+        }
+        System.out.println(grouped);
     }
 }
