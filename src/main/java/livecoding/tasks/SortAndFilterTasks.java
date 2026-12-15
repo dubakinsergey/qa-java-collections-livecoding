@@ -20,7 +20,8 @@ public class SortAndFilterTasks {
 //        filterAndSortLatenciesDesc();
 //        filterAndSortLatenciesDescByFor();
 //        filterAndSortRubAccounts();
-        uniqueSortedTags();
+//        uniqueSortedTags();
+        uniqueSortedTagsWithNull();
     }
 
     /**
@@ -316,6 +317,18 @@ public class SortAndFilterTasks {
     public static void uniqueSortedTags() {
         List<String> rawTags = List.of("zebra", "api", "smoke", "api", "zebra", "auth");
         Set<String> unique = new TreeSet<>(rawTags);
+
+        System.out.println(unique);
+    }
+
+    public static void uniqueSortedTagsWithNull() {
+        List<String> rawTags = Arrays.asList("zebra", "api", "smoke", "api", null, "zebra", "auth");
+
+        List<String> unique = rawTags.stream()
+                .filter(Objects::nonNull)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
 
         System.out.println(unique);
     }
