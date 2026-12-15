@@ -22,7 +22,8 @@ public class SortAndFilterTasks {
 //        filterAndSortRubAccounts();
 //        uniqueSortedTags();
 //        uniqueSortedTagsWithNull();
-        filterErrorCodesToSortedList();
+//        filterErrorCodesToSortedList();
+        drillBubbleSortStrings();
     }
 
     /**
@@ -355,5 +356,35 @@ public class SortAndFilterTasks {
 
         result.sort(Comparator.naturalOrder());
         System.out.println(result);
+    }
+
+    /**
+     * Доп. разогрев (Bubble Sort с оптимизацией swapped на массиве String[], O(n^2) / O(n)).
+     * Дан массив модулей: modules = {"payments", "auth", "search", "cart", "billing"}.
+     * Отсортируй его по алфавиту вручную пузырьком с ранним выходом swapped
+     * (ожидаемый вывод: [auth, billing, cart, payments, search]).
+     */
+    public static void drillBubbleSortStrings() {
+        String[] modules = {"payments", "auth", "search", "cart", "billing"};
+
+        // Якорь: строки сравниваются не через >, а через modules[j].compareTo(modules[j + 1]) > 0
+
+        for (int i = 0; i < modules.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < modules.length - 1 - i; j++) {
+
+                if (modules[j].compareTo(modules[j + 1]) > 0) {
+                    String temp = modules[j];
+                    modules[j] = modules[j + 1];
+                    modules[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        System.out.println(Arrays.toString(modules));
     }
 }
