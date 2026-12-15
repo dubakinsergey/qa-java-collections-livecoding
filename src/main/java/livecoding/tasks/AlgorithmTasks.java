@@ -5,39 +5,40 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
-//        drillBubbleSort();
-//        drillReverseArray();
-//        drillReverseString();
-//        drillPalindrome();
-//        drillSecondMax();
-//        warmupPalindrome();
-//        drillAnagrams();
-//        drillTwoSum();
-//        drillValidBrackets();
-//        warmupBubbleSortDay2();
-//        warmupReverseStringDay2();
-//        drillAnagramsTrapCase();
-//        drillTwoSumRound2();
-//        drillValidBracketsRound2();
-//        warmupBubbleSortFriday();
-//        warmupPalindromeFriday();
-//        mondayConcreteTwoSum();
-//        mondayConcreteValidBrackets();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
+        drillBubbleSort();
+        drillReverseArray();
+        drillReverseString();
+        drillPalindrome();
+        drillSecondMax();
+        warmupPalindrome();
+        drillAnagrams();
+        drillTwoSum();
+        drillValidBrackets();
+        warmupBubbleSortDay2();
+        warmupReverseStringDay2();
+        drillAnagramsTrapCase();
+        drillTwoSumRound2();
+        drillValidBracketsRound2();
+        warmupBubbleSortFriday();
+        warmupPalindromeFriday();
+        mondayConcreteTwoSum();
+        mondayConcreteValidBrackets();
         tuesdayConcreteValidBrackets();
+        tuesdayConcreteAnagrams();
     }
 
     /**
@@ -1045,5 +1046,47 @@ public class AlgorithmTasks {
         }
 
         System.out.println(isValid);
+    }
+
+    /**
+     * Утренний Бетон 2 (Проверка анаграмм через один HashMap, O(n)).
+     * Даны две строки: first = "listen", second = "silents".
+     * Проверь с помощью HashMap<Character, Integer>, являются ли они анаграммами
+     * (ожидаемый вывод: false).
+     */
+    public static void tuesdayConcreteAnagrams() {
+        String first = "listen";
+        String second = "silents";
+        boolean isAnagram = true;
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (first.length() != second.length()) {
+            isAnagram = false;
+            System.out.println(isAnagram);
+            return;
+        }
+
+        for (int i = 0; i < first.length(); i++) {
+            char simbol = first.charAt(i);
+            int count = freq.getOrDefault(simbol, 0);
+            int update = count + 1;
+
+            freq.put(simbol, update);
+        }
+
+        for (int i = 0; i < second.length(); i++) {
+            char simbol = second.charAt(i);
+            int count = freq.getOrDefault(simbol, 0);
+
+            if (count == 0) {
+                isAnagram = false;
+                break;
+            }
+
+            int update = count - 1;
+
+            freq.put(simbol, update);
+        }
+        System.out.println(isAnagram);
     }
 }
