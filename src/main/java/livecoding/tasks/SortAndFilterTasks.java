@@ -19,7 +19,8 @@ public class SortAndFilterTasks {
 //        sortServicesByLength();
 //        filterAndSortLatenciesDesc();
 //        filterAndSortLatenciesDescByFor();
-        filterAndSortRubAccounts();
+//        filterAndSortRubAccounts();
+        uniqueSortedTags();
     }
 
     /**
@@ -304,5 +305,18 @@ public class SortAndFilterTasks {
                 .collect(Collectors.toList());
 
         System.out.println(result);
+    }
+
+    /**
+     * Задача 2 (Удаление дубликатов из List<String> + сортировка по алфавиту, O(n log n)).
+     * Дан неизменяемый список тегов: rawTags = List.of("zebra", "api", "smoke", "api", "zebra", "auth").
+     * Убери дубликаты и выведи уникальные теги строго по алфавиту
+     * (ожидаемый вывод: [api, auth, smoke, zebra]).
+     */
+    public static void uniqueSortedTags() {
+        List<String> rawTags = List.of("zebra", "api", "smoke", "api", "zebra", "auth");
+        Set<String> unique = new TreeSet<>(rawTags);
+
+        System.out.println(unique);
     }
 }
