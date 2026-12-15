@@ -5,38 +5,39 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
-        drillReverseString();
-        drillPalindrome();
-        drillSecondMax();
-        warmupPalindrome();
-        drillAnagrams();
-        drillTwoSum();
-        drillValidBrackets();
-        warmupBubbleSortDay2();
-        warmupReverseStringDay2();
-        drillAnagramsTrapCase();
-        drillTwoSumRound2();
-        drillValidBracketsRound2();
-        warmupBubbleSortFriday();
-        warmupPalindromeFriday();
-        mondayConcreteTwoSum();
-        mondayConcreteValidBrackets();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+//        drillReverseString();
+//        drillPalindrome();
+//        drillSecondMax();
+//        warmupPalindrome();
+//        drillAnagrams();
+//        drillTwoSum();
+//        drillValidBrackets();
+//        warmupBubbleSortDay2();
+//        warmupReverseStringDay2();
+//        drillAnagramsTrapCase();
+//        drillTwoSumRound2();
+//        drillValidBracketsRound2();
+//        warmupBubbleSortFriday();
+//        warmupPalindromeFriday();
+//        mondayConcreteTwoSum();
+//        mondayConcreteValidBrackets();
+        tuesdayConcreteValidBrackets();
     }
 
     /**
@@ -999,6 +1000,46 @@ public class AlgorithmTasks {
                 }
             }
         }
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+
+        System.out.println(isValid);
+    }
+
+    /**
+     * Утренний Бетон 1 (Валидные скобки через стек ArrayDeque, O(n)).
+     * Дана строка из конфига: config = "({[]})[".
+     * Проверь с помощью Deque<Character> stack = new ArrayDeque<>(),
+     * корректно ли расставлены все три вида скобок (), {}, []
+     * (ожидаемый вывод: false).
+     */
+    public static void tuesdayConcreteValidBrackets() {
+        String config = "({[]})[";
+        boolean isValid = true;
+
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < config.length(); i++) {
+            char br = config.charAt(i);
+
+            if (br == '(' || br == '{' || br == '[') {
+                stack.push(br);
+            } else if (br == ')' || br == '}' || br == ']') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if (br == ')' && top != '(' || br == '}' && top != '{' || br == ']' && top != '[') {
+                    isValid = false;
+                    break;
+                }
+            }
+        }
+
         if (!stack.isEmpty()) {
             isValid = false;
         }
