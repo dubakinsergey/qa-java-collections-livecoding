@@ -8,43 +8,44 @@ import java.util.stream.Collectors;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
-        drillReverseString();
-        drillPalindrome();
-        drillSecondMax();
-        warmupPalindrome();
-        drillAnagrams();
-        drillTwoSum();
-        drillValidBrackets();
-        warmupBubbleSortDay2();
-        warmupReverseStringDay2();
-        drillAnagramsTrapCase();
-        drillTwoSumRound2();
-        drillValidBracketsRound2();
-        warmupBubbleSortFriday();
-        warmupPalindromeFriday();
-        mondayConcreteTwoSum();
-        mondayConcreteValidBrackets();
-        tuesdayConcreteValidBrackets();
-        tuesdayConcreteAnagrams();
-        wednesdayTwoSum();
-        findCleanHoldersSorted();
-        findCleanHoldersSortedByLoop();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+//        drillReverseString();
+//        drillPalindrome();
+//        drillSecondMax();
+//        warmupPalindrome();
+//        drillAnagrams();
+//        drillTwoSum();
+//        drillValidBrackets();
+//        warmupBubbleSortDay2();
+//        warmupReverseStringDay2();
+//        drillAnagramsTrapCase();
+//        drillTwoSumRound2();
+//        drillValidBracketsRound2();
+//        warmupBubbleSortFriday();
+//        warmupPalindromeFriday();
+//        mondayConcreteTwoSum();
+//        mondayConcreteValidBrackets();
+//        tuesdayConcreteValidBrackets();
+//        tuesdayConcreteAnagrams();
+//        wednesdayTwoSum();
+//        findCleanHoldersSorted();
+//        findCleanHoldersSortedByLoop();
+        coreBubbleSort();
     }
 
     /**
@@ -1193,4 +1194,67 @@ public class AlgorithmTasks {
         }
         System.out.println(result);
     }
+
+    /**
+     * Ядро 1 (Bubble Sort с флагом swapped на int[], O(n^2) / O(n)).
+     * Дан массив таймаутов: timeouts = {640, 120, 890, 45, 310}.
+     * Отсортируй его по возрастанию пузырьком с ранним выходом swapped
+     * (ожидаемый вывод: [45, 120, 310, 640, 890]).
+     */
+    public static void coreBubbleSort() {
+        long start = System.nanoTime();
+
+        int[] timeouts = {640, 120, 890, 45, 310};
+        for (int i = 0; i < timeouts.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < timeouts.length - 1 - i; j++) {
+                if (timeouts[j] > timeouts[j + 1]) {
+                    int temp = timeouts[j];
+                    timeouts[j] = timeouts[j + 1];
+                    timeouts[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        System.out.println(Arrays.toString(timeouts));
+
+        long end = System.nanoTime();
+        double finish = (end - start) / 1_000_000.0;
+        System.out.println("Finish " + finish);
+    }
+
+    /**
+     * Ядро 2 (Палиндром: обычный за O(1) памяти и «грязный» через StringBuilder, O(n)).
+     * 1) Проверь обычное слово simple = "level" через Two Pointers и charAt() (ожидаемый вывод: true).
+     * 2) Очисти строку dirty = "No 'x' in Nixon" (только буквы и цифры в нижнем регистре)
+     * и проверь её на палиндром через Two Pointers (ожидаемый вывод: true).
+     */
+    public static void corePalindromes() {
+        String simple = "level";
+        String dirty = "No 'x' in Nixon";
+
+        // 1. ...
+        // 2. ...
+        // 3. ...
+    }
+
+    /**
+     * Ядро 3 (Проверка анаграмм на одном HashMap<Character, Integer>, O(n)).
+     * Даны две строки: first = "aabbcc", second = "baccba".
+     * Проверь через один словарь частот, являются ли они анаграммами
+     * (ожидаемый вывод: true).
+     */
+    public static void coreAnagrams() {
+        String first = "aabbcc";
+        String second = "baccba";
+
+        // 1. ...
+        // 2. ...
+        // 3. ...
+    }
+
 }
