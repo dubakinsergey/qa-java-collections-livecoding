@@ -45,7 +45,8 @@ public class AlgorithmTasks {
 //        wednesdayTwoSum();
 //        findCleanHoldersSorted();
 //        findCleanHoldersSortedByLoop();
-        coreBubbleSort();
+//        coreBubbleSort();
+        corePalindromes();
     }
 
     /**
@@ -1234,12 +1235,50 @@ public class AlgorithmTasks {
      * и проверь её на палиндром через Two Pointers (ожидаемый вывод: true).
      */
     public static void corePalindromes() {
+
         String simple = "level";
         String dirty = "No 'x' in Nixon";
+        boolean isPalindromes = true;
+        int left = 0;
+        int right = simple.length() - 1;
+        StringBuilder sbClean = new StringBuilder();
 
-        // 1. ...
-        // 2. ...
-        // 3. ...
+        while (left < right) {
+            if (simple.charAt(left) != simple.charAt(right)) {
+                isPalindromes = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println("simple " + isPalindromes);
+
+        for (int i = 0; i < dirty.length(); i++) {
+            char ch = dirty.charAt(i);
+            if (Character.isLetterOrDigit(ch)) {
+                sbClean.append(ch);
+            }
+        }
+
+        String cleanStringLowerCase = sbClean.toString().toLowerCase();
+        System.out.println(cleanStringLowerCase);
+
+        isPalindromes = true;
+        left = 0;
+        right = cleanStringLowerCase.length() - 1;
+
+        while (left < right) {
+            if (cleanStringLowerCase.charAt(left) != cleanStringLowerCase.charAt(right)) {
+                isPalindromes = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+
+        System.out.println("dirty " + isPalindromes);
     }
 
     /**
