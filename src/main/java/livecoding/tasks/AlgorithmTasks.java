@@ -43,7 +43,8 @@ public class AlgorithmTasks {
 //        tuesdayConcreteValidBrackets();
 //        tuesdayConcreteAnagrams();
 //        wednesdayTwoSum();
-        findCleanHoldersSorted();
+//        findCleanHoldersSorted();
+        findCleanHoldersSortedByLoop();
     }
 
     /**
@@ -1153,5 +1154,43 @@ public class AlgorithmTasks {
         long end = System.nanoTime();
         double finishTime = (end - start) / 1_000_000.0;
         System.out.println("Время в мс " + finishTime);
+    }
+
+    /**
+     * Среда / Задача 2 (BankAccount + чёрный список + сортировка по алфавиту, O(n + k log k)).
+     * Оставь только владельцев счетов, у которых НЕТ ни одной транзакции из чёрного списка blockedTx,
+     * и выведи их имена без повторов строго по алфавиту
+     * (ожидаемый вывод: [Anna, Petr]).
+     */
+    public static void findCleanHoldersSortedByLoop() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Petr", "RUB", List.of("TX_10", "TX_20")),
+                new BankAccount("Ivan", "RUB", List.of("TX_30", "TX_FRAUD")),
+                new BankAccount("Anna", "USD", List.of("TX_40")),
+                new BankAccount("Oleg", "EUR", List.of("TX_DARK", "TX_50")),
+                new BankAccount("Anna", "EUR", List.of("TX_60"))
+        );
+
+        List<String> blockedTx = List.of("TX_FRAUD", "TX_DARK");
+        Set<String> blockedTxSet = new HashSet<>(blockedTx);
+        Set<String> result = new TreeSet<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            boolean hasBlocked = false;
+            BankAccount acc = accounts.get(i);
+            List<String> transList = acc.getTransactions();
+
+            for (int j = 0; j < transList.size(); j++) {
+                if (blockedTxSet.contains(transList.get(j))) {
+                    hasBlocked = true;
+                    break;
+                }
+            }
+
+            if (!hasBlocked) {
+                result.add(acc.getHolder());
+            }
+        }
+        System.out.println(result);
     }
 }
