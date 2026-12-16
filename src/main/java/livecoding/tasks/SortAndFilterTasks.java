@@ -25,10 +25,11 @@ public class SortAndFilterTasks {
         filterErrorCodesToSortedList();
         drillBubbleSortStrings();
         groupAnagrams();
+        findTopTwoEndpoints();
     }
 
     /**
-     * Задача 1 (Сортировка строки по алфавиту через Arrays.sort, O(n log n)).
+     * (Сортировка строки по алфавиту через Arrays.sort, O(n log n)).
      * Дана строка: raw = "selenium".
      * Отсортируй все буквы в слове по алфавиту и выведи итоговую строку
      * (ожидаемый вывод: eeilmnsu).
@@ -44,7 +45,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 2 (Сортировка строки по алфавиту ВРУЧНУЮ без Arrays.sort, O(n^2)).
+     * (Сортировка строки по алфавиту ВРУЧНУЮ без Arrays.sort, O(n^2)).
      * Дана строка: raw = "docker".
      * Переведи в char[] и отсортируй буквы по алфавиту своим пузырьком (с флагом swapped),
      * затем собери обратно в String и выведи (ожидаемый вывод: cdekor).
@@ -75,7 +76,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 3 (Фильтрация «грязной» строки + проверка палиндрома, O(n)).
+     * (Фильтрация «грязной» строки + проверка палиндрома, O(n)).
      * Дана строка с пробелами, знаками препинания и разным регистром:
      * phrase = "A man, a plan, a canal: Panama".
      * 1) Оставь только буквы и цифры в нижнем регистре (Character.isLetterOrDigit(ch) + Character.toLowerCase(ch));
@@ -111,7 +112,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 4 (Сортировка массива примитивов int[] по УБЫВАНИЮ, O(n log n)).
+     * (Сортировка массива примитивов int[] по УБЫВАНИЮ, O(n log n)).
      * Дан массив времени ответа (мс): responseTimes = {120, 45, 890, 310, 50}.
      * Отсортируй его по убыванию (подсказка: Arrays.sort(responseTimes) по возрастанию +
      * твой родной Two Pointers для разворота на месте!)
@@ -138,7 +139,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 1 (Фильтрация массива int[] в новый массив точной длины, O(n)).
+     * (Фильтрация массива int[] в новый массив точной длины, O(n)).
      * Дан массив HTTP-статусов: statusCodes = {200, 404, 201, 500, 302, 502, 204}.
      * Отфильтруй только коды ошибок (>= 400) и выведи новый массив int[] без лишних нулей в конце
      * (ожидаемый вывод: [404, 500, 502]).
@@ -168,7 +169,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 2 (Безопасная сортировка и фильтрация неизменяемого List.of, O(n log n)).
+     * (Безопасная сортировка и фильтрация неизменяемого List.of, O(n log n)).
      * Дан неизменяемый список тегов: rawTags = List.of("smoke", "flaky", "regression", "broken", "api").
      * 1) Скопируй в изменяемый ArrayList (иначе словишь UnsupportedOperationException!);
      * 2) Удали теги "flaky" и "broken" безопасным методом removeIf(...);
@@ -185,7 +186,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 3 (Сортировка объектов List<BankAccount> по полю holder, O(n log n)).
+     * (Сортировка объектов List<BankAccount> по полю holder, O(n log n)).
      * Дан неизменяемый список счетов с владельцами "Oleg", "Anna", "Ivan".
      * Отсортируй счета по алфавиту имени владельца (Comparator.comparing(BankAccount::getHolder))
      * и выведи имена владельцев в отсортированном порядке
@@ -207,7 +208,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 4 (Фильтрация массива String[] от null и пустых строк в новый массив точной длины, O(n)).
+     * (Фильтрация массива String[] от null и пустых строк в новый массив точной длины, O(n)).
      * Дан массив заголовков из ответа API: rawHeaders = {"Bearer token", null, "  ", "application/json", "", "gzip"}.
      * Оставь только непустые строки (header != null && !header.isBlank()) и выведи новый String[] без null в хвосте
      * (ожидаемый вывод: [Bearer token, application/json, gzip]).
@@ -237,7 +238,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 5 (Сортировка массива String[] по длине строки, O(n log n)).
+     * (Сортировка массива String[] по длине строки, O(n log n)).
      * Дан массив сервисов: services = {"notification", "api", "gateway", "db", "billing"}.
      * Отсортируй его от самой короткой строки к самой длинной (Comparator.comparingInt(String::length))
      * (ожидаемый вывод: [db, api, gateway, billing, notification]).
@@ -256,7 +257,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 6 (Фильтрация и сортировка List<Integer> по убыванию, O(n log n)).
+     * (Фильтрация и сортировка List<Integer> по убыванию, O(n log n)).
      * Дан неизменяемый список задержек (мс): latencies = List.of(45, 320, 12, 890, 150, 500, 95).
      * Оставь только задержки >= 100 и отсортируй их от большей к меньшей
      * (ожидаемый вывод: [890, 500, 320, 150]).
@@ -289,7 +290,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 1 (Фильтрация List<BankAccount> по валюте + сортировка по числу транзакций, O(n log n)).
+     * (Фильтрация List<BankAccount> по валюте + сортировка по числу транзакций, O(n log n)).
      * Оставь только счета в валюте "RUB", отсортируй их по возрастанию количества транзакций
      * (account.getTransactions().size()) и выведи имена владельцев
      * (ожидаемый вывод: [Petr, Ivan]).
@@ -312,7 +313,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 2 (Удаление дубликатов из List<String> + сортировка по алфавиту, O(n log n)).
+     * (Удаление дубликатов из List<String> + сортировка по алфавиту, O(n log n)).
      * Дан неизменяемый список тегов: rawTags = List.of("zebra", "api", "smoke", "api", "zebra", "auth").
      * Убери дубликаты и выведи уникальные теги строго по алфавиту
      * (ожидаемый вывод: [api, auth, smoke, zebra]).
@@ -337,7 +338,7 @@ public class SortAndFilterTasks {
     }
 
     /**
-     * Задача 3 (Смена типа: int[] -> отфильтрованный и отсортированный List<Integer>, O(n log n)).
+     * (Смена типа: int[] -> отфильтрованный и отсортированный List<Integer>, O(n log n)).
      * Дан массив примитивов: codes = {502, 200, 404, 500, 201, 400, 302}.
      * Оставь только коды >= 400 и выведи их в виде List<Integer>, отсортированного по возрастанию
      * (ожидаемый вывод: [400, 404, 500, 502]).
@@ -417,5 +418,39 @@ public class SortAndFilterTasks {
             grouped.get(key).add(word);
         }
         System.out.println(grouped);
+    }
+
+    /**
+     * (Частотный словарь + топ-2 самых частых эндпоинта, O(n + k log k)).
+     * Дан массив вызовов API:
+     * endpoints = {"/login", "/orders", "/login", "/pay", "/orders", "/login", "/profile", "/orders", "/pay"}.
+     * Посчитай частоту каждого эндпоинта в Map<String, Integer> и выведи топ-2 самых частых
+     * по убыванию частоты (ожидаемый вывод: [/login=3, /orders=3]).
+     */
+    public static void findTopTwoEndpoints() {
+        String[] endpoints = {
+                "/login", "/orders", "/login", "/pay", "/orders", "/login", "/profile", "/orders", "/pay"
+        };
+
+        Map<String, Integer> counts = new HashMap<>();
+
+        for (int i = 0; i < endpoints.length; i++) {
+            String endpoint = endpoints[i];
+            int count = counts.getOrDefault(endpoint, 0) + 1;
+
+            counts.put(endpoint, count);
+        }
+        System.out.println(counts);
+
+        // 1. Перекладываем пары из мапы в обычный список
+        List<Map.Entry<String, Integer>> entries = new ArrayList<>(counts.entrySet());
+
+        // 2. Сортируем по убыванию значения (b раньше a -> от большего к меньшему)
+        entries.sort((a, b) -> Integer.compare(b.getValue(), a.getValue()));
+
+        // 3. Печатаем первые 2 элемента (с защитой, если ключей меньше двух)
+        for (int i = 0; i < Math.min(2, entries.size()); i++) {
+            System.out.println(entries.get(i));
+        }
     }
 }

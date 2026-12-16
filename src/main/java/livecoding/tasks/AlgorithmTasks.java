@@ -8,42 +8,42 @@ import java.util.stream.Collectors;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
-//        drillBubbleSort();
-//        drillReverseArray();
-//        drillReverseString();
-//        drillPalindrome();
-//        drillSecondMax();
-//        warmupPalindrome();
-//        drillAnagrams();
-//        drillTwoSum();
-//        drillValidBrackets();
-//        warmupBubbleSortDay2();
-//        warmupReverseStringDay2();
-//        drillAnagramsTrapCase();
-//        drillTwoSumRound2();
-//        drillValidBracketsRound2();
-//        warmupBubbleSortFriday();
-//        warmupPalindromeFriday();
-//        mondayConcreteTwoSum();
-//        mondayConcreteValidBrackets();
-//        tuesdayConcreteValidBrackets();
-//        tuesdayConcreteAnagrams();
-//        wednesdayTwoSum();
-//        findCleanHoldersSorted();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
+        drillBubbleSort();
+        drillReverseArray();
+        drillReverseString();
+        drillPalindrome();
+        drillSecondMax();
+        warmupPalindrome();
+        drillAnagrams();
+        drillTwoSum();
+        drillValidBrackets();
+        warmupBubbleSortDay2();
+        warmupReverseStringDay2();
+        drillAnagramsTrapCase();
+        drillTwoSumRound2();
+        drillValidBracketsRound2();
+        warmupBubbleSortFriday();
+        warmupPalindromeFriday();
+        mondayConcreteTwoSum();
+        mondayConcreteValidBrackets();
+        tuesdayConcreteValidBrackets();
+        tuesdayConcreteAnagrams();
+        wednesdayTwoSum();
+        findCleanHoldersSorted();
         findCleanHoldersSortedByLoop();
     }
 
@@ -521,7 +521,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Переворот строки).
+     * Переворот строки.
      * Дана строка: text = "automation".
      * Разверни её двумя способами и выведи оба результата:
      * 1) Ручным способом через char[] и Two Pointers (chars = text.toCharArray() -> разворот -> new String(chars));
@@ -1097,7 +1097,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Среда / Задача 1 (Two Sum через HashMap, O(n)).
+     * (Two Sum через HashMap, O(n)).
      * Дан массив сумм заказов: orderSums = {270, 640, 150, 410, 820}, целевая сумма: target = 790.
      * Найди и выведи индексы двух элементов, которые в сумме дают 790, за один проход O(n)
      * (ожидаемый вывод: Индексы 1 2, так как 640 + 150 = 790).
@@ -1122,7 +1122,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Среда / Задача 2 (BankAccount + чёрный список + сортировка по алфавиту, O(n + k log k)).
+     * (BankAccount + чёрный список + сортировка по алфавиту, O(n + k log k)).
      * Оставь только владельцев счетов, у которых НЕТ ни одной транзакции из чёрного списка blockedTx,
      * и выведи их имена без повторов строго по алфавиту
      * (ожидаемый вывод: [Anna, Petr]).
@@ -1157,7 +1157,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Среда / Задача 2 (BankAccount + чёрный список + сортировка по алфавиту, O(n + k log k)).
+     * (BankAccount + чёрный список + сортировка по алфавиту, O(n + k log k)).
      * Оставь только владельцев счетов, у которых НЕТ ни одной транзакции из чёрного списка blockedTx,
      * и выведи их имена без повторов строго по алфавиту
      * (ожидаемый вывод: [Anna, Petr]).
