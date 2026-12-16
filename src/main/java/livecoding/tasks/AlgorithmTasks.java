@@ -5,40 +5,41 @@ import java.util.*;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
-        drillReverseString();
-        drillPalindrome();
-        drillSecondMax();
-        warmupPalindrome();
-        drillAnagrams();
-        drillTwoSum();
-        drillValidBrackets();
-        warmupBubbleSortDay2();
-        warmupReverseStringDay2();
-        drillAnagramsTrapCase();
-        drillTwoSumRound2();
-        drillValidBracketsRound2();
-        warmupBubbleSortFriday();
-        warmupPalindromeFriday();
-        mondayConcreteTwoSum();
-        mondayConcreteValidBrackets();
-        tuesdayConcreteValidBrackets();
-        tuesdayConcreteAnagrams();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+//        drillReverseString();
+//        drillPalindrome();
+//        drillSecondMax();
+//        warmupPalindrome();
+//        drillAnagrams();
+//        drillTwoSum();
+//        drillValidBrackets();
+//        warmupBubbleSortDay2();
+//        warmupReverseStringDay2();
+//        drillAnagramsTrapCase();
+//        drillTwoSumRound2();
+//        drillValidBracketsRound2();
+//        warmupBubbleSortFriday();
+//        warmupPalindromeFriday();
+//        mondayConcreteTwoSum();
+//        mondayConcreteValidBrackets();
+//        tuesdayConcreteValidBrackets();
+//        tuesdayConcreteAnagrams();
+        wednesdayTwoSum();
     }
 
     /**
@@ -1088,5 +1089,30 @@ public class AlgorithmTasks {
             freq.put(simbol, update);
         }
         System.out.println(isAnagram);
+    }
+
+    /**
+     * Среда / Задача 1 (Two Sum через HashMap, O(n)).
+     * Дан массив сумм заказов: orderSums = {270, 640, 150, 410, 820}, целевая сумма: target = 790.
+     * Найди и выведи индексы двух элементов, которые в сумме дают 790, за один проход O(n)
+     * (ожидаемый вывод: Индексы 1 2, так как 640 + 150 = 790).
+     */
+    public static void wednesdayTwoSum() {
+        int[] orderSums = {270, 640, 150, 410, 820};
+        int target = 790;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < orderSums.length; i++) {
+            int order = orderSums[i];
+            int needed = target - order;
+
+            if (seen.containsKey(needed)) {
+                System.out.println("Индексы: " + seen.get(needed) + " " + i);
+                break;
+            }
+
+            seen.put(order, i);
+        }
     }
 }
