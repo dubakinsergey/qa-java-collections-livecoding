@@ -1,6 +1,9 @@
 package livecoding.tasks;
 
+import livecoding.model.BankAccount;
+
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class AlgorithmTasks {
 
@@ -39,6 +42,12 @@ public class AlgorithmTasks {
         mondayConcreteValidBrackets();
         tuesdayConcreteValidBrackets();
         tuesdayConcreteAnagrams();
+        wednesdayTwoSum();
+        findCleanHoldersSorted();
+        findCleanHoldersSortedByLoop();
+        coreBubbleSort();
+        corePalindromes();
+        coreAnagrams();
     }
 
     /**
@@ -515,7 +524,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Переворот строки).
+     * Переворот строки.
      * Дана строка: text = "automation".
      * Разверни её двумя способами и выведи оба результата:
      * 1) Ручным способом через char[] и Two Pointers (chars = text.toCharArray() -> разворот -> new String(chars));
@@ -1086,6 +1095,229 @@ public class AlgorithmTasks {
             int update = count - 1;
 
             freq.put(simbol, update);
+        }
+        System.out.println(isAnagram);
+    }
+
+    /**
+     * (Two Sum через HashMap, O(n)).
+     * Дан массив сумм заказов: orderSums = {270, 640, 150, 410, 820}, целевая сумма: target = 790.
+     * Найди и выведи индексы двух элементов, которые в сумме дают 790, за один проход O(n)
+     * (ожидаемый вывод: Индексы 1 2, так как 640 + 150 = 790).
+     */
+    public static void wednesdayTwoSum() {
+        int[] orderSums = {270, 640, 150, 410, 820};
+        int target = 790;
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < orderSums.length; i++) {
+            int order = orderSums[i];
+            int needed = target - order;
+
+            if (seen.containsKey(needed)) {
+                System.out.println("Индексы: " + seen.get(needed) + " " + i);
+                break;
+            }
+
+            seen.put(order, i);
+        }
+    }
+
+    /**
+     * (BankAccount + чёрный список + сортировка по алфавиту, O(n + k log k)).
+     * Оставь только владельцев счетов, у которых НЕТ ни одной транзакции из чёрного списка blockedTx,
+     * и выведи их имена без повторов строго по алфавиту
+     * (ожидаемый вывод: [Anna, Petr]).
+     */
+    public static void findCleanHoldersSorted() {
+        long start = System.nanoTime();
+
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Petr", "RUB", List.of("TX_10", "TX_20")),
+                new BankAccount("Ivan", "RUB", List.of("TX_30", "TX_FRAUD")),
+                new BankAccount("Anna", "USD", List.of("TX_40")),
+                new BankAccount("Oleg", "EUR", List.of("TX_DARK", "TX_50")),
+                new BankAccount("Anna", "EUR", List.of("TX_60"))
+        );
+
+        List<String> blockedTx = List.of("TX_FRAUD", "TX_DARK");
+        Set<String> blockedTxSet = new HashSet<>(blockedTx);
+
+        List<String> result = accounts.stream()
+                .filter(acc -> acc.getTransactions().stream()
+                        .noneMatch(blockedTxSet::contains))
+                .map(BankAccount::getHolder)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+
+        System.out.println(result);
+
+        long end = System.nanoTime();
+        double finishTime = (end - start) / 1_000_000.0;
+        System.out.println("Время в мс " + finishTime);
+    }
+
+    /**
+     * (BankAccount + чёрный список + сортировка по алфавиту, O(n + k log k)).
+     * Оставь только владельцев счетов, у которых НЕТ ни одной транзакции из чёрного списка blockedTx,
+     * и выведи их имена без повторов строго по алфавиту
+     * (ожидаемый вывод: [Anna, Petr]).
+     */
+    public static void findCleanHoldersSortedByLoop() {
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Petr", "RUB", List.of("TX_10", "TX_20")),
+                new BankAccount("Ivan", "RUB", List.of("TX_30", "TX_FRAUD")),
+                new BankAccount("Anna", "USD", List.of("TX_40")),
+                new BankAccount("Oleg", "EUR", List.of("TX_DARK", "TX_50")),
+                new BankAccount("Anna", "EUR", List.of("TX_60"))
+        );
+
+        List<String> blockedTx = List.of("TX_FRAUD", "TX_DARK");
+        Set<String> blockedTxSet = new HashSet<>(blockedTx);
+        Set<String> result = new TreeSet<>();
+
+        for (int i = 0; i < accounts.size(); i++) {
+            boolean hasBlocked = false;
+            BankAccount acc = accounts.get(i);
+            List<String> transList = acc.getTransactions();
+
+            for (int j = 0; j < transList.size(); j++) {
+                if (blockedTxSet.contains(transList.get(j))) {
+                    hasBlocked = true;
+                    break;
+                }
+            }
+
+            if (!hasBlocked) {
+                result.add(acc.getHolder());
+            }
+        }
+        System.out.println(result);
+    }
+
+    /**
+     * Ядро 1 (Bubble Sort с флагом swapped на int[], O(n^2) / O(n)).
+     * Дан массив таймаутов: timeouts = {640, 120, 890, 45, 310}.
+     * Отсортируй его по возрастанию пузырьком с ранним выходом swapped
+     * (ожидаемый вывод: [45, 120, 310, 640, 890]).
+     */
+    public static void coreBubbleSort() {
+        long start = System.nanoTime();
+
+        int[] timeouts = {640, 120, 890, 45, 310};
+        for (int i = 0; i < timeouts.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < timeouts.length - 1 - i; j++) {
+                if (timeouts[j] > timeouts[j + 1]) {
+                    int temp = timeouts[j];
+                    timeouts[j] = timeouts[j + 1];
+                    timeouts[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        System.out.println(Arrays.toString(timeouts));
+
+        long end = System.nanoTime();
+        double finish = (end - start) / 1_000_000.0;
+        System.out.println("Finish " + finish);
+    }
+
+    /**
+     * Ядро 2 (Палиндром: обычный за O(1) памяти и «грязный» через StringBuilder, O(n)).
+     * 1) Проверь обычное слово simple = "level" через Two Pointers и charAt() (ожидаемый вывод: true).
+     * 2) Очисти строку dirty = "No 'x' in Nixon" (только буквы и цифры в нижнем регистре)
+     * и проверь её на палиндром через Two Pointers (ожидаемый вывод: true).
+     */
+    public static void corePalindromes() {
+
+        String simple = "level";
+        String dirty = "No 'x' in Nixon";
+        boolean isPalindromes = true;
+        int left = 0;
+        int right = simple.length() - 1;
+        StringBuilder sbClean = new StringBuilder();
+
+        while (left < right) {
+            if (simple.charAt(left) != simple.charAt(right)) {
+                isPalindromes = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+        System.out.println("simple " + isPalindromes);
+
+        for (int i = 0; i < dirty.length(); i++) {
+            char ch = dirty.charAt(i);
+            if (Character.isLetterOrDigit(ch)) {
+                sbClean.append(ch);
+            }
+        }
+
+        String cleanStringLowerCase = sbClean.toString().toLowerCase();
+        System.out.println(cleanStringLowerCase);
+
+        isPalindromes = true;
+        left = 0;
+        right = cleanStringLowerCase.length() - 1;
+
+        while (left < right) {
+            if (cleanStringLowerCase.charAt(left) != cleanStringLowerCase.charAt(right)) {
+                isPalindromes = false;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+
+        System.out.println("dirty " + isPalindromes);
+    }
+
+    /**
+     * Ядро 3 (Проверка анаграмм на одном HashMap<Character, Integer>, O(n)).
+     * Даны две строки: first = "aabbcc", second = "baccba".
+     * Проверь через один словарь частот, являются ли они анаграммами
+     * (ожидаемый вывод: true).
+     */
+    public static void coreAnagrams() {
+        String first = "aabbcc";
+        String second = "baccba";
+        boolean isAnagram = true;
+
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (first.length() != second.length()) {
+            isAnagram = false;
+            System.out.println(isAnagram);
+            return;
+        }
+
+        for (int i = 0; i < first.length(); i++) {
+            char ch = first.charAt(i);
+            int count = freq.getOrDefault(ch, 0);
+
+            freq.put(ch, count + 1);
+        }
+
+        for (int i = 0; i < second.length(); i++) {
+            char ch = second.charAt(i);
+            int count = freq.getOrDefault(ch, 0);
+
+            if (count == 0) {
+                isAnagram = false;
+                break;
+            }
+
+            freq.put(ch, count - 1);
         }
         System.out.println(isAnagram);
     }
