@@ -8,45 +8,46 @@ import java.util.stream.Collectors;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
-//        drillBubbleSort();
-//        drillReverseArray();
-//        drillReverseString();
-//        drillPalindrome();
-//        drillSecondMax();
-//        warmupPalindrome();
-//        drillAnagrams();
-//        drillTwoSum();
-//        drillValidBrackets();
-//        warmupBubbleSortDay2();
-//        warmupReverseStringDay2();
-//        drillAnagramsTrapCase();
-//        drillTwoSumRound2();
-//        drillValidBracketsRound2();
-//        warmupBubbleSortFriday();
-//        warmupPalindromeFriday();
-//        mondayConcreteTwoSum();
-//        mondayConcreteValidBrackets();
-//        tuesdayConcreteValidBrackets();
-//        tuesdayConcreteAnagrams();
-//        wednesdayTwoSum();
-//        findCleanHoldersSorted();
-//        findCleanHoldersSortedByLoop();
-//        coreBubbleSort();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
+        drillBubbleSort();
+        drillReverseArray();
+        drillReverseString();
+        drillPalindrome();
+        drillSecondMax();
+        warmupPalindrome();
+        drillAnagrams();
+        drillTwoSum();
+        drillValidBrackets();
+        warmupBubbleSortDay2();
+        warmupReverseStringDay2();
+        drillAnagramsTrapCase();
+        drillTwoSumRound2();
+        drillValidBracketsRound2();
+        warmupBubbleSortFriday();
+        warmupPalindromeFriday();
+        mondayConcreteTwoSum();
+        mondayConcreteValidBrackets();
+        tuesdayConcreteValidBrackets();
+        tuesdayConcreteAnagrams();
+        wednesdayTwoSum();
+        findCleanHoldersSorted();
+        findCleanHoldersSortedByLoop();
+        coreBubbleSort();
         corePalindromes();
+        coreAnagrams();
     }
 
     /**
@@ -1290,10 +1291,34 @@ public class AlgorithmTasks {
     public static void coreAnagrams() {
         String first = "aabbcc";
         String second = "baccba";
+        boolean isAnagram = true;
 
-        // 1. ...
-        // 2. ...
-        // 3. ...
+        Map<Character, Integer> freq = new HashMap<>();
+
+        if (first.length() != second.length()) {
+            isAnagram = false;
+            System.out.println(isAnagram);
+            return;
+        }
+
+        for (int i = 0; i < first.length(); i++) {
+            char ch = first.charAt(i);
+            int count = freq.getOrDefault(ch, 0);
+
+            freq.put(ch, count + 1);
+        }
+
+        for (int i = 0; i < second.length(); i++) {
+            char ch = second.charAt(i);
+            int count = freq.getOrDefault(ch, 0);
+
+            if (count == 0) {
+                isAnagram = false;
+                break;
+            }
+
+            freq.put(ch, count - 1);
+        }
+        System.out.println(isAnagram);
     }
-
 }
