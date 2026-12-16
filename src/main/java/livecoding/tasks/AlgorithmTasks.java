@@ -1,6 +1,9 @@
 package livecoding.tasks;
 
+import livecoding.model.BankAccount;
+
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class AlgorithmTasks {
 
@@ -39,7 +42,8 @@ public class AlgorithmTasks {
 //        mondayConcreteValidBrackets();
 //        tuesdayConcreteValidBrackets();
 //        tuesdayConcreteAnagrams();
-        wednesdayTwoSum();
+//        wednesdayTwoSum();
+        findCleanHoldersSorted();
     }
 
     /**
@@ -1114,5 +1118,40 @@ public class AlgorithmTasks {
 
             seen.put(order, i);
         }
+    }
+
+    /**
+     * Среда / Задача 2 (BankAccount + чёрный список + сортировка по алфавиту, O(n + k log k)).
+     * Оставь только владельцев счетов, у которых НЕТ ни одной транзакции из чёрного списка blockedTx,
+     * и выведи их имена без повторов строго по алфавиту
+     * (ожидаемый вывод: [Anna, Petr]).
+     */
+    public static void findCleanHoldersSorted() {
+        long start = System.nanoTime();
+
+        List<BankAccount> accounts = List.of(
+                new BankAccount("Petr", "RUB", List.of("TX_10", "TX_20")),
+                new BankAccount("Ivan", "RUB", List.of("TX_30", "TX_FRAUD")),
+                new BankAccount("Anna", "USD", List.of("TX_40")),
+                new BankAccount("Oleg", "EUR", List.of("TX_DARK", "TX_50")),
+                new BankAccount("Anna", "EUR", List.of("TX_60"))
+        );
+
+        List<String> blockedTx = List.of("TX_FRAUD", "TX_DARK");
+        Set<String> blockedTxSet = new HashSet<>(blockedTx);
+
+        List<String> result = accounts.stream()
+                .filter(acc -> acc.getTransactions().stream()
+                        .noneMatch(blockedTxSet::contains))
+                .map(BankAccount::getHolder)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+
+        System.out.println(result);
+
+        long end = System.nanoTime();
+        double finishTime = (end - start) / 1_000_000.0;
+        System.out.println("Время в мс " + finishTime);
     }
 }
