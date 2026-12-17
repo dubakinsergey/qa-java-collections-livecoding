@@ -8,48 +8,49 @@ import java.util.stream.Collectors;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
-//        drillBubbleSort();
-//        drillReverseArray();
-//        drillReverseString();
-//        drillPalindrome();
-//        drillSecondMax();
-//        warmupPalindrome();
-//        drillAnagrams();
-//        drillTwoSum();
-//        drillValidBrackets();
-//        warmupBubbleSortDay2();
-//        warmupReverseStringDay2();
-//        drillAnagramsTrapCase();
-//        drillTwoSumRound2();
-//        drillValidBracketsRound2();
-//        warmupBubbleSortFriday();
-//        warmupPalindromeFriday();
-//        mondayConcreteTwoSum();
-//        mondayConcreteValidBrackets();
-//        tuesdayConcreteValidBrackets();
-//        tuesdayConcreteAnagrams();
-//        wednesdayTwoSum();
-//        findCleanHoldersSorted();
-//        findCleanHoldersSortedByLoop();
-//        coreBubbleSort();
-//        corePalindromes();
-//        coreAnagrams();
-//        thursdayValidBrackets();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
+        drillBubbleSort();
+        drillReverseArray();
+        drillReverseString();
+        drillPalindrome();
+        drillSecondMax();
+        warmupPalindrome();
+        drillAnagrams();
+        drillTwoSum();
+        drillValidBrackets();
+        warmupBubbleSortDay2();
+        warmupReverseStringDay2();
+        drillAnagramsTrapCase();
+        drillTwoSumRound2();
+        drillValidBracketsRound2();
+        warmupBubbleSortFriday();
+        warmupPalindromeFriday();
+        mondayConcreteTwoSum();
+        mondayConcreteValidBrackets();
+        tuesdayConcreteValidBrackets();
+        tuesdayConcreteAnagrams();
+        wednesdayTwoSum();
+        findCleanHoldersSorted();
+        findCleanHoldersSortedByLoop();
+        coreBubbleSort();
+        corePalindromes();
+        coreAnagrams();
+        thursdayValidBrackets();
         firstUniqueChar();
+        secondMaxWithEdgeCases();
     }
 
     /**
@@ -1325,7 +1326,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Четверг / Задача 1 (Валидные скобки через стек ArrayDeque, O(n)).
+     * (Валидные скобки через стек ArrayDeque, O(n)).
      * Дана строка из ответа парсера: expr = "{[()]}()[]".
      * Проверь с помощью Deque<Character> stack = new ArrayDeque<>(),
      * корректно ли расставлены все три вида скобок (), {}, []
@@ -1364,7 +1365,7 @@ public class AlgorithmTasks {
     }
 
     /**
-     * Четверг / Задача 2 (Первый уникальный символ в строке, O(n)).
+     * (Первый уникальный символ в строке, O(n)).
      * Дана строка: input = "automation_auto".
      * Найди и выведи первый символ, который встречается в строке ровно 1 раз
      * (ожидаемый вывод: m).
@@ -1389,5 +1390,43 @@ public class AlgorithmTasks {
                 break;
             }
         }
+    }
+
+    /**
+     * (Второй максимум + защита от крайних случаев, O(n) / O(1)).
+     * Напиши вспомогательный метод findSecondMax(int[] nums), который возвращает Integer
+     * (или null, если второго уникального максимума нет):
+     * - если nums == null или nums.length < 2 -> вернуть null;
+     * - учесть отрицательные числа (не стартовать с 0!) и дубли максимума ({10, 10, 5} -> 5);
+     * - если все элементы равны ({7, 7, 7}) -> вернуть null.
+     * Прогони его на {-10, -3, -3, -25}, {10, 10, 5}, {7, 7, 7}, {} и null.
+     */
+    public static void secondMaxWithEdgeCases() {
+        System.out.println(findSecondMax(new int[]{-10, -3, -3, -25})); // -10
+        System.out.println(findSecondMax(new int[]{10, 10, 5}));        // 5
+        System.out.println(findSecondMax(new int[]{7, 7, 7}));          // null
+        System.out.println(findSecondMax(new int[]{}));                 // null
+        System.out.println(findSecondMax(null));                  // null
+    }
+
+    private static Integer findSecondMax(int[] nums) {
+        Integer firstMax = null;
+        Integer secondMax = null;
+
+        if (nums == null || nums.length < 2) {
+            return null;
+        }
+
+        for (int i = 0; i < nums.length; i++) {
+            Integer num = nums[i];
+
+            if (firstMax == null || num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num < firstMax && (secondMax == null || num > secondMax)) {
+                secondMax = num;
+            }
+        }
+        return secondMax;
     }
 }
