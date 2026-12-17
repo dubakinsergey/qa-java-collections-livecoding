@@ -8,46 +8,47 @@ import java.util.stream.Collectors;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
-        drillReverseString();
-        drillPalindrome();
-        drillSecondMax();
-        warmupPalindrome();
-        drillAnagrams();
-        drillTwoSum();
-        drillValidBrackets();
-        warmupBubbleSortDay2();
-        warmupReverseStringDay2();
-        drillAnagramsTrapCase();
-        drillTwoSumRound2();
-        drillValidBracketsRound2();
-        warmupBubbleSortFriday();
-        warmupPalindromeFriday();
-        mondayConcreteTwoSum();
-        mondayConcreteValidBrackets();
-        tuesdayConcreteValidBrackets();
-        tuesdayConcreteAnagrams();
-        wednesdayTwoSum();
-        findCleanHoldersSorted();
-        findCleanHoldersSortedByLoop();
-        coreBubbleSort();
-        corePalindromes();
-        coreAnagrams();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+//        drillReverseString();
+//        drillPalindrome();
+//        drillSecondMax();
+//        warmupPalindrome();
+//        drillAnagrams();
+//        drillTwoSum();
+//        drillValidBrackets();
+//        warmupBubbleSortDay2();
+//        warmupReverseStringDay2();
+//        drillAnagramsTrapCase();
+//        drillTwoSumRound2();
+//        drillValidBracketsRound2();
+//        warmupBubbleSortFriday();
+//        warmupPalindromeFriday();
+//        mondayConcreteTwoSum();
+//        mondayConcreteValidBrackets();
+//        tuesdayConcreteValidBrackets();
+//        tuesdayConcreteAnagrams();
+//        wednesdayTwoSum();
+//        findCleanHoldersSorted();
+//        findCleanHoldersSortedByLoop();
+//        coreBubbleSort();
+//        corePalindromes();
+//        coreAnagrams();
+        thursdayValidBrackets();
     }
 
     /**
@@ -1320,5 +1321,44 @@ public class AlgorithmTasks {
             freq.put(ch, count - 1);
         }
         System.out.println(isAnagram);
+    }
+
+    /**
+     * Четверг / Задача 1 (Валидные скобки через стек ArrayDeque, O(n)).
+     * Дана строка из ответа парсера: expr = "{[()]}()[]".
+     * Проверь с помощью Deque<Character> stack = new ArrayDeque<>(),
+     * корректно ли расставлены все три вида скобок (), {}, []
+     * (ожидаемый вывод: true).
+     */
+    public static void thursdayValidBrackets() {
+        String expr = "{[()]}()[]";
+        boolean isValid = true;
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < expr.length(); i++) {
+            char br = expr.charAt(i);
+
+            if (br == '{' || br == '[' || br == '(') {
+                stack.push(br);
+            } else if (br == '}' || br == ']' || br == ')') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if (br == '}' && top != '{' || br == ']' && top != '[' || br == ')' && top != '(') {
+                    isValid = false;
+                    break;
+                }
+            }
+
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+        System.out.println(isValid);
     }
 }
