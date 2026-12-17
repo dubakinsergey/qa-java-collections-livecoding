@@ -48,7 +48,8 @@ public class AlgorithmTasks {
 //        coreBubbleSort();
 //        corePalindromes();
 //        coreAnagrams();
-        thursdayValidBrackets();
+//        thursdayValidBrackets();
+        firstUniqueChar();
     }
 
     /**
@@ -1360,5 +1361,33 @@ public class AlgorithmTasks {
             isValid = false;
         }
         System.out.println(isValid);
+    }
+
+    /**
+     * Четверг / Задача 2 (Первый уникальный символ в строке, O(n)).
+     * Дана строка: input = "automation_auto".
+     * Найди и выведи первый символ, который встречается в строке ровно 1 раз
+     * (ожидаемый вывод: m).
+     */
+    public static void firstUniqueChar() {
+        String input = "automation_auto";
+
+        Map<Character, Integer> freq = new LinkedHashMap<>();
+
+        for (int i = 0; i < input.length(); i++) {
+            char ch = input.charAt(i);
+            int count = freq.getOrDefault(ch, 0);
+
+            freq.put(ch, count + 1);
+
+        }
+        System.out.println(freq);
+
+        for (Map.Entry<Character, Integer> entry : freq.entrySet()) {
+            if (entry.getValue() == 1) {
+                System.out.println(entry.getKey());
+                break;
+            }
+        }
     }
 }
