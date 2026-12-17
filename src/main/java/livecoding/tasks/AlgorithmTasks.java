@@ -52,7 +52,9 @@ public class AlgorithmTasks {
 //        firstUniqueChar();
 //        secondMaxWithEdgeCases();
 //        coreReverseStringInPlace();
-        coreReverseString();
+//        coreReverseString();
+//        coreReverseStringByReverse();
+        coreSetsAndDiff();
     }
 
     /**
@@ -1489,8 +1491,17 @@ public class AlgorithmTasks {
     public static void coreSetsAndDiff() {
         List<String> expected = List.of("ORD-1", "ORD-2", "ORD-3", "ORD-4");
         List<String> actual = List.of("ORD-3", "ORD-1", "ORD-3", "ORD-9");
+        Set<String> actualSet = new LinkedHashSet<>(actual);
+        List<String> result = new ArrayList<>();
 
-        // Пиши строго вслепую
+        for (int i = 0; i < expected.size(); i++) {
+            if (!actualSet.contains(expected.get(i))) {
+                result.add(expected.get(i));
+            }
+        }
+
+        System.out.println(actualSet);
+        System.out.println(result);
     }
 
     /**
