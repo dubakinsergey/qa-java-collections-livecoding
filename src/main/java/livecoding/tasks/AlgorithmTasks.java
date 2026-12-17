@@ -1470,6 +1470,13 @@ public class AlgorithmTasks {
         System.out.println(result);
     }
 
+    public static void coreReverseStringByReverse() {
+        String token = "regression";
+        String result = new StringBuilder(token).reverse().toString();
+
+        System.out.println(result);
+    }
+
     /**
      * Ядро B (Удаление дубликатов с сохранением порядка + сверка ожидаемого и фактического списка, O(n)).
      * Даны ожидаемые и фактические ID из теста:
