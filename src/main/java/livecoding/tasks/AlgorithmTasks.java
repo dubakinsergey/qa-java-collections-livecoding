@@ -48,6 +48,14 @@ public class AlgorithmTasks {
         coreBubbleSort();
         corePalindromes();
         coreAnagrams();
+        thursdayValidBrackets();
+        firstUniqueChar();
+        secondMaxWithEdgeCases();
+        coreReverseStringInPlace();
+        coreReverseString();
+        coreReverseStringByReverse();
+        coreSetsAndDiff();
+        coreGroupTestsByService();
     }
 
     /**
@@ -1320,5 +1328,209 @@ public class AlgorithmTasks {
             freq.put(ch, count - 1);
         }
         System.out.println(isAnagram);
+    }
+
+    /**
+     * (Валидные скобки через стек ArrayDeque, O(n)).
+     * Дана строка из ответа парсера: expr = "{[()]}()[]".
+     * Проверь с помощью Deque<Character> stack = new ArrayDeque<>(),
+     * корректно ли расставлены все три вида скобок (), {}, []
+     * (ожидаемый вывод: true).
+     */
+    public static void thursdayValidBrackets() {
+        String expr = "{[()]}()[]";
+        boolean isValid = true;
+        Deque<Character> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < expr.length(); i++) {
+            char br = expr.charAt(i);
+
+            if (br == '{' || br == '[' || br == '(') {
+                stack.push(br);
+            } else if (br == '}' || br == ']' || br == ')') {
+                if (stack.isEmpty()) {
+                    isValid = false;
+                    break;
+                }
+
+                char top = stack.pop();
+
+                if (br == '}' && top != '{' || br == ']' && top != '[' || br == ')' && top != '(') {
+                    isValid = false;
+                    break;
+                }
+            }
+
+        }
+
+        if (!stack.isEmpty()) {
+            isValid = false;
+        }
+        System.out.println(isValid);
+    }
+
+    /**
+     * (Первый уникальный символ в строке, O(n)).
+     * Дана строка: input = "automation_auto".
+     * Найди и выведи первый символ, который встречается в строке ровно 1 раз
+     * (ожидаемый вывод: m).
+     */
+    public static void firstUniqueChar() {
+        String input = "automation_auto";
+
+        Map<Character, Integer> freq = new LinkedHashMap<>();
+
+        for (int i = 0; i < input.length(); i++) {
+            char ch = input.charAt(i);
+            int count = freq.getOrDefault(ch, 0);
+
+            freq.put(ch, count + 1);
+
+        }
+        System.out.println(freq);
+
+        for (Map.Entry<Character, Integer> entry : freq.entrySet()) {
+            if (entry.getValue() == 1) {
+                System.out.println(entry.getKey());
+                break;
+            }
+        }
+    }
+
+    /**
+     * (Второй максимум + защита от крайних случаев, O(n) / O(1)).
+     * Напиши вспомогательный метод findSecondMax(int[] nums), который возвращает Integer
+     * (или null, если второго уникального максимума нет):
+     * - если nums == null или nums.length < 2 -> вернуть null;
+     * - учесть отрицательные числа (не стартовать с 0!) и дубли максимума ({10, 10, 5} -> 5);
+     * - если все элементы равны ({7, 7, 7}) -> вернуть null.
+     * Прогони его на {-10, -3, -3, -25}, {10, 10, 5}, {7, 7, 7}, {} и null.
+     */
+    public static void secondMaxWithEdgeCases() {
+        System.out.println(findSecondMax(new int[]{-10, -3, -3, -25})); // -10
+        System.out.println(findSecondMax(new int[]{10, 10, 5}));        // 5
+        System.out.println(findSecondMax(new int[]{7, 7, 7}));          // null
+        System.out.println(findSecondMax(new int[]{}));                 // null
+        System.out.println(findSecondMax(null));                  // null
+    }
+
+    private static Integer findSecondMax(int[] nums) {
+        Integer firstMax = null;
+        Integer secondMax = null;
+
+        if (nums == null || nums.length < 2) {
+            return null;
+        }
+
+        for (int i = 0; i < nums.length; i++) {
+            Integer num = nums[i];
+
+            if (firstMax == null || num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num < firstMax && (secondMax == null || num > secondMax)) {
+                secondMax = num;
+            }
+        }
+        return secondMax;
+    }
+
+    /**
+     * Ядро A (Разворот строки на месте через Two Pointers, O(n) / O(n) под char[]).
+     * Дана строка: token = "regression".
+     * Переведи её в char[], разверни на месте указателями left и right через temp
+     * (без StringBuilder.reverse()) и выведи новую строку
+     * (ожидаемый вывод: noisserger).
+     */
+    public static void coreReverseStringInPlace() {
+        String token = "regression";
+        char[] chars = token.toCharArray();
+        int left = 0;
+        int right = chars.length - 1;
+
+        while (left < right) {
+            char temp = chars[left];
+            chars[left] = chars[right];
+            chars[right] = temp;
+
+            left++;
+            right--;
+        }
+
+        String result = new String(chars);
+        System.out.println(result);
+    }
+
+    public static void coreReverseString() {
+        String token = "regression";
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = token.length() - 1; i >= 0; i--) {
+            sb.append(token.charAt(i));
+        }
+
+        String result = sb.toString();
+        System.out.println(result);
+    }
+
+    public static void coreReverseStringByReverse() {
+        String token = "regression";
+        String result = new StringBuilder(token).reverse().toString();
+
+        System.out.println(result);
+    }
+
+    /**
+     * Ядро B (Удаление дубликатов с сохранением порядка + сверка ожидаемого и фактического списка, O(n)).
+     * Даны ожидаемые и фактические ID из теста:
+     * expected = List.of("ORD-1", "ORD-2", "ORD-3", "ORD-4"),
+     * actual = List.of("ORD-3", "ORD-1", "ORD-3", "ORD-9").
+     * 1) Убери дубликаты из actual с сохранением порядка первого появления (LinkedHashSet);
+     * 2) Найди и выведи ID из expected, которых не хватает в actual (справочник в HashSet, цикл по expected)
+     * (ожидаемый вывод: уникальные [ORD-3, ORD-1, ORD-9], пропавшие [ORD-2, ORD-4]).
+     */
+    public static void coreSetsAndDiff() {
+        List<String> expected = List.of("ORD-1", "ORD-2", "ORD-3", "ORD-4");
+        List<String> actual = List.of("ORD-3", "ORD-1", "ORD-3", "ORD-9");
+        Set<String> actualSet = new LinkedHashSet<>(actual);
+        List<String> result = new ArrayList<>();
+
+        for (int i = 0; i < expected.size(); i++) {
+            if (!actualSet.contains(expected.get(i))) {
+                result.add(expected.get(i));
+            }
+        }
+
+        System.out.println(actualSet);
+        System.out.println(result);
+    }
+
+    /**
+     * Ядро C (Группировка строк по ключу в Map<String, List<String>>, O(n)).
+     * Дан массив упавших тестов:
+     * failed = {"auth:loginTest", "orders:createTest", "auth:logoutTest", "payments:refundTest", "orders:cancelTest"}.
+     * Разбей каждую строку по ":" и сгруппируй имена тестов по сервису
+     * (ожидаемый вывод: {auth=[loginTest, logoutTest], orders=[createTest, cancelTest], payments=[refundTest]}).
+     */
+    public static void coreGroupTestsByService() {
+        String[] failed = {
+                "auth:loginTest", "orders:createTest", "auth:logoutTest",
+                "payments:refundTest", "orders:cancelTest"
+        };
+
+        Map<String, List<String>> grouped = new HashMap<>();
+
+        for (int i = 0; i < failed.length; i++) {
+            String[] part = failed[i].split(":");
+            String nameService = part[0];
+            String test = part[1];
+
+            if (!grouped.containsKey(nameService)) {
+                grouped.put(nameService, new ArrayList<>());
+            }
+
+            grouped.get(nameService).add(test);
+        }
+        System.out.println(grouped);
     }
 }
