@@ -8,53 +8,54 @@ import java.util.stream.Collectors;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-//        reverseCharArray();
-//        checkPalindrome();
-//        checkSymmetricArray();
-//        findSecondMax();
-//        findSecondBestScore();
-//        checkAnagrams();
-//        checkAnagramsByMemory();
-//        findTwoSum();
-//        findTwoSumPair();
-//        findMatchingPayments();
-//        findSprintTasksPair();
-//        checkValidBrackets();
-//        checkSimpleParentheses();
-//        checkJsonBracketsByMemory();
-//        drillBubbleSort();
-//        drillReverseArray();
-//        drillReverseString();
-//        drillPalindrome();
-//        drillSecondMax();
-//        warmupPalindrome();
-//        drillAnagrams();
-//        drillTwoSum();
-//        drillValidBrackets();
-//        warmupBubbleSortDay2();
-//        warmupReverseStringDay2();
-//        drillAnagramsTrapCase();
-//        drillTwoSumRound2();
-//        drillValidBracketsRound2();
-//        warmupBubbleSortFriday();
-//        warmupPalindromeFriday();
-//        mondayConcreteTwoSum();
-//        mondayConcreteValidBrackets();
-//        tuesdayConcreteValidBrackets();
-//        tuesdayConcreteAnagrams();
-//        wednesdayTwoSum();
-//        findCleanHoldersSorted();
-//        findCleanHoldersSortedByLoop();
-//        coreBubbleSort();
-//        corePalindromes();
-//        coreAnagrams();
-//        thursdayValidBrackets();
-//        firstUniqueChar();
-//        secondMaxWithEdgeCases();
-//        coreReverseStringInPlace();
-//        coreReverseString();
-//        coreReverseStringByReverse();
+        reverseCharArray();
+        checkPalindrome();
+        checkSymmetricArray();
+        findSecondMax();
+        findSecondBestScore();
+        checkAnagrams();
+        checkAnagramsByMemory();
+        findTwoSum();
+        findTwoSumPair();
+        findMatchingPayments();
+        findSprintTasksPair();
+        checkValidBrackets();
+        checkSimpleParentheses();
+        checkJsonBracketsByMemory();
+        drillBubbleSort();
+        drillReverseArray();
+        drillReverseString();
+        drillPalindrome();
+        drillSecondMax();
+        warmupPalindrome();
+        drillAnagrams();
+        drillTwoSum();
+        drillValidBrackets();
+        warmupBubbleSortDay2();
+        warmupReverseStringDay2();
+        drillAnagramsTrapCase();
+        drillTwoSumRound2();
+        drillValidBracketsRound2();
+        warmupBubbleSortFriday();
+        warmupPalindromeFriday();
+        mondayConcreteTwoSum();
+        mondayConcreteValidBrackets();
+        tuesdayConcreteValidBrackets();
+        tuesdayConcreteAnagrams();
+        wednesdayTwoSum();
+        findCleanHoldersSorted();
+        findCleanHoldersSortedByLoop();
+        coreBubbleSort();
+        corePalindromes();
+        coreAnagrams();
+        thursdayValidBrackets();
+        firstUniqueChar();
+        secondMaxWithEdgeCases();
+        coreReverseStringInPlace();
+        coreReverseString();
+        coreReverseStringByReverse();
         coreSetsAndDiff();
+        coreGroupTestsByService();
     }
 
     /**
@@ -1517,7 +1518,19 @@ public class AlgorithmTasks {
                 "payments:refundTest", "orders:cancelTest"
         };
 
-        // Пиши строго вслепую
-    }
+        Map<String, List<String>> grouped = new HashMap<>();
 
+        for (int i = 0; i < failed.length; i++) {
+            String[] part = failed[i].split(":");
+            String nameService = part[0];
+            String test = part[1];
+
+            if (!grouped.containsKey(nameService)) {
+                grouped.put(nameService, new ArrayList<>());
+            }
+
+            grouped.get(nameService).add(test);
+        }
+        System.out.println(grouped);
+    }
 }
