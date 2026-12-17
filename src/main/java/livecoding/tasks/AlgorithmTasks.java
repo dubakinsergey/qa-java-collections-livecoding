@@ -8,49 +8,51 @@ import java.util.stream.Collectors;
 public class AlgorithmTasks {
 
     public static void main(String[] args) {
-        reverseCharArray();
-        checkPalindrome();
-        checkSymmetricArray();
-        findSecondMax();
-        findSecondBestScore();
-        checkAnagrams();
-        checkAnagramsByMemory();
-        findTwoSum();
-        findTwoSumPair();
-        findMatchingPayments();
-        findSprintTasksPair();
-        checkValidBrackets();
-        checkSimpleParentheses();
-        checkJsonBracketsByMemory();
-        drillBubbleSort();
-        drillReverseArray();
-        drillReverseString();
-        drillPalindrome();
-        drillSecondMax();
-        warmupPalindrome();
-        drillAnagrams();
-        drillTwoSum();
-        drillValidBrackets();
-        warmupBubbleSortDay2();
-        warmupReverseStringDay2();
-        drillAnagramsTrapCase();
-        drillTwoSumRound2();
-        drillValidBracketsRound2();
-        warmupBubbleSortFriday();
-        warmupPalindromeFriday();
-        mondayConcreteTwoSum();
-        mondayConcreteValidBrackets();
-        tuesdayConcreteValidBrackets();
-        tuesdayConcreteAnagrams();
-        wednesdayTwoSum();
-        findCleanHoldersSorted();
-        findCleanHoldersSortedByLoop();
-        coreBubbleSort();
-        corePalindromes();
-        coreAnagrams();
-        thursdayValidBrackets();
-        firstUniqueChar();
-        secondMaxWithEdgeCases();
+//        reverseCharArray();
+//        checkPalindrome();
+//        checkSymmetricArray();
+//        findSecondMax();
+//        findSecondBestScore();
+//        checkAnagrams();
+//        checkAnagramsByMemory();
+//        findTwoSum();
+//        findTwoSumPair();
+//        findMatchingPayments();
+//        findSprintTasksPair();
+//        checkValidBrackets();
+//        checkSimpleParentheses();
+//        checkJsonBracketsByMemory();
+//        drillBubbleSort();
+//        drillReverseArray();
+//        drillReverseString();
+//        drillPalindrome();
+//        drillSecondMax();
+//        warmupPalindrome();
+//        drillAnagrams();
+//        drillTwoSum();
+//        drillValidBrackets();
+//        warmupBubbleSortDay2();
+//        warmupReverseStringDay2();
+//        drillAnagramsTrapCase();
+//        drillTwoSumRound2();
+//        drillValidBracketsRound2();
+//        warmupBubbleSortFriday();
+//        warmupPalindromeFriday();
+//        mondayConcreteTwoSum();
+//        mondayConcreteValidBrackets();
+//        tuesdayConcreteValidBrackets();
+//        tuesdayConcreteAnagrams();
+//        wednesdayTwoSum();
+//        findCleanHoldersSorted();
+//        findCleanHoldersSortedByLoop();
+//        coreBubbleSort();
+//        corePalindromes();
+//        coreAnagrams();
+//        thursdayValidBrackets();
+//        firstUniqueChar();
+//        secondMaxWithEdgeCases();
+//        coreReverseStringInPlace();
+        coreReverseString();
     }
 
     /**
@@ -1429,4 +1431,75 @@ public class AlgorithmTasks {
         }
         return secondMax;
     }
+
+    /**
+     * Ядро A (Разворот строки на месте через Two Pointers, O(n) / O(n) под char[]).
+     * Дана строка: token = "regression".
+     * Переведи её в char[], разверни на месте указателями left и right через temp
+     * (без StringBuilder.reverse()) и выведи новую строку
+     * (ожидаемый вывод: noisserger).
+     */
+    public static void coreReverseStringInPlace() {
+        String token = "regression";
+        char[] chars = token.toCharArray();
+        int left = 0;
+        int right = chars.length - 1;
+
+        while (left < right) {
+            char temp = chars[left];
+            chars[left] = chars[right];
+            chars[right] = temp;
+
+            left++;
+            right--;
+        }
+
+        String result = new String(chars);
+        System.out.println(result);
+    }
+
+    public static void coreReverseString() {
+        String token = "regression";
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = token.length() - 1; i >= 0; i--) {
+            sb.append(token.charAt(i));
+        }
+
+        String result = sb.toString();
+        System.out.println(result);
+    }
+
+    /**
+     * Ядро B (Удаление дубликатов с сохранением порядка + сверка ожидаемого и фактического списка, O(n)).
+     * Даны ожидаемые и фактические ID из теста:
+     * expected = List.of("ORD-1", "ORD-2", "ORD-3", "ORD-4"),
+     * actual = List.of("ORD-3", "ORD-1", "ORD-3", "ORD-9").
+     * 1) Убери дубликаты из actual с сохранением порядка первого появления (LinkedHashSet);
+     * 2) Найди и выведи ID из expected, которых не хватает в actual (справочник в HashSet, цикл по expected)
+     * (ожидаемый вывод: уникальные [ORD-3, ORD-1, ORD-9], пропавшие [ORD-2, ORD-4]).
+     */
+    public static void coreSetsAndDiff() {
+        List<String> expected = List.of("ORD-1", "ORD-2", "ORD-3", "ORD-4");
+        List<String> actual = List.of("ORD-3", "ORD-1", "ORD-3", "ORD-9");
+
+        // Пиши строго вслепую
+    }
+
+    /**
+     * Ядро C (Группировка строк по ключу в Map<String, List<String>>, O(n)).
+     * Дан массив упавших тестов:
+     * failed = {"auth:loginTest", "orders:createTest", "auth:logoutTest", "payments:refundTest", "orders:cancelTest"}.
+     * Разбей каждую строку по ":" и сгруппируй имена тестов по сервису
+     * (ожидаемый вывод: {auth=[loginTest, logoutTest], orders=[createTest, cancelTest], payments=[refundTest]}).
+     */
+    public static void coreGroupTestsByService() {
+        String[] failed = {
+                "auth:loginTest", "orders:createTest", "auth:logoutTest",
+                "payments:refundTest", "orders:cancelTest"
+        };
+
+        // Пиши строго вслепую
+    }
+
 }
