@@ -5,8 +5,11 @@ import java.util.*;
 public class DailyWarmupTasks {
 
     public static void main(String[] args) {
-        runDay1();
+        // runDay1();
+        runDay2();
     }
+
+    // region Runners
 
     private static void runDay1() {
         System.out.println("=== Valid Brackets ===");
@@ -29,8 +32,27 @@ public class DailyWarmupTasks {
         System.out.println(findFirstUniqueChar("aabbcc"));      // null
         System.out.println(findFirstUniqueChar("testng"));      // e
         System.out.println(findFirstUniqueChar(""));            // null
-
     }
+
+    private static void runDay2() {
+        System.out.println("=== Two Sum ===");
+        System.out.println(Arrays.toString(twoSum(new int[]{4, 11, 7, 15, 2}, 9)));  // [2, 4]
+        System.out.println(Arrays.toString(twoSum(new int[]{5, 5, 12}, 10)));        // [0, 1]
+        System.out.println(Arrays.toString(twoSum(new int[]{-3, 8, 1, 6}, 5)));      // [0, 1]
+        System.out.println(Arrays.toString(twoSum(new int[]{2, 4, 6}, 99)));         // []
+        System.out.println(Arrays.toString(twoSum(null, 5)));                  // []
+
+        System.out.println("=== Top Two Frequent ===");
+        System.out.println(findTopTwoFrequent(List.of("api", "ui", "api", "db", "ui", "api", "mock"))); // [api, ui]
+        System.out.println(findTopTwoFrequent(List.of("smoke", "regress", "smoke", "smoke")));          // [smoke, regress]
+        System.out.println(findTopTwoFrequent(List.of("only")));                                    // [only]
+        System.out.println(findTopTwoFrequent(List.of()));                                              // []
+        System.out.println(findTopTwoFrequent(null));                                             // []
+    }
+
+    // endregion
+
+    // region Day 1
 
     /**
      * Проверяет корректность вложенности и закрытия скобок '()', '{}' и '[]'.
@@ -44,7 +66,6 @@ public class DailyWarmupTasks {
      * ""          -> true
      */
     public static boolean isValidBrackets(String input) {
-
         if (input == null) {
             return false;
         }
@@ -57,7 +78,6 @@ public class DailyWarmupTasks {
             if (br == '{' || br == '[' || br == '(') {
                 stack.push(br);
             } else if (br == '}' || br == ']' || br == ')') {
-
                 if (stack.isEmpty()) {
                     return false;
                 }
@@ -85,7 +105,6 @@ public class DailyWarmupTasks {
      * first = "qa",       second = "qa"       -> true
      */
     public static boolean areAnagrams(String first, String second) {
-
         if (first == null || second == null) {
             return false;
         }
@@ -150,4 +169,58 @@ public class DailyWarmupTasks {
 
         return null;
     }
+
+    // endregion
+
+    // region Day 2
+
+    /**
+     * Находит индексы двух чисел, сумма которых равна target, за O(n).
+     * Используй Map<Integer, Integer> seen (число -> индекс,
+     * вставка seen.put строго после проверки if). Если пары нет — верни пустой массив.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * nums = {4, 11, 7, 15, 2}, target = 9  -> [2, 4]
+     * nums = {5, 5, 12},        target = 10 -> [0, 1]
+     * nums = {-3, 8, 1, 6},     target = 5  -> [0, 1]
+     * nums = {2, 4, 6},         target = 99 -> []
+     * nums = null,              target = 5  -> []
+     */
+    public static int[] twoSum(int[] nums, int target) {
+        if (nums == null) {
+            return new int[0];
+        }
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int num = nums[i];
+            int needed = target - num;
+
+            if (seen.containsKey(needed)) {
+                return new int[]{seen.get(needed), i};
+            }
+
+            seen.put(num, i);
+        }
+        return new int[0];
+    }
+
+    /**
+     * Считает частоты строк в Map<String, Integer> counts (через getOrDefault)
+     * и возвращает топ-2 самых частых элемента простым циклом по counts.keySet()
+     * через firstMax / secondMax (без Comparator). Если элементов меньше 2 — верни сколько есть.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * ["api", "ui", "api", "db", "ui", "api", "mock"] -> ["api", "ui"]
+     * ["smoke", "regress", "smoke", "smoke"]          -> ["smoke", "regress"]
+     * ["only"]                                        -> ["only"]
+     * []                                              -> []
+     * null                                            -> []
+     */
+    public static List<String> findTopTwoFrequent(List<String> items) {
+        return new ArrayList<>();
+    }
+
+    // endregion
 }
