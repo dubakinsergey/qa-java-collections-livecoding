@@ -219,8 +219,43 @@ public class DailyWarmupTasks {
      * null                                            -> []
      */
     public static List<String> findTopTwoFrequent(List<String> items) {
-        return new ArrayList<>();
-    }
+        if (items == null) {
+            return new ArrayList<>();
+        }
 
+        String firstMax = null;
+        String secondMax = null;
+
+        Map<String, Integer> counts = new LinkedHashMap<>();
+
+        for (int i = 0; i < items.size(); i++) {
+            String name = items.get(i);
+            int count = counts.getOrDefault(name, 0);
+            counts.put(name, count + 1);
+        }
+
+        for (String key : counts.keySet()) {
+            int count = counts.get(key);
+
+            if (firstMax == null || count > counts.get(firstMax)) {
+                secondMax = firstMax;
+                firstMax = key;
+            } else if (secondMax == null || count > counts.get(secondMax)) {
+                secondMax = key;
+            }
+        }
+
+        List<String> result = new ArrayList<>();
+
+        if (firstMax != null) {
+            result.add(firstMax);
+        }
+
+        if (secondMax != null) {
+            result.add(secondMax);
+        }
+
+        return result;
+    }
     // endregion
 }
