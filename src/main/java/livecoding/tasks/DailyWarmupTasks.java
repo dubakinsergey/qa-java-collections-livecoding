@@ -5,8 +5,11 @@ import java.util.*;
 public class DailyWarmupTasks {
 
     public static void main(String[] args) {
-        runDay1();
+        // runDay1();
+        runDay2();
     }
+
+    // region Runners
 
     private static void runDay1() {
         System.out.println("=== Valid Brackets ===");
@@ -29,8 +32,34 @@ public class DailyWarmupTasks {
         System.out.println(findFirstUniqueChar("aabbcc"));      // null
         System.out.println(findFirstUniqueChar("testng"));      // e
         System.out.println(findFirstUniqueChar(""));            // null
-
     }
+
+    private static void runDay2() {
+        System.out.println("=== Two Sum ===");
+        System.out.println(Arrays.toString(twoSum(new int[]{4, 11, 7, 15, 2}, 9)));  // [2, 4]
+        System.out.println(Arrays.toString(twoSum(new int[]{5, 5, 12}, 10)));        // [0, 1]
+        System.out.println(Arrays.toString(twoSum(new int[]{-3, 8, 1, 6}, 5)));      // [0, 1]
+        System.out.println(Arrays.toString(twoSum(new int[]{2, 4, 6}, 99)));         // []
+        System.out.println(Arrays.toString(twoSum(null, 5)));                  // []
+
+        System.out.println("=== Top Two Frequent ===");
+        System.out.println(findTopTwoFrequent(List.of("api", "ui", "api", "db", "ui", "api", "mock"))); // [api, ui]
+        System.out.println(findTopTwoFrequent(List.of("smoke", "regress", "smoke", "smoke")));          // [smoke, regress]
+        System.out.println(findTopTwoFrequent(List.of("only")));                                    // [only]
+        System.out.println(findTopTwoFrequent(List.of()));                                              // []
+        System.out.println(findTopTwoFrequent(null));                                             // []
+
+        System.out.println("=== Second Max ===");
+        System.out.println(findSecondMax(new int[]{10, 10, 5}));    // 5
+        System.out.println(findSecondMax(new int[]{-12, -3, -25})); // -12
+        System.out.println(findSecondMax(new int[]{7, 7, 7}));      // null
+        System.out.println(findSecondMax(new int[]{42}));           // null
+        System.out.println(findSecondMax(null));              // null
+    }
+
+    // endregion
+
+    // region Day 1
 
     /**
      * Проверяет корректность вложенности и закрытия скобок '()', '{}' и '[]'.
@@ -44,7 +73,6 @@ public class DailyWarmupTasks {
      * ""          -> true
      */
     public static boolean isValidBrackets(String input) {
-
         if (input == null) {
             return false;
         }
@@ -57,7 +85,6 @@ public class DailyWarmupTasks {
             if (br == '{' || br == '[' || br == '(') {
                 stack.push(br);
             } else if (br == '}' || br == ']' || br == ')') {
-
                 if (stack.isEmpty()) {
                     return false;
                 }
@@ -85,7 +112,6 @@ public class DailyWarmupTasks {
      * first = "qa",       second = "qa"       -> true
      */
     public static boolean areAnagrams(String first, String second) {
-
         if (first == null || second == null) {
             return false;
         }
@@ -150,4 +176,127 @@ public class DailyWarmupTasks {
 
         return null;
     }
+
+    // endregion
+
+    // region Day 2
+
+    /**
+     * Находит индексы двух чисел, сумма которых равна target, за O(n).
+     * Используй Map<Integer, Integer> seen (число -> индекс,
+     * вставка seen.put строго после проверки if). Если пары нет — верни пустой массив.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * nums = {4, 11, 7, 15, 2}, target = 9  -> [2, 4]
+     * nums = {5, 5, 12},        target = 10 -> [0, 1]
+     * nums = {-3, 8, 1, 6},     target = 5  -> [0, 1]
+     * nums = {2, 4, 6},         target = 99 -> []
+     * nums = null,              target = 5  -> []
+     */
+    public static int[] twoSum(int[] nums, int target) {
+        if (nums == null) {
+            return new int[0];
+        }
+
+        Map<Integer, Integer> seen = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int num = nums[i];
+            int needed = target - num;
+
+            if (seen.containsKey(needed)) {
+                return new int[]{seen.get(needed), i};
+            }
+
+            seen.put(num, i);
+        }
+        return new int[0];
+    }
+
+    /**
+     * Считает частоты строк в Map<String, Integer> counts (через getOrDefault)
+     * и возвращает топ-2 самых частых элемента простым циклом по counts.keySet()
+     * через firstMax / secondMax (без Comparator). Если элементов меньше 2 — верни сколько есть.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * ["api", "ui", "api", "db", "ui", "api", "mock"] -> ["api", "ui"]
+     * ["smoke", "regress", "smoke", "smoke"]          -> ["smoke", "regress"]
+     * ["only"]                                        -> ["only"]
+     * []                                              -> []
+     * null                                            -> []
+     */
+    public static List<String> findTopTwoFrequent(List<String> items) {
+        if (items == null) {
+            return new ArrayList<>();
+        }
+
+        String firstMax = null;
+        String secondMax = null;
+
+        Map<String, Integer> counts = new LinkedHashMap<>();
+
+        for (int i = 0; i < items.size(); i++) {
+            String name = items.get(i);
+            int count = counts.getOrDefault(name, 0);
+            counts.put(name, count + 1);
+        }
+
+        for (String key : counts.keySet()) {
+            int count = counts.get(key);
+
+            if (firstMax == null || count > counts.get(firstMax)) {
+                secondMax = firstMax;
+                firstMax = key;
+            } else if (secondMax == null || count > counts.get(secondMax)) {
+                secondMax = key;
+            }
+        }
+
+        List<String> result = new ArrayList<>();
+
+        if (firstMax != null) {
+            result.add(firstMax);
+        }
+
+        if (secondMax != null) {
+            result.add(secondMax);
+        }
+
+        return result;
+    }
+
+    /**
+     * Находит второй по величине уникальный максимум
+     * за O(n) по времени и O(1) по памяти.
+     * Обработай null, длину < 2, отрицательные числа, дубли максимума и все равные элементы.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * {10, 10, 5}      -> 5
+     * {-12, -3, -25}   -> -12
+     * {7, 7, 7}        -> null
+     * {42}             -> null
+     * null             -> null
+     */
+    public static Integer findSecondMax(int[] nums) {
+
+        if (nums == null || nums.length < 2) {
+            return null;
+        }
+
+        Integer firstMax = null;
+        Integer secondMax = null;
+
+        for (int i = 0; i < nums.length; i++) {
+            int num = nums[i];
+
+            if (firstMax == null || num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num != firstMax && (secondMax == null || num > secondMax)) {
+                secondMax = num;
+            }
+        }
+        return secondMax;
+    }
+    // endregion
 }
