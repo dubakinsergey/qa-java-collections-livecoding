@@ -48,6 +48,13 @@ public class DailyWarmupTasks {
         System.out.println(findTopTwoFrequent(List.of("only")));                                    // [only]
         System.out.println(findTopTwoFrequent(List.of()));                                              // []
         System.out.println(findTopTwoFrequent(null));                                             // []
+
+        System.out.println("=== Second Max ===");
+        System.out.println(findSecondMax(new int[]{10, 10, 5}));    // 5
+        System.out.println(findSecondMax(new int[]{-12, -3, -25})); // -12
+        System.out.println(findSecondMax(new int[]{7, 7, 7}));      // null
+        System.out.println(findSecondMax(new int[]{42}));           // null
+        System.out.println(findSecondMax(null));              // null
     }
 
     // endregion
@@ -256,6 +263,40 @@ public class DailyWarmupTasks {
         }
 
         return result;
+    }
+
+    /**
+     * Находит второй по величине уникальный максимум
+     * за O(n) по времени и O(1) по памяти.
+     * Обработай null, длину < 2, отрицательные числа, дубли максимума и все равные элементы.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * {10, 10, 5}      -> 5
+     * {-12, -3, -25}   -> -12
+     * {7, 7, 7}        -> null
+     * {42}             -> null
+     * null             -> null
+     */
+    public static Integer findSecondMax(int[] nums) {
+
+        if (nums == null || nums.length < 2) {
+            return null;
+        }
+
+        Integer firstMax = null;
+        Integer secondMax = null;
+
+        for (int i = 0; i < nums.length; i++) {
+            int num = nums[i];
+
+            if (firstMax == null || num > firstMax) {
+                secondMax = firstMax;
+                firstMax = num;
+            } else if (num != firstMax && (secondMax == null || num > secondMax)) {
+                secondMax = num;
+            }
+        }
+        return secondMax;
     }
     // endregion
 }
