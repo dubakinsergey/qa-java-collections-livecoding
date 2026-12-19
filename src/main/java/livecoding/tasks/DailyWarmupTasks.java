@@ -66,12 +66,19 @@ public class DailyWarmupTasks {
 //        System.out.println(Arrays.toString(bubbleSort(new int[]{9})));                 // [9]
 //        System.out.println(Arrays.toString(bubbleSort(null)));                   // []
 
-        System.out.println("=== Bubble Sort (char[]) ===");
-        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'t', 'e', 's', 't', 'n', 'g'}))); // [e, g, n, s, t, t]
-        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'a', 'b', 'c'})));                // [a, b, c]
-        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'z', 'a', 'm'})));                // [a, m, z]
-        System.out.println(Arrays.toString(bubbleSortChars(new char[]{})));                             // []
-        System.out.println(Arrays.toString(bubbleSortChars(null)));                                     // []
+//        System.out.println("=== Bubble Sort (char[]) ===");
+//        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'t', 'e', 's', 't', 'n', 'g'}))); // [e, g, n, s, t, t]
+//        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'a', 'b', 'c'})));                // [a, b, c]
+//        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'z', 'a', 'm'})));                // [a, m, z]
+//        System.out.println(Arrays.toString(bubbleSortChars(new char[]{})));                             // []
+//        System.out.println(Arrays.toString(bubbleSortChars(null)));                                     // []
+
+        System.out.println("=== Bubble Sort (String[]) ===");
+        System.out.println(Arrays.toString(bubbleSortStrings(new String[]{"testng", "assertj", "selenide", "docker"})));  // [assertj, docker, selenide, testng]
+        System.out.println(Arrays.toString(bubbleSortStrings(new String[]{"api", "db", "ui"})));                          // [api, db, ui]
+        System.out.println(Arrays.toString(bubbleSortStrings(new String[]{"smoke", "allure", "smoke"})));                 // [allure, smoke, smoke]
+        System.out.println(Arrays.toString(bubbleSortStrings(new String[]{})));                                           // []
+        System.out.println(Arrays.toString(bubbleSortStrings(null)));                                               // []
 
     }
     // endregion
@@ -394,6 +401,44 @@ public class DailyWarmupTasks {
             }
         }
         return chars;
+    }
+
+    /**
+     * Закрепление 2: сортирует массив строк по алфавиту пузырьком
+     * через compareTo(...) > 0 с флагом раннего выхода swapped
+     * и границей items.length - 1 - i. При null верни пустой массив String[0].
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * {"testng", "assertj", "selenide", "docker"} -> [assertj, docker, selenide, testng]
+     * {"api", "db", "ui"}                         -> [api, db, ui]
+     * {"smoke", "allure", "smoke"}                -> [allure, smoke, smoke]
+     * {}                                          -> []
+     * null                                        -> []
+     */
+    public static String[] bubbleSortStrings(String[] items) {
+
+        if (items == null) {
+            return new String[0];
+        }
+
+        for (int i = 0; i < items.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < items.length - 1 - i; j++) {
+
+                if ((items[j].compareTo(items[j + 1]) > 0)) {
+                    String temp = items[j];
+                    items[j] = items[j + 1];
+                    items[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+        return items;
     }
 
     // endregion
