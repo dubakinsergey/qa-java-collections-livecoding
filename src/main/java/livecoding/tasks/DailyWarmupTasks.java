@@ -5,8 +5,9 @@ import java.util.*;
 public class DailyWarmupTasks {
 
     public static void main(String[] args) {
-        // runDay1();
+        runDay1();
         runDay2();
+        runDay3();
     }
 
     // region Runners
@@ -57,6 +58,35 @@ public class DailyWarmupTasks {
         System.out.println(findSecondMax(null));              // null
     }
 
+    private static void runDay3() {
+        System.out.println("=== Bubble Sort (int[]) ===");
+        System.out.println(Arrays.toString(bubbleSort(new int[]{42, 7, 19, 3, 25})));  // [3, 7, 19, 25, 42]
+        System.out.println(Arrays.toString(bubbleSort(new int[]{1, 2, 3, 4})));        // [1, 2, 3, 4]
+        System.out.println(Arrays.toString(bubbleSort(new int[]{-5, 0, -12, 8})));     // [-12, -5, 0, 8]
+        System.out.println(Arrays.toString(bubbleSort(new int[]{9})));                 // [9]
+        System.out.println(Arrays.toString(bubbleSort(null)));                   // []
+
+        System.out.println("=== Bubble Sort (char[]) ===");
+        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'t', 'e', 's', 't', 'n', 'g'}))); // [e, g, n, s, t, t]
+        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'a', 'b', 'c'})));                // [a, b, c]
+        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'z', 'a', 'm'})));                // [a, m, z]
+        System.out.println(Arrays.toString(bubbleSortChars(new char[]{})));                             // []
+        System.out.println(Arrays.toString(bubbleSortChars(null)));                                     // []
+
+        System.out.println("=== Bubble Sort (String[]) ===");
+        System.out.println(Arrays.toString(bubbleSortStrings(new String[]{"testng", "assertj", "selenide", "docker"})));  // [assertj, docker, selenide, testng]
+        System.out.println(Arrays.toString(bubbleSortStrings(new String[]{"api", "db", "ui"})));                          // [api, db, ui]
+        System.out.println(Arrays.toString(bubbleSortStrings(new String[]{"smoke", "allure", "smoke"})));                 // [allure, smoke, smoke]
+        System.out.println(Arrays.toString(bubbleSortStrings(new String[]{})));                                           // []
+        System.out.println(Arrays.toString(bubbleSortStrings(null)));                                               // []
+
+        System.out.println("=== Bubble Sort (List<Integer>) ===");
+        System.out.println(bubbleSortList(new ArrayList<>(List.of(34, 8, 21, 5, 13))));  // [5, 8, 13, 21, 34]
+        System.out.println(bubbleSortList(new ArrayList<>(List.of(1, 2, 3))));           // [1, 2, 3]
+        System.out.println(bubbleSortList(new ArrayList<>(List.of(-4, 0, -9, 2))));      // [-9, -4, 0, 2]
+        System.out.println(bubbleSortList(new ArrayList<>()));                           // []
+        System.out.println(bubbleSortList(null));                                  // []
+    }
     // endregion
 
     // region Day 1
@@ -297,6 +327,149 @@ public class DailyWarmupTasks {
             }
         }
         return secondMax;
+    }
+    // endregion
+
+    // region Day 3
+
+    /**
+     * Сортирует массив целых чисел по возрастанию пузырьком
+     * с флагом раннего выхода swapped и границей nums.length - 1 - i.
+     * При null верни пустой массив.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * {42, 7, 19, 3, 25} -> [3, 7, 19, 25, 42]
+     * {1, 2, 3, 4}       -> [1, 2, 3, 4]
+     * {-5, 0, -12, 8}    -> [-12, -5, 0, 8]
+     * {9}                -> [9]
+     * null               -> []
+     */
+    public static int[] bubbleSort(int[] nums) {
+        if (nums == null) {
+            return new int[0];
+        }
+
+        for (int i = 0; i < nums.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < nums.length - 1 - i; j++) {
+                if (nums[j] > nums[j + 1]) {
+                    int temp = nums[j];
+                    nums[j] = nums[j + 1];
+                    nums[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        return nums;
+    }
+
+    /**
+     * Закрепление 1: сортирует массив символов по возрастанию пузырьком
+     * с флагом раннего выхода swapped и границей chars.length - 1 - i.
+     * При null верни пустой массив char[0].
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * {'t', 'e', 's', 't', 'n', 'g'} -> [e, g, n, s, t, t]
+     * {'a', 'b', 'c'}                -> [a, b, c]
+     * {'z', 'a', 'm'}                -> [a, m, z]
+     * {}                             -> []
+     * null                           -> []
+     */
+    public static char[] bubbleSortChars(char[] chars) {
+        if (chars == null) {
+            return new char[0];
+        }
+
+        for (int i = 0; i < chars.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < chars.length - 1 - i; j++) {
+                if (chars[j] > chars[j + 1]) {
+                    char temp = chars[j];
+                    chars[j] = chars[j + 1];
+                    chars[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        return chars;
+    }
+
+    /**
+     * Закрепление 2: сортирует массив строк по алфавиту пузырьком
+     * через compareTo(...) > 0 с флагом раннего выхода swapped
+     * и границей items.length - 1 - i. При null верни пустой массив String[0].
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * {"testng", "assertj", "selenide", "docker"} -> [assertj, docker, selenide, testng]
+     * {"api", "db", "ui"}                         -> [api, db, ui]
+     * {"smoke", "allure", "smoke"}                -> [allure, smoke, smoke]
+     * {}                                          -> []
+     * null                                        -> []
+     */
+    public static String[] bubbleSortStrings(String[] items) {
+        if (items == null) {
+            return new String[0];
+        }
+
+        for (int i = 0; i < items.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < items.length - 1 - i; j++) {
+                if ((items[j].compareTo(items[j + 1]) > 0)) {
+                    String temp = items[j];
+                    items[j] = items[j + 1];
+                    items[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        return items;
+    }
+
+    /**
+     * Закрепление 3: сортирует изменяемый список целых чисел по возрастанию пузырьком
+     * через get / set с флагом раннего выхода swapped и границей items.size() - 1 - i.
+     * При null верни пустой ArrayList.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * [34, 8, 21, 5, 13] -> [5, 8, 13, 21, 34]
+     * [1, 2, 3]          -> [1, 2, 3]
+     * [-4, 0, -9, 2]     -> [-9, -4, 0, 2]
+     * []                 -> []
+     * null               -> []
+     */
+    public static List<Integer> bubbleSortList(List<Integer> items) {
+        if (items == null) {
+            return new ArrayList<>();
+        }
+
+        for (int i = 0; i < items.size() - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < items.size() - 1 - i; j++) {
+                if (items.get(j) > items.get(j + 1)) {
+                    int temp = items.get(j);
+                    items.set(j, items.get(j + 1));
+                    items.set(j + 1, temp);
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        return items;
     }
     // endregion
 }
