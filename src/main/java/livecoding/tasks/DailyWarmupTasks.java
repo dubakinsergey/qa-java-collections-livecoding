@@ -6,7 +6,8 @@ public class DailyWarmupTasks {
 
     public static void main(String[] args) {
         // runDay1();
-        runDay2();
+//        runDay2();
+        runDay3();
     }
 
     // region Runners
@@ -57,6 +58,15 @@ public class DailyWarmupTasks {
         System.out.println(findSecondMax(null));              // null
     }
 
+    private static void runDay3() {
+        System.out.println("=== Bubble Sort (int[]) ===");
+        System.out.println(Arrays.toString(bubbleSort(new int[]{42, 7, 19, 3, 25})));  // [3, 7, 19, 25, 42]
+        System.out.println(Arrays.toString(bubbleSort(new int[]{1, 2, 3, 4})));        // [1, 2, 3, 4]
+        System.out.println(Arrays.toString(bubbleSort(new int[]{-5, 0, -12, 8})));     // [-12, -5, 0, 8]
+        System.out.println(Arrays.toString(bubbleSort(new int[]{9})));                 // [9]
+        System.out.println(Arrays.toString(bubbleSort(null)));                   // []
+
+    }
     // endregion
 
     // region Day 1
@@ -298,5 +308,47 @@ public class DailyWarmupTasks {
         }
         return secondMax;
     }
+    // endregion
+
+    // region Day 3
+
+    /**
+     * Сортирует массив целых чисел по возрастанию пузырьком
+     * с флагом раннего выхода swapped и границей nums.length - 1 - i.
+     * При null верни пустой массив.
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * {42, 7, 19, 3, 25} -> [3, 7, 19, 25, 42]
+     * {1, 2, 3, 4}       -> [1, 2, 3, 4]
+     * {-5, 0, -12, 8}    -> [-12, -5, 0, 8]
+     * {9}                -> [9]
+     * null               -> []
+     */
+    public static int[] bubbleSort(int[] nums) {
+
+        if (nums == null) {
+            return new int[0];
+        }
+
+        for (int i = 0; i < nums.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < nums.length - 1 - i; j++) {
+                if (nums[j] > nums[j + 1]) {
+                    int temp = nums[j];
+                    nums[j] = nums[j + 1];
+                    nums[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+
+        return nums;
+    }
+
     // endregion
 }
