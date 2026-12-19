@@ -59,12 +59,19 @@ public class DailyWarmupTasks {
     }
 
     private static void runDay3() {
-        System.out.println("=== Bubble Sort (int[]) ===");
-        System.out.println(Arrays.toString(bubbleSort(new int[]{42, 7, 19, 3, 25})));  // [3, 7, 19, 25, 42]
-        System.out.println(Arrays.toString(bubbleSort(new int[]{1, 2, 3, 4})));        // [1, 2, 3, 4]
-        System.out.println(Arrays.toString(bubbleSort(new int[]{-5, 0, -12, 8})));     // [-12, -5, 0, 8]
-        System.out.println(Arrays.toString(bubbleSort(new int[]{9})));                 // [9]
-        System.out.println(Arrays.toString(bubbleSort(null)));                   // []
+//        System.out.println("=== Bubble Sort (int[]) ===");
+//        System.out.println(Arrays.toString(bubbleSort(new int[]{42, 7, 19, 3, 25})));  // [3, 7, 19, 25, 42]
+//        System.out.println(Arrays.toString(bubbleSort(new int[]{1, 2, 3, 4})));        // [1, 2, 3, 4]
+//        System.out.println(Arrays.toString(bubbleSort(new int[]{-5, 0, -12, 8})));     // [-12, -5, 0, 8]
+//        System.out.println(Arrays.toString(bubbleSort(new int[]{9})));                 // [9]
+//        System.out.println(Arrays.toString(bubbleSort(null)));                   // []
+
+        System.out.println("=== Bubble Sort (char[]) ===");
+        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'t', 'e', 's', 't', 'n', 'g'}))); // [e, g, n, s, t, t]
+        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'a', 'b', 'c'})));                // [a, b, c]
+        System.out.println(Arrays.toString(bubbleSortChars(new char[]{'z', 'a', 'm'})));                // [a, m, z]
+        System.out.println(Arrays.toString(bubbleSortChars(new char[]{})));                             // []
+        System.out.println(Arrays.toString(bubbleSortChars(null)));                                     // []
 
     }
     // endregion
@@ -348,6 +355,45 @@ public class DailyWarmupTasks {
         }
 
         return nums;
+    }
+
+    /**
+     * Закрепление 1: сортирует массив символов по возрастанию пузырьком
+     * с флагом раннего выхода swapped и границей chars.length - 1 - i.
+     * При null верни пустой массив char[0].
+     * <p>
+     * Тестовые сценарии и ожидаемый вывод:
+     * {'t', 'e', 's', 't', 'n', 'g'} -> [e, g, n, s, t, t]
+     * {'a', 'b', 'c'}                -> [a, b, c]
+     * {'z', 'a', 'm'}                -> [a, m, z]
+     * {}                             -> []
+     * null                           -> []
+     */
+    public static char[] bubbleSortChars(char[] chars) {
+
+        if (chars == null) {
+            return new char[0];
+        }
+
+        for (int i = 0; i < chars.length - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 0; j < chars.length - 1 - i; j++) {
+
+                if (chars[j] > chars[j + 1]) {
+                    char temp = chars[j];
+                    chars[j] = chars[j + 1];
+                    chars[j + 1] = temp;
+                    swapped = true;
+                }
+
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+        return chars;
     }
 
     // endregion
